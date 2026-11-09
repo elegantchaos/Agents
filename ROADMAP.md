@@ -41,6 +41,12 @@ Ideas without an item. Check each one's current status before creating an item f
 - **Environment bootstrap:** settle ownership and ordering across Homebrew, Mint, asdf, Python and homebrew-xpkg before automating more setup. Deferred in the [8 October journal](extras/journal/2026-10-08.md).
 - **SwiftUI diagnostic helpers:** a runtime-selectable view-change logging helper, explored in the same journal. Check whether its proposed external package exists and is useful first.
 
+## Parked
+
+| Item | Status |
+| --- | --- |
+| [SW1: Swift Simplification Guidance](extras/work/SW1%20Swift%20Simplification%20Guidance.md) | Parked |
+
 ## Delivered
 
 What the shared guidance provides now. The journal holds the detail and evidence.
@@ -54,6 +60,7 @@ What the shared guidance provides now. The journal holds the detail and evidence
 - **Worktrees and validation:** `agt worktree path` and `agt worktree prepare` for setup, Codex attachment at the final checkout path, and `agt validate` with targeted, change-scoped and full modes. Fresh-session acceptance is WT1. See [Worktree preparation](extras/journal/2026-10-29-worktree-preparation.md) and [Validation modes](extras/journal/2026-11-09-validation-modes.md).
 - **Calendar and session tools:** guidance merged in Agents #40.
 - **Localisation:** generated string catalog symbols by default, text parameters and storage chosen by what callers pass and what the type does with the text, and the `defaultLocalization` that SwiftPM symbol generation needs. See [Generated localisation symbols](extras/journal/2026-11-18-generated-localisation-symbols.md).
+- **Swift organisation and async tests:** declaration reordering preserves affected contracts, synthesized conformances stay where the compiler can synthesize them, and Swift Testing owns suite serialization and explicit readiness and completion checks. See the [Hughes skill comparison](extras/journal/2026-11-09-hughes-skill-comparison.md).
 
 ## Keeping This Current
 
