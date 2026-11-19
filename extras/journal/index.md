@@ -18,7 +18,7 @@
 
 - [2026-11-19 Collapsed PR And Release Detail](2026-11-19-collapsed-descriptions.md): PR descriptions keep one visible paragraph and collapse the rest in a `Details` block; long release change lists collapse the same way; VO1 closed as declined; baseline plugin 0.8.36.
 
-- [2026-11-19 Coder Next Evaluation Stopped](2026-11-19-coder-next-evaluation.md): Operator stopped the 256k run after 14 hours 45 minutes with compiling code and crashing tests; preserved available outputs privately, unloaded the model and recorded runtime tuning possibilities.
+- [2026-11-19 Coder Next Evaluation Stopped](2026-11-19-coder-next-evaluation.md): Operator stopped the 256k run after 14 hours 45 minutes with compiling code and crashing tests; preserved available outputs privately, unloaded the model and recorded runtime tuning possibilities; subsequently moved the verified archive onto the Models volume.
 
 - [2026-11-18 Run agt As A Command On Its Own](2026-11-18-run-agt-bare.md): runtimes exempt only a plain `agt` command from their sandboxes, as a live Codex check and both runtimes' documentation show; validation guidance now says to run it alone and read its logs; Swift plugin 0.12.1.
 
