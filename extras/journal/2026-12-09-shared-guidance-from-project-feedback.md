@@ -1,6 +1,6 @@
 # Shared Guidance From Project Feedback
 
-[SG1](../work/SG1%20Shared%20Guidance%20From%20Project%20Feedback.md) moved from proposal to drafted wording in [Agents PR #66](https://github.com/elegantchaos/Agents/pull/66). The draft gives each shared rule an owning file and updates the baseline plugin to 0.8.42 and Swift to 0.12.5 in both runtime manifests.
+[SG1](https://github.com/elegantchaos/Agents/blob/6d052be84d638066fd2ae314f2c9e994c574011f/extras/work/SG1%20Shared%20Guidance%20From%20Project%20Feedback.md) moved from proposal to drafted wording in [Agents PR #66](https://github.com/elegantchaos/Agents/pull/66). The draft gives each shared rule an owning file and updates the baseline plugin to 0.8.42 and Swift to 0.12.5 in both runtime manifests.
 
 - Git owns publication, readiness and merge gates. The Swift validation skill owns the AgentTools commands and the evidence they produce. The effect on build and validation inputs determines whether a full result still applies after an edit.
 - The approval rule covers material behavioural choices even when the code change is small. A diagnostic retry uses the same check in an authorised context. The deletion rule reserves existing files outside the working tree for Sam and lets an agent clean up its own scratch files.
@@ -43,3 +43,7 @@ Sam clarified that a full validation run can start in the background while the n
 ### File Cleanup
 
 Sam clarified that agents can offer to delete existing files outside the working tree once they have checked that the files are no longer needed and can explain why. Deletion requires approval. Cleaning up scratch files created for the task has a separate instruction.
+
+### SG1 Closeout
+
+Sam merged the reviewed wording in [Agents PR #66](https://github.com/elegantchaos/Agents/pull/66). [Agents PR #62](https://github.com/elegantchaos/Agents/pull/62) integrates the review evidence guidance and closes [SG1](../work/Done/SG1%20Shared%20Guidance%20From%20Project%20Feedback.md). The integration preserves the requirement to read each applicable skill and all its references in every review mode.

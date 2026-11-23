@@ -33,7 +33,7 @@ This requirement applies to every review mode, including plans and design docume
 
 Before assessing the subject, list the skills that apply to it: every skill in the `baseline` plugin, always; every skill in the plugin for each language the project uses, such as every `swift` plugin skill in a project with Swift code, or the language's own skill where it has no plugin, such as `python`; and any other skill the project's `AGENTS.md` assigns. Read each skill's `SKILL.md` and every one of its references in full, whether or not the skill marks the reference as required. Then check every file in scope against each applicable skill's checklist.
 
-An unread skill or unchecked checklist is not a coverage gap to report: it blocks the review. Read it before reporting. If a skill genuinely cannot be read, report that the review is incomplete and give no verdict. Time or context limits do not justify skipping skills or sampling their references, and general knowledge of a language or framework does not substitute for its skill.
+Complete the reading and checklist coverage before giving a verdict. If you cannot read an applicable skill or a reference covered by this rule, or cannot complete an applicable checklist, identify the gap, report the review as incomplete, and give no verdict. Read the material in full even when time or context is limited. General knowledge of a language or framework does not substitute for its skill.
 
 Name the skills read in the Summary. Report checklist deviations in Findings with the governing rule; omit clean checklist results.
 
@@ -120,12 +120,12 @@ Every package or file not read in full, anything else skipped or unverified, why
 
 - Review the whole subject. Do not stop after the first few findings.
 - Read beyond the subject: every file in scope in full, the callers of its code, the code it depends on, sibling code that does similar jobs, and for a change, existing code it places in a new context.
-- Back every finding with evidence: a `file:line`, a search result, or a test outcome. Mark findings you could not confirm as unverified.
+- Back every finding with evidence from the reviewed revision. Cite source locations, search results or test outcomes as appropriate. Use the smallest useful line range when citing source and cite the governing project rule when a finding depends on one. For a correctness finding, name the input, state, environment or caller that triggers the defect, explain what happens and what should happen, and base severity on the resulting impact. Mark findings you could not confirm as unverified.
 - When you find a defect, search the whole codebase for other instances of it, including code outside the subject. Report every instance found.
 - Keep working notes of what you checked, including checks that found nothing: searches and their results, files read, responsibilities traced and the reasoning behind structural conclusions. In the report, give conclusions with implementation evidence and coverage limits; include commands when needed to reproduce a finding. A search inventory alone does not establish a structural conclusion.
 - Apply the same process to guidance, documentation, and configuration. For these, callers are the files, skills, and scripts that reference them.
 - Keep fixes outside the review unless requested. Posting review comments or submitting a hosting-service review requires a separate request. Follow the `baseline:git` skill's review-comment guidance when asked to post.
-- Use this skill in preference to built-in review commands, such as Claude Code's `/code-review` or Codex's `/review`. They can supplement the correctness pass. They do not replace this process.
+- Use this skill to guide every review mode. For a high-risk change or a consequential finding that remains uncertain, consider a focused second pass with a fresh reviewer, such as Claude Code's `/code-review` or Codex's `/review`. Give it the same revision and comparison base, the expected behaviour, and the question to investigate. Check each candidate against the code or a targeted test before treating it as confirmed. Merge duplicate findings and keep the main reviewer responsible for coverage, severity, and the final verdict.
 
 ## Publish the Review
 
@@ -137,7 +137,7 @@ In the final response, link to the published report and name any publication ste
 
 ## Required References
 
-- Every skill Skill Coverage lists, with all of its references, read in full before assessing the subject.
+- Follow Skill Coverage for all skill and reference reading before assessing the subject.
 - The project's `AGENTS.md`, every record in its decision log when it keeps one, and references needed to understand those records' constraints. Follow Decision Coverage before assessing the subject.
 
 ## Process
@@ -235,10 +235,10 @@ Check before reporting the review:
 - The mode was chosen from the request, or the user was asked which was meant.
 - For an entire-codebase review, the scope and map are stated, a split was proposed when the scope exceeded about 10,000 lines, the report follows the codebase structure with the seams and whole-codebase findings first, every package has its own findings, and every package or file not read in full is listed.
 - Intent is stated, or its absence is a finding.
-- Every `baseline` skill, every skill for the project's languages and every other assigned skill, each with all of its references, was read in full before assessment, each file in scope was checked against their checklists, and the Summary names them; no skill appears under Not Checked.
+- All reading and file checks specified in Skill Coverage are complete, and the Summary names the skills read. If coverage is incomplete, identify the gap and give no verdict.
 - Every decision record was read in full and considered internally, or each missing read is explicitly listed as a coverage gap. If no decision log exists, that is stated.
 - Every applicable decision constraint has checked evidence or an explicit gap; contradictions are findings, and unclear status or supersession is reported when it affects the review.
-- Decision reporting contains only deviations, relevant conflicts or uncertainty, and unresolved coverage gaps; no compliance inventory or clean-result table is included unless explicitly requested. Any incomplete coverage qualifies the verdict as partial and prevents an unqualified ready verdict or architectural compliance claim.
+- Decision reporting contains only deviations, relevant conflicts or uncertainty, and unresolved coverage gaps; no compliance inventory or clean-result table is included unless explicitly requested. Incomplete decision coverage qualifies the verdict as partial and prevents an unqualified ready verdict or architectural compliance claim.
 - Every file in scope, for a full review test code and test support included, was read in full and checked against the applicable skill checklists. A full review's Not Checked lists no unread file in scope.
 - For a full package review, Place in the Project assesses fitness for purpose, duplication with the app and other packages, splitting or merging, and the exposed surfaces, from how its consumers actually use it, and names the consumers examined.
 - For a full review, the package's place, design, code, tests and documentation were each reviewed in full, in that order, with the design and the code checked for conformance to the standards as well as for correctness. Tests were checked for where each behaviour is tested, whether they follow the code's shape, and gaps in coverage.
@@ -246,7 +246,7 @@ Check before reporting the review:
 - Each codebase-effect section, or corresponding whole-codebase section, opens with recommended actions separated from the assessment, or a brief, bold, section-specific sentence explicitly saying nothing needs doing. Immediate fixes and later opportunities are distinguished.
 - One report covers both correctness and wider impact without repeating findings. Every action in Codebase Effect addresses an additional wider consequence or improvement, not the same fix already stated in Findings.
 - For a diff or package review, all four codebase-effect sections are present. For an entire-codebase review, the Map, Seams, Across the Whole and Package Findings sections are present. Together they cover obsolete concepts and code, possible simplification, duplication and design clarity, with explicit coverage limits. Every recommendation has implementation evidence and reasoning; a clean section needs only its no-action sentence.
-- Every finding has evidence and a recommended action. The report omits known status, clean-check inventories and unchanged plans unless needed to assess a finding, recommendation or material gap.
+- Every finding has evidence and a recommended action. Each correctness finding explains its trigger and consequence, and its severity reflects that impact. Findings from a second pass have been checked and deduplicated. The report omits known status, clean-check inventories and unchanged plans unless needed to assess a finding, recommendation or material gap.
 - Every defect was searched for across the codebase, and all instances are reported.
 - Existing validation evidence was assessed for the reviewed revision, with its scope, result and gaps reported separately from any checks run during review. Any new run addresses a specific concern or missing, stale or inconclusive evidence; full application validation is left to the merge workflow.
 - The report identifies the reviewed revision and scope, is in the standard reviews directory, and was pushed to the reviewed branch or submitted through its required PR workflow. The final response gives the report location and any publication blocker.
