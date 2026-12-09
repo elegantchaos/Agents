@@ -25,7 +25,7 @@ Do not use it for Python, Ruby, JavaScript, or other non-Swift projects unless t
 ## Workflow
 
 1. Run commands from the repository root.
-2. Prepare a fresh checkout before the first test run, as described in `references/workflow.md`. `agt worktree create` does this during setup; use `agt prepare` for an existing checkout.
+2. Prepare a fresh checkout before the first test run, as described in `references/workflow.md`. Follow the `baseline:git` worktree setup steps for a new checkout. Use `agt prepare` to refresh dependencies in an existing checkout.
 3. Follow the Swift validation workflow in `references/workflow.md`.
    Run every test through `agt validate`, using `--target` for a single target; never run `swift test` or `xcodebuild` directly.
    Run `agt` as a command on its own, without a `cd` prefix, pipe or redirect, so the runtime runs it outside its sandbox; `references/workflow.md` explains why.

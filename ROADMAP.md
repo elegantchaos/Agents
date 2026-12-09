@@ -20,7 +20,7 @@ Sam curates priorities. A proposed item stays proposed until Sam confirms it, an
 | [RP1: Roadmap And Work Items Trial](extras/work/RP1%20Roadmap%20And%20Work%20Items%20Trial.md) | Started |
 | [WT1: Fresh-Session Worktree Acceptance](extras/work/WT1%20Fresh-Session%20Worktree%20Acceptance.md) | Planned |
 
-RP1 runs alongside other work: it collects evidence as the pattern is used. Return point: WT1, starting with a fresh Claude Code session against the Bookish fixture.
+RP1 runs alongside other work: it collects evidence as the pattern is used. Return point: WT1, starting with a fresh session against the Bookish fixture.
 
 ## Next
 
@@ -50,7 +50,7 @@ What the shared guidance provides now. The journal holds the detail and evidence
 - **Shared baseline:** `COMMON.md`, required by each adopting project's `AGENTS.md`, with task-specific guidance in skills. See [decision 0005](extras/decisions/0005-shared-baseline.md).
 - **Reviews:** decision coverage, skill coverage as a precondition of any verdict, action-first reporting and change-driven codebase-effect investigation. Reports are saved in the project's reviews directory and pushed to the branch reviewed so another agent can act on them. See [Review skill coverage](extras/journal/2026-11-12-review-skill-coverage.md) and [Review report handoff](extras/journal/2026-11-19-review-report-handoff.md).
 - **Records:** design confirmation gates, decision records revised in place, journal and index rules, and permalinks for historical links, repaired by `agt links --fix-history`. See [Decision revision policy](extras/journal/2026-11-11-decision-revision-policy.md) and [Historical links](extras/journal/2026-11-16-historical-links.md).
-- **Worktrees and validation:** `agt worktree create` and `agt prepare` for setup, Codex attachment of the resulting checkout, and `agt validate` with targeted, change-scoped and full modes. Fresh-session acceptance is WT1. See [Worktree preparation](extras/journal/2026-10-29-worktree-preparation.md) and [Validation modes](extras/journal/2026-11-09-validation-modes.md).
+- **Worktrees and validation:** `agt worktree path` and `agt worktree prepare` for setup, Codex attachment at the final checkout path, and `agt validate` with targeted, change-scoped and full modes. Fresh-session acceptance is WT1. See [Worktree preparation](extras/journal/2026-10-29-worktree-preparation.md) and [Validation modes](extras/journal/2026-11-09-validation-modes.md).
 - **Calendar and session tools:** guidance merged in Agents #40.
 - **Localisation:** generated string catalog symbols by default, text parameters and storage chosen by what callers pass and what the type does with the text, and the `defaultLocalization` that SwiftPM symbol generation needs. See [Generated localisation symbols](extras/journal/2026-11-18-generated-localisation-symbols.md).
 
