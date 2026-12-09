@@ -125,6 +125,7 @@ Before reporting a design-document task complete, check each document against th
 - Decision records capture policies or chosen approaches that future design and implementation work must respect, such as an architectural boundary, technology baseline or cross-cutting policy. Record one binding choice per file, with its scope and the reasons that should prevent its accidental reversal.
 - Before proposing a record, identify the binding choice and what future work it constrains. A document that mainly explains a model, algorithm, component interaction or implementation belongs in design or implementation documentation. A design change alone does not justify a decision record; record a distinct binding choice only when there is one. Choices that follow from existing decisions need no separate record. Keep naming and emergent or unconfirmed directions in the journal.
 - Check decisions before proposing a design or changing code. If the work would conflict with a decision, raise it with the user instead of diverging.
+- State each decision so its policy can be applied on its own. Keep cross-references sparse. When one decision genuinely depends on another, place the prerequisite earlier in the log and link back to it. Resolve ordering before assigning numbers where possible. Discuss renumbering published records before changing their identifiers or links.
 
 ### Confirming
 

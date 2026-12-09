@@ -4,7 +4,8 @@
 
 - Default new draft releases to `main` unless the user asks for another target. For notes/title-only edits, preserve the existing draft target.
 - Generate notes from the verified commit range, then improve them before creating the draft.
-- Leave the release in draft state unless the user explicitly asks to publish it.
+- Leave upstream PR merges and release publication to the user unless explicitly asked to perform them. Keep prepared releases as drafts.
+- Choose the semantic version by the change's effect on supported consumers, including compatibility and which dependency ranges can receive the release. Ask when the appropriate version is debatable.
 - Treat draft release URLs with an `untagged-...` slug as normal GitHub behavior. Do not call it out unless the release metadata is wrong.
 - Use release tags in `vX.Y.Z` form.
 - Derive the release title by removing the leading `v` and, when the version ends in `.0`, dropping only the trailing third component: `v1.2.3` becomes `1.2.3`; `v2.0.0` becomes `2.0`.

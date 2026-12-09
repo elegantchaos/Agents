@@ -7,9 +7,10 @@
 - Ensure that new code has high test coverage.
 - Consider adding unit tests for older code to improve coverage.
 - Tests should be deterministic.
-- Unit tests should not require network access.
+- Unit tests should not require network access. Use an injected transport or stub provider for routine tests of any external service, including metered APIs.
 - Unit tests should be fast, with a predictable duration.
-- Full end-to-end integration tests can require network access if it is essential.
+- Put essential live checks in a deliberately configured integration suite.
+- When proving that a test added after a fix catches the regression, use an isolated copy or undo only the temporary edit that restored the faulty behaviour. Preserve the rest of the working diff.
 - Focus testing on changed behavior, important failure paths, and regression risk rather than chasing raw coverage numbers.
 - Test observable behavior through stable interfaces. Tests should detect incorrect results without depending on the implementation's internal structure. Prefer cheap real collaborators over extensive mocking.
 - Keep fixtures, factories, and test helpers simple and local unless repeated reuse justifies sharing them.

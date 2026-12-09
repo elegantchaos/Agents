@@ -28,7 +28,7 @@ Do not use it for Python, Ruby, JavaScript, or other non-Swift projects unless t
 2. Prepare a fresh checkout before the first test run, as described in `references/workflow.md`. Follow the `baseline:git` worktree setup steps for a new checkout. Use `agt prepare` to refresh dependencies in an existing checkout.
 3. Follow the Swift validation workflow in `references/workflow.md`.
    Run every test through `agt validate`, using `--target` for a single target; never run `swift test` or `xcodebuild` directly.
-   Run `agt` as a command on its own, without a `cd` prefix, pipe or redirect, so the runtime runs it outside its sandbox; `references/workflow.md` explains why.
+   Run `agt` as a command on its own, without a `cd` prefix, pipe or redirect, so any runtime rule for that command can apply. See `references/workflow.md` for execution and approval details.
 4. After `agt format`, read its lint findings. It reports PASS even when it finds problems; fix every finding in files you changed before validating.
 5. Report results using the output rules in `references/workflow.md`.
 

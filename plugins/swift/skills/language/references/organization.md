@@ -61,11 +61,8 @@ For protocols, prefer:
 
 When the `elegantchaos/Logger` package is in the dependencies:
 
-- Define individual log channels for key services or subsystems.
-- Name the channel using natural language: `public let commandChannel = Channel("Commands")`
-- The name can contain multiple words separated by spaces if appropriate.
-- Do not use the `alwaysEnabled:` flag.
-- Define named log channels for individual services.
+- Give each service or subsystem its own named channel and leave it disabled by default. Use a natural-language name, such as `Channel("Commands")`.
+- Add diagnostics at useful points in the code you touch, such as operation boundaries and failures. Use the channel's `debug(_:)` for development diagnostics so release builds skip the logging and message evaluation.
 
 ## Header Comments
 

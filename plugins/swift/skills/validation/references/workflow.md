@@ -37,7 +37,7 @@ Targeted validation builds the named target from the live checkout, uncommitted 
 
 Run `agt` as a command on its own: no `cd … &&` prefix, pipe, redirect (including `2>&1`) or command substitution. Change directory in a separate call first, and read results from the summary `agt` prints and the log files it names, not by filtering its output with `grep`, `tail` or `head`.
 
-Claude Code and Codex run `agt` outside their sandboxes only when the whole call is `agt`: Claude Code through `sandbox.excludedCommands`, which `agt sandbox configure` sets, and Codex through the allow rules in the shared runtime rules. Each checks every part of a chained call, so a `cd` or a filter adds a part that keeps it sandboxed, and a redirect stops Codex splitting the call at all. Inside a sandbox, targeted validation still works, but full validation cannot: iOS simulators are unreachable there, and the validation checkout's Git metadata is read-only. When `agt` reports that it is running inside another sandbox, check the command's form before suspecting the tool.
+Running `agt` on its own lets any command-specific runtime rule apply. The effective policy determines whether it runs outside the sandbox. Targeted validation can work in a sandbox. Full validation can be blocked by simulator access or read-only Git metadata. Check the command form and the effective policy when the output indicates a sandbox restriction. Use the runtime's approval process for an exception when required.
 
 Change-scoped and full validation check committed code only. They refuse a checkout with staged, unstaged or untracked changes, including in submodules, so commit first. They also refuse submodule commits that no remote branch contains, because the validation worktree fetches submodules from their remotes: push submodule work first, for example to its `integration/<app>` branch. They build the pinned commit in a separate validation worktree that AgentTools keeps under `.build/agt-validation/`, so later edits or branch switches do not affect a run.
 
@@ -75,13 +75,13 @@ If `agt` itself is blocked, classify the blockage as described under Failure Cla
 
 Run `agt format` after every change. It formats every Swift file in the repository and then lints them, reporting findings without failing. Fix lint findings in files you changed. Report the number of remaining findings elsewhere, but do not fix them unless the user asks.
 
-Then, after each meaningful code change, run `agt validate --target <target-name>` for each target the change touched. After committing, run `agt validate` to check everything the branch's commits touched. Fix failures before continuing. Targeted and change-scoped validation are enough while developing, committing, and opening a PR. Report which one ran; neither is full validation.
+Then, after each meaningful code change, run `agt validate --target <target-name>` for each target the change touched. After committing, run `agt validate` to check everything the branch's commits touched. Fix source failures and report the checks that ran and any gaps. Follow `baseline:git` for publication, readiness and merge gates.
 
-Agents may start full validation optimistically in the background while continuing other work, without prior confirmation, including before asking the user whether a full result is needed. Commit first, then use `agt validate --full --background`. Starting a background run does not require waiting for completion. Wait when the user agrees that a full result is needed, or when an already-authorized action requires it, such as merging a PR. Do not ask again when the user has already authorized that action.
+To start a required full run, commit first, then use `agt validate --full --background` on the intended revision. Use `agt validate --status` to report the run's scope, commit and outcome.
 
-Before merging the PR, require full validation to pass locally for the PR's latest commit that changes more than documentation files. Use `agt validate --wait --full` on a clean checkout of that commit to confirm a passing full background result. The result counts only for the commit it ran on, so after a later documentation-only commit `--wait --full` fails and `--status` reports the result as being for a different checkout state; in that case confirm with `git diff --name-only <validated-commit> HEAD` that every later change is a documentation file, and rely on the recorded result. If the result is for another commit for any other reason, or missing, start full validation again and wait, or run `agt validate --full` in the foreground. Do not run foreground validation merely to check a background run: it stops the background run and starts again. After a commit that changes code, tests, configuration or other build inputs, run full validation again before merging; a commit that changes only documentation files, such as guides, journal entries and decision records, does not need it.
+Use `agt validate --wait --full` on a clean checkout of the tested commit to confirm a passing full background result. If it reports a different revision, read the recorded result with `agt validate --status` and inspect `git diff <validated-commit> HEAD` using the reuse rule in `baseline:git`. Run full validation on the current head if inputs changed or the required evidence is missing. Use `--status` or `--wait --full` to check an existing background run. A new foreground run stops and replaces it.
 
-Record the passing full result on the PR, naming the commit it ran on, before merging. Until CI runs full validation as a required check, the person merging must verify this local result; GitHub branch protection alone cannot enforce it.
+When CI does not enforce full validation, confirm the local result before merging.
 
 Passing targeted or change-scoped validation is not full validation; report which one ran.
 
@@ -101,7 +101,7 @@ A dependency clone or checkout failing with `Operation not permitted` or `Permis
 
 A sandbox that denies writes to `~/Library/Caches/org.swift.swiftpm` or the per-user clang module cache ("Operation not permitted") is an external blockage. Ask the user to run `agt sandbox configure` and start a new session. That command lets Claude Code's and Codex's sandboxes write those caches.
 
-Apart from that update, for an external blockage, do not modify the environment or run separate fallback verification automatically. Report the validation as blocked, identify the blocker and skipped stages, then request permission for any proposed fallback command.
+For other suspected external blockages, follow the diagnosis guidance in `COMMON.md` for a retry of the same check in an authorised context. If it still fails, report the validation as blocked and identify the blocker and skipped stages. Request permission before changing environment configuration or using a different check as a fallback.
 
 Before separate fallback verification for an external blockage, ask the user for permission, naming:
 

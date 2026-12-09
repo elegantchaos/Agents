@@ -1,6 +1,6 @@
 # SG1: Shared Guidance From Project Feedback
 
-- **Status:** Proposed
+- **Status:** Started
 - **Depends on:** nothing
 - **Sources:** 9 December 2026 comparison of Claude Code and Codex's Bookish memories against this repository's guidance. Each agent drew up a list independently, and the two were then merged here. The relevant corrections and their context are summarised below.
 
@@ -10,7 +10,18 @@ Sam has reviewed the proposals below. The agreed wording is in the owning shared
 
 ## Notes
 
-Start with the Git and Swift validation wording. Compare each proposal with the current canonical files before editing, since shared guidance may have changed since the comparison. The Bookish examples below explain the decisions a new session needs to make. There is no need to retrieve either agent's Bookish memories or logs.
+Draft wording for all five baseline and twelve skill proposals is in the owning files on [Agents PR #66](https://github.com/elegantchaos/Agents/pull/66). Sam's wording review is the remaining step. The [journal entry](../journal/2026-12-09-shared-guidance-from-project-feedback.md) records the choices and scope.
+
+### Choices To Review
+
+- **Approval and diagnosis.** A material behavioural choice needs direction, including a small change that decides what happens to user data. Agents can retry the same check in a context they are authorised to use. Leave deletion of existing files outside the working tree to Sam and allow agents to clean up scratch files they created.
+- **Validation evidence.** Inspect the diff for anything that affects builds or checks before carrying a full pass forward, including comments consumed by tooling. Projects own readiness checks. The Swift workflow describes how to confirm AgentTools results for the tested commit.
+- **Decision ordering.** Place prerequisites first and discuss renumbering published decisions before changing durable identifiers or links.
+- **Memory and logging.** Propose shared wording for general corrections and follow the runtime's memory rules. Add diagnostic calls where they help explain operations and failures, with a disabled-by-default channel for each service or subsystem when Logger is present.
+
+## Original Proposals
+
+The Bookish examples explain why the wording was proposed. The edits in the owning files are the text for review.
 
 ### COMMON.md
 
@@ -39,7 +50,7 @@ Start with the Git and Swift validation wording. Compare each proposal with the 
 
 - Existing guidance already covers present-tense intended design, separate approval for decision edits, in-place decision revision, SVG diagrams, tests near the behaviour, required skill references, and review of newly exercised code. Leave that guidance in its existing homes.
 - Bookish owns its simulator and VM choices, test-store resets, release checklist and any asset-only validation exceptions. Older and newer Bookish sources disagreed about the UI test target. Resolving that local discrepancy is separate work. Do not turn runtime-specific sandbox incidents or one-off approvals into standing permissions.
-- Two Bookish validation traps are AgentTools defects rather than guidance gaps. Xcode's `LastUpgradeVersion` bumps in submodule schemes make `agt validate` test those packages as if they had changed, and DerivedData shared across branches kept a stale iOS resource layout after resources moved between packages, failing dozens of tests. Record them as AgentTools work items instead of teaching agents to work around them.
+- [AgentTools PR #28](https://github.com/elegantchaos/AgentTools/pull/28) records two validation defects for investigation. Xcode's `LastUpgradeVersion` bumps in submodule schemes triggered extra package tests. Reused DerivedData kept a stale iOS resource layout after resources moved between packages, failing dozens of tests.
 - The simulator-driving lessons from Bookish, such as confirming focus before typing, pausing before an injected Return and letting scrolling settle before tapping, could become a shared reference for app checks. Leave that for a later item; it is outside this one.
 - Checking the clock before a time-of-day greeting belongs in `VOICE.md`, which is Sam's, not in this item.
-- Check the revised wording across the shared files for contradictions and follow the [Agents distribution instructions](../../README.md#runtime-support) for plugin versions. Check links and Markdown, and follow the work item lifecycle when landing the guidance. Keep the item proposed until Sam confirms the scope.
+- Check the revised wording across the shared files for contradictions and follow the [Agents distribution instructions](../../README.md#runtime-support) for plugin versions. Check links and Markdown, and follow the work item lifecycle once Sam has reviewed the wording.

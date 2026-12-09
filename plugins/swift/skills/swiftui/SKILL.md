@@ -41,6 +41,7 @@ path against the references before experimenting with changes: the views the cha
 hosts and containers, and reusable controls from dependencies, including code no recent change
 touched. Check identity and structure even where a branch never changes. Build any reproduction
 by copying the real view code and removing parts, not by re-creating what seems relevant.
+Follow `baseline:standards` for verifying a candidate fix in the affected app and platform.
 
 ## Other Guidelines
 

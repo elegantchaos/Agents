@@ -55,7 +55,7 @@ Look for refactors that:
 ## Backwards Compatibility
 
 - Assume that backwards compatibility is not required, unless explicitly requested.
-- Assume that you can break existing API contracts, unless explicitly prohibited.
+- Within the requested change scope, assume API contracts may change unless explicitly protected. Follow the shared dependency rule below when the work originates in a consumer.
 - Do not add shims, aliases, or other layers whose purpose is to preserve superseded APIs or behavior, unless compatibility support is explicitly requested.
 - Treat a refactored API, tool, script, or interface as the new source of truth.
 - Update known call sites, tests, and documentation as part of the same change.
@@ -72,6 +72,8 @@ A project that requires data preservation can state:
 
 - Keep interfaces explicit, intentionally small, and unsurprising.
 - Avoid hidden coupling and unexpected side effects.
+- For a consumer task, check what the dependency already offers and ask before changing its public API, including for dependencies the user owns. Enforce consumer-specific policy at the consumer boundary. Extend the shared contract when the rule belongs to the dependency's callers generally.
+- Optimise against the component's published API and intended performance characteristics. State new API guarantees in terms callers can rely on across implementations. For example, specify when a revision token changes without tying it to a particular store.
 - Do not add external dependencies without explicit permission and clear justification. Each dependency should remove meaningful complexity or provide capability the standard library and existing dependencies do not supply.
 - Keep secrets and credentials out of source control and out of committed configuration.
 - Use wrappers and adapters only when they have a concrete responsibility, such as translating an external contract, enforcing isolation, or managing resource lifetime. Explain why that boundary is needed.
@@ -94,6 +96,7 @@ A project that requires data preservation can state:
 ## Documentation
 
 - Keep documentation factual and concise. Describe current behavior in implementation and usage documentation, and the current intended design in design documents.
+- Make READMEs and documentation comments self-contained for their audience. Explain the relevant behaviour or contract in place. Cite a decision record at the end when its rationale adds context.
 - Use `baseline:records` for design-document confirmation, shape, terminology and the boundary between design, implementation status and project history. The instruction to keep documentation current does not waive its confirmation gate.
 - Update when workflows, commands, designs, architecture or implementation changes.
 - Avoid historical framing. Describe current behavior or intent according to the document's purpose.

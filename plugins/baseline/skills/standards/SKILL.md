@@ -33,7 +33,9 @@ a reproduction that only records what happens, can come first to locate the fail
 the code in that path against the guidance before experimenting with changes, including code in
 dependencies and code no recent change touched. Test first the
 hypotheses the guidance flags, and build any reproduction from a copy of the real code, removing
-parts until the behaviour changes.
+parts until the behaviour changes. Once a plausible fix is available, verify it in the
+application and on the platform where the defect occurred before investing in further
+work on a reduced reproduction.
 
 If the task has a language or framework specialist skill, use the guidance here as a baseline. Treat the specialist skill as authoritative for domain-specific detail.
 

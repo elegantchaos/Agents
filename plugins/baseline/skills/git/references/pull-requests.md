@@ -4,7 +4,8 @@
 
 - Make every change to `main` through a pull request. Keep direct pushes and local merges off `main`.
 - Inspect branch protection or rulesets when relevant. Configure them only when requested. Do not require a full-validation status check until CI actually runs it reliably for the repository.
-- Before merging, verify that the repository's required full validation passed for the PR's latest commit that changes more than documentation files. Record the result and that commit in the PR. Rerun it after a later commit changes code, tests, configuration or other build inputs; a commit that changes only documentation files, such as guides, journal entries and decision records, does not need it.
+- Full validation gates merge where the repository requires it. Before merging, verify a passing full result for the PR's latest commit that affects build or validation inputs. Record the result and tested commit on the PR. Inspect the actual diff before reusing a result after later edits. Prose and source comments qualify when they leave build and validation inputs unaffected. Comments can affect generated output or checks.
+- Follow project-specific checks for marking a PR ready.
 - Honor established change scope. Inspect status and the diff, stage explicit paths, and preserve unrelated work. Ask only when ownership or intended scope is ambiguous; do not default to `git add -A` in a mixed tree.
 - Push the intended head before creating a PR or publishing new commits. Editing only a PR title or body does not require a push.
 - If a required push fails, stop the dependent PR operation and report the exact push error.
@@ -14,7 +15,7 @@
 
 1. Resolve the repository, head branch, base branch, and authorized change scope.
 2. Inspect divergence from the intended base. Integrate the base when needed for authorized work; being behind alone does not require an unsolicited pull.
-3. When publishing commits, validate and push the intended head. Confirm the branch before pushing when needed.
+3. Use targeted or change-scoped checks appropriate to the change when committing, pushing or opening a draft. Report results and gaps and publish the intended head without waiting for full validation unless the project requires it at that stage. When preparing a PR for merge, start the required full check on the intended revision in the background if supported and name the revision it checks. Wait when the user asks for the result or an authorized action requires it.
 4. Write a concise, factual description explaining the change and its purpose, with explicit validation results and gaps.
    - Open with one short paragraph a reviewer can read in seconds: what changed, why, and anything they must act on, such as a validation gap or merge prerequisite. Keep it visible.
    - Put the remaining detail, such as per-file changes, reasoning and full validation results, in a collapsed block after it. Use `Details` as the summary text, never a model or agent name. Leave a blank line after `</summary>` and before `</details>`, or GitHub shows the Markdown inside as plain text. Omit the block when the paragraph already says everything.

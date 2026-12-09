@@ -35,6 +35,11 @@ Git and `gh` for operations it does not cover, including Actions logs.
   linked worktrees. Read-only inspection normally needs no escalation.
 - This guidance grants no extra permission to unrelated commands.
 
+## Branch Scope And Integration
+
+- Keep a requested bundle of small changes or a follow-up to an open PR on one branch. Ask before splitting the work across PRs.
+- When the task requires updating a feature branch to its base, prefer rebasing. Check before merging the base into the feature branch. Get agreement before rewriting a published branch others use, and follow explicit repository rules. A branch being behind its base does not by itself require an update.
+
 ## Worktree Setup
 
 Work in a worktree, on a branch. Don't work in the repository's main checkout unless the user asks you to; a project's AGENTS.md can also say to work in the main checkout or commit straight to the default branch, and then no worktree or branch is needed. When a session starts its first task, work in the worktree the user points it at, such as one holding a PR that another agent wrote or reviewed, and stay on that branch. Otherwise make a worktree without asking. For the rest of the session, reuse that worktree. When the work is diverted, or one PR is stacked on another, commit what is in progress and create the new branch in the same worktree: from `origin/<default-branch>` for a diversion, or from the current branch for a stack. When the user asks for unrelated work, offer a new branch for it and wait for confirmation. Create another worktree only when the user asks for one, or when two branches must be checked out at once.
@@ -47,6 +52,12 @@ To set up a new worktree, run these steps from an existing checkout:
 4. **Attach the prepared worktree.** If the runtime supports worktree attachments, attach the current session to the final path unless it is already attached there. In Codex, use `create_attachment` with `attachment_type: "worktree"` and the final `path`, or `attach_worktree` where that tool is available. When the checkout moved, attach at the final path before removing the stale attachment. If attachment fails, continue from the final path explicitly and report the integration limit. In Claude Code, skip attachment and continue from the final path.
 
 Follow the runtime's authorization process for each write. Git worktree creation writes repository metadata. AgentTools preparation may move the checkout, write Git metadata and evaluate package manifests. Request outside-sandbox execution for the individual command where those writes require it. AgentTools runs with the caller's permissions. Preparation leaves builds and tests to `swift:validation`.
+
+## History And Cleanup
+
+- Stage only the task's changes. Leave unrelated work in the working tree or index alone. Before pushing, inspect the commits the push would publish. If the push includes earlier unpublished work outside the requested scope, list those commits and get direction first.
+- Remove only branches and worktrees the user named or approved for removal. Verify that each branch is merged into its intended base. For each remote branch, use a lease pinned to the remote head you inspected so a concurrent update prevents deletion.
+- Retry a plausible transient GitHub connection or authentication failure once before diagnosing local SSH configuration. Diagnose repeated failures from the actual output.
 
 ## Commit Identity
 
