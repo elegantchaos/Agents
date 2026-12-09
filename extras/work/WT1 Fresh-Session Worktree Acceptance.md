@@ -6,10 +6,10 @@
 
 ## Finish Condition
 
-- In a fresh Claude Code session, `agt worktree create` followed by at most one approved preparation step lets `agt validate --target <target>` run targeted tests in the new worktree. Bookish supplies the fixture.
-- In a fresh Codex session, `agt worktree create` followed by `attach_worktree` gives an attached workspace at the checkout path `agt` printed.
+- In a fresh Claude Code session, the Git skill's worktree workflow creates and prepares a Bookish checkout at the path printed by `agt worktree path`. Targeted validation runs there.
+- In a fresh Codex session, the workflow prepares a Bookish checkout and attaches the chat at the final path. If Codex initially creates it elsewhere, preparation moves it before initialising submodules. The chat retains the final attachment.
 - The results are journalled, and the Git skill is corrected wherever either flow departs from it.
 
 ## Notes
 
-The guidance is merged and installed; only these runtime checks are outstanding. Attaching an existing project-local worktree in Codex already succeeded. Codex's own instructions prefer its `create_worktree` tool, which takes no destination path; record how that conflict plays out rather than working around it.
+Run these checks after the AgentTools commands and the updated guidance are installed. Use Bookish to exercise submodule initialisation in both runtimes.
