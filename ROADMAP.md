@@ -20,7 +20,7 @@ Sam curates priorities. A proposed item stays proposed until Sam confirms it, an
 | [RP1: Roadmap And Work Items Trial](extras/work/RP1%20Roadmap%20And%20Work%20Items%20Trial.md) | Started |
 | [WT1: Fresh-Session Worktree Acceptance](extras/work/WT1%20Fresh-Session%20Worktree%20Acceptance.md) | Planned |
 
-RP1 runs alongside other work: it collects evidence as the pattern is used. Return point: WT1, starting with a fresh Claude Code session against the Bookish fixture.
+RP1 runs alongside other work: it collects evidence as the pattern is used. Return point: WT1, starting with a fresh session against the Bookish fixture.
 
 ## Next
 

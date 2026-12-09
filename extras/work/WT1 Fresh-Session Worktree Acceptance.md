@@ -6,10 +6,15 @@
 
 ## Finish Condition
 
-- In a fresh Claude Code session, the Git skill's worktree workflow creates and prepares a Bookish checkout at the path printed by `agt worktree path`. Targeted validation runs there.
-- In a fresh Codex session, the workflow prepares a Bookish checkout and attaches the chat at the final path. If Codex initially creates it elsewhere, preparation moves it before initialising submodules. The chat retains the final attachment.
-- The results are journalled, and the Git skill is corrected wherever either flow departs from it.
+Run the Git skill's workflow in fresh sessions against Bookish, with no existing worktree for the task. Cover both creation at the intended path and creation elsewhere. Each run satisfies the following conditions:
+
+- Git lists the prepared checkout at the absolute path printed by `agt worktree path`. The final path printed by `agt worktree prepare` matches it.
+- If the checkout started elsewhere, preparation moves it before initialising submodules. Git lists the checkout only at the final path, and the original checkout path is gone.
+- Submodules are initialised at the final path. Running `agt validate --target <target>` there executes tests and passes. Record the target and result.
+- If the runtime supports worktree attachments, the session is attached at the final path. If the checkout moved, any attachment at its former path has been removed.
+
+Record the initial and final checkout paths and the results in the journal. Correct the Git skill if its instructions fail to produce these outcomes.
 
 ## Notes
 
-Run these checks after the AgentTools commands and the updated guidance are installed. Use Bookish to exercise submodule initialisation in both runtimes.
+Run these checks after installing the updated AgentTools commands and shared guidance.
