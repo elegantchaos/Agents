@@ -13,4 +13,4 @@
 
 Sam clarified that agents should offer to merge eligible PRs and offer to draft and publish releases at the appropriate points. The Git workflow now makes those offers explicit and preserves prior authorisation for the action.
 
-The [GitHub writing reference](../../plugins/baseline/skills/git/references/github-writing.md) owns the shared presentation and Markdown submission rules for PR descriptions and release notes. The Git skill selects it when writing either. The two workflow references own their respective checks and state changes.
+The Git skill selects its [writing reference](../../plugins/baseline/skills/git/references/github-writing.md) for descriptions and release notes and its [validation reference](../../plugins/baseline/skills/git/references/validation.md) for required checks, revision coverage and result reuse. The PR and release workflows own their respective remote objects and state changes. The Swift workflow describes how to use AgentTools to run and confirm the checks.

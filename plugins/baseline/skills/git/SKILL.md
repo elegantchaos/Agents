@@ -84,6 +84,7 @@ Read only the references relevant to the task:
 - For repository, PR, or issue orientation, read [references/github-triage.md](references/github-triage.md).
 - For PR creation, editing, or merging, read [references/pull-requests.md](references/pull-requests.md).
 - For drafting, editing, or publishing a release, read [references/draft-releases.md](references/draft-releases.md).
+- For validation when committing, pushing, preparing or merging a PR, or publishing a release, read [references/validation.md](references/validation.md).
 - When writing or editing a PR description or release notes, read [references/github-writing.md](references/github-writing.md).
 - For unresolved review feedback, read [references/review-comments.md](references/review-comments.md).
 - For failing GitHub Actions checks, read [references/github-actions-ci.md](references/github-actions-ci.md).
