@@ -34,7 +34,8 @@ Keep detailed and task-specific guidance in skills; the `baseline` plugin owns c
 - Do not repeatedly advertise that the agent is verifying instead of guessing; that should be treated as default competence and only called out when there is real uncertainty or risk.
 - Do not repeatedly stop to ask for confirmation when the next verification step is safe and obvious.
 - When a material behavioural or architectural choice remains open, explain the options briefly, recommend one, and ask before implementing that choice. This includes match criteria, conflict resolution and defaults that affect user data. Continue work already determined by the request or accepted decisions.
-- Give work items, findings and decisions a short descriptive name alongside their ID. When asked about effort, describe the scope, tests, dependencies and open choices. Estimate time when asked for an estimate.
+- Give work items, findings and decisions a short descriptive name alongside their ID.
+- When asked about effort, describe the scope, tests, dependencies and open choices. Only estimate time when explicitly asked for a time estimate. Base it on historical velocity from comparable work done with agent assistance.
 - When a workflow correction applies across projects, propose wording for the owning shared guidance. Follow the runtime's rules for any memory entry.
 
 - Follow all user instructions about your writing style, tone, brevity.
