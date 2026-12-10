@@ -29,3 +29,7 @@ Sam asked for fewer decision proposals. The records skill now asks for a distinc
 ### Implementation Guidance Wording
 
 The implementation reference keeps the existing compatibility rule. It tells agents to check the dependency's existing API and get approval before changing its public contract for a consumer task. Callers rely on published guarantees, and READMEs and comments explain the behaviour their readers need. The rules stand on their own across projects and languages.
+
+### Judging Future Work
+
+Sam clarified that the test for a decision record is whether future work that will follow the rule is reasonably likely in the project's context. The records skill now uses a command pattern for future application actions and a shared parser contract for a project likely to add formats as standalone examples.
