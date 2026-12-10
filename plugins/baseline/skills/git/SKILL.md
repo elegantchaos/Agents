@@ -83,10 +83,10 @@ Read only the references relevant to the task:
 
 - For repository, PR, or issue orientation, read [references/github-triage.md](references/github-triage.md).
 - For PR creation, editing, or merging, read [references/pull-requests.md](references/pull-requests.md).
-- For draft releases, read [references/draft-releases.md](references/draft-releases.md).
+- For drafting, editing, or publishing a release, read [references/draft-releases.md](references/draft-releases.md).
+- When writing or editing a PR description or release notes, read [references/github-writing.md](references/github-writing.md).
 - For unresolved review feedback, read [references/review-comments.md](references/review-comments.md).
 - For failing GitHub Actions checks, read [references/github-actions-ci.md](references/github-actions-ci.md).
 
-Keep PRs and release notes factual and scoped to the actual diff. Run `actionlint`
-when changing GitHub Actions workflows if it is installed; otherwise report that
-it was unavailable without installing it solely for validation.
+Run `actionlint` when changing GitHub Actions workflows if it is installed;
+otherwise report that it was unavailable without installing it solely for validation.

@@ -12,3 +12,5 @@
 ## 10 December Follow-Up
 
 Sam clarified that agents should offer to merge eligible PRs and offer to draft and publish releases at the appropriate points. The Git workflow now makes those offers explicit and preserves prior authorisation for the action.
+
+The [GitHub writing reference](../../plugins/baseline/skills/git/references/github-writing.md) owns the shared presentation and Markdown submission rules for PR descriptions and release notes. The Git skill selects it when writing either. The two workflow references own their respective checks and state changes.
