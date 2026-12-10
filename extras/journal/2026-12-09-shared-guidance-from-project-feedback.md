@@ -8,3 +8,7 @@
 - The logging rule follows Logger's implementation. A channel is disabled by default and `debug(_:)`'s release implementation skips the logging and message evaluation. The wording covers useful diagnostics in touched code.
 
 [AgentTools PR #28](https://github.com/elegantchaos/AgentTools/pull/28) records the scheme metadata and stale resource layout cases on the AgentTools roadmap. The SG1 draft is open for wording review. Bookish-specific validation policy, simulator-driving guidance and the greeting note remain outside SG1.
+
+## 10 December Follow-Up
+
+Sam clarified that agents should offer to merge eligible PRs and offer to draft and publish releases at the appropriate points. The Git workflow now makes those offers explicit and preserves prior authorisation for the action.

@@ -4,7 +4,7 @@
 
 - Default new draft releases to `main` unless the user asks for another target. For notes/title-only edits, preserve the existing draft target.
 - Generate notes from the verified commit range, then improve them before creating the draft.
-- Leave upstream PR merges and release publication to the user unless explicitly asked to perform them. Keep prepared releases as drafts.
+- Proactively offer to draft a new release when there is a suitable set of changes to ship and the project's release process supports it. Name the proposed version and target. If drafting is already authorised, prepare the draft.
 - Choose the semantic version by the change's effect on supported consumers, including compatibility and which dependency ranges can receive the release. Ask when the appropriate version is debatable.
 - Treat draft release URLs with an `untagged-...` slug as normal GitHub behavior. Do not call it out unless the release metadata is wrong.
 - Use release tags in `vX.Y.Z` form.
@@ -30,11 +30,10 @@
    - For an existing draft whose tag exists, use `gh release edit <tag> --draft --title <title> --notes-file <notes-path>` after verifying the tag's commit. Editing release metadata cannot move that Git tag.
    - For an existing draft whose tag is absent, use `gh release edit <tag> --draft --target <intended-sha> --title <title> --notes-file <notes-path>` to pin the verified target along with its notes. A different target requires authorization as established in preflight.
 6. Read back the release and verify its tag, title, notes, resolved target commit, and draft state. Report any mismatch before further mutation.
-7. Hand off the draft for review. Publish only when explicitly authorized.
+7. Hand off the draft for review. When the version, target, notes and project release checks are in order, proactively offer to publish it. Publish once the user authorises publication, including when that authorisation is already part of the task. Verify the published release and the commit its tag resolves to.
 
 ## Output Checklist
 
 - Report `new_tag`, `previous_tag`, and the target commit SHA.
 - Report the exact commit range used for notes.
-- Report the draft release URL.
-- Confirm that the release remains in draft state.
+- Report the release URL and whether it is a draft or published.

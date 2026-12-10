@@ -10,6 +10,7 @@
 - Push the intended head before creating a PR or publishing new commits. Editing only a PR title or body does not require a push.
 - If a required push fails, stop the dependent PR operation and report the exact push error.
 - Create new PRs as drafts. When the current task is finished and the intended work and validation are complete, offer to mark the PR ready for review; wait for the user to agree before changing its state. This lets automatic reviews run on the completed work.
+- Proactively offer to merge a PR, including an upstream PR, when the work has been reviewed as required, its merge checks have passed, and merging fits the current task. Name the PR in the offer. If the user has already authorised the merge, proceed once those conditions hold.
 
 ## Workflow
 
