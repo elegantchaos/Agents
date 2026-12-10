@@ -39,3 +39,7 @@ Sam also clarified that existing projects can adopt a decision log for future de
 ### Starting Full Validation Early
 
 Sam clarified that a full validation run can start in the background while the need for a full pass is still open. The Git guidance permits starting early and continuing other work. The Swift guidance supplies the AgentTools command.
+
+### File Cleanup
+
+Sam clarified that agents can offer to delete existing files outside the working tree once they have checked that the files are no longer needed and can explain why. Deletion requires approval. Cleaning up scratch files created for the task has a separate instruction.
