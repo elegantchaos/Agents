@@ -102,10 +102,9 @@ Render `Standard Rules` from `../assets/AGENTS.md` verbatim, substituting only i
 
 Make this offer only on a project's first adoption of the shared baseline: when `AGENTS.md` is missing, or it has neither the previous COMMON.md import line nor the new numbered instructions. Migrating from the previous format alone does not trigger another offer. Skip it when the project already keeps a decision log or the user has already declined.
 
-- Ask whether to enable a decision log and backfill it.
-- If the user agrees, add the decision-log opt-in bullet to `Project Specific Rules`.
-- Backfill the log with the `baseline:records` skill.
-- If the user declines, do not ask again on later refreshes.
+- Ask whether to enable a decision log. If the user agrees, add the decision-log opt-in bullet to `Project Specific Rules`.
+- For an existing project adopting a log, offer backfill as a separate choice using `baseline:records`.
+- Respect either declined offer on later refreshes.
 
 ### Finish
 

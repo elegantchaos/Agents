@@ -176,6 +176,7 @@ Before reporting a decision-record task complete, check each record and report a
 
 ## Backfilling a Decision Log
 
+- When a project first adopts decision records after work is already underway, offer to backfill the log as a separate choice. Start with future decisions if the user declines. Look for past candidates only when the user requests or accepts backfill.
 - When backfilling a decision log, apply the same test for a distinct binding rule and a reasonable expectation of future work it will govern. Look for already established rules in the design documents, journal, `README*`, code structure and dependencies.
 - Present them as a short list, each with a one-line summary and its evidence.
 - Record only the candidates the user confirms.

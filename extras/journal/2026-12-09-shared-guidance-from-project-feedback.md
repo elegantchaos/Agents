@@ -33,3 +33,5 @@ The implementation reference keeps the existing compatibility rule. It tells age
 ### Judging Future Work
 
 Sam clarified that the test for a decision record is whether future work that will follow the rule is reasonably likely in the project's context. The records skill now uses a command pattern for future application actions and a shared parser contract for a project likely to add formats as standalone examples.
+
+Sam also clarified that existing projects can adopt a decision log for future decisions. The records and refresh guidance make historical backfill a separate offer.
