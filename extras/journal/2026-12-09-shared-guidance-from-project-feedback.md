@@ -35,3 +35,7 @@ The implementation reference keeps the existing compatibility rule. It tells age
 Sam clarified that the test for a decision record is whether future work that will follow the rule is reasonably likely in the project's context. The records skill now uses a command pattern for future application actions and a shared parser contract for a project likely to add formats as standalone examples.
 
 Sam also clarified that existing projects can adopt a decision log for future decisions. The records and refresh guidance make historical backfill a separate offer.
+
+### Starting Full Validation Early
+
+Sam clarified that a full validation run can start in the background while the need for a full pass is still open. The Git guidance permits starting early and continuing other work. The Swift guidance supplies the AgentTools command.

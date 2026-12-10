@@ -16,7 +16,7 @@ Formatting and validation run `agt format` and `agt validate` from AgentTools.
   - `agt validate`
 - Full validation of the committed tree:
   - `agt validate --full`
-- Start full validation in the background when preparing to merge:
+- Start full validation in the background:
   - `agt validate --full --background`
 - Report the background result, or wait for a full pass for the current commit:
   - `agt validate --status`
@@ -77,7 +77,7 @@ Run `agt format` after every change. It formats every Swift file in the reposito
 
 Then, after each meaningful code change, run `agt validate --target <target-name>` for each target the change touched. After committing, run `agt validate` to check everything the branch's commits touched. Fix source failures and report the checks that ran and any gaps. Follow `baseline:git` for publication, readiness and merge gates.
 
-To start a required full run, commit first, then use `agt validate --full --background` on the intended revision. Use `agt validate --status` to report the run's scope, commit and outcome.
+To start a full run in the background, commit first, then use `agt validate --full --background` on the intended revision. Use `agt validate --status` to report the run's scope, commit and outcome.
 
 Use `agt validate --wait --full` on a clean checkout of the tested commit to confirm a passing full background result. If it reports a different revision, read the recorded result with `agt validate --status` and inspect `git diff --name-only <validated-commit> HEAD` using the reuse rule in the `baseline:git` validation reference. Run full validation on the current head if there is no passing result that qualifies. Use `--status` or `--wait --full` to check an existing background run. A new foreground run stops and replaces it.
 
