@@ -122,8 +122,9 @@ Before reporting a design-document task complete, check each document against th
 
 ### What to record
 
-- Decision records capture policies or chosen approaches that future design and implementation work must respect, such as an architectural boundary, technology baseline or cross-cutting policy. Record one binding choice per file, with its scope and the reasons that should prevent its accidental reversal.
-- Before proposing a record, identify the binding choice and what future work it constrains. A document that mainly explains a model, algorithm, component interaction or implementation belongs in design or implementation documentation. A design change alone does not justify a decision record; record a distinct binding choice only when there is one. Choices that follow from existing decisions need no separate record. Keep naming and emergent or unconfirmed directions in the journal.
+- Propose a decision record only when you can state a distinct binding rule and name concrete future work that must follow it. Look for expected extensions, independent callers that rely on a shared contract, or replacements that must preserve a boundary. Record one such rule per file, with its scope and the reasons that should prevent its accidental reversal.
+- Using the Command pattern for application actions qualifies because each new action follows the same method and each interface uses the same action behaviour. A standalone subsystem's internal model, algorithm or recovery sequence belongs in its design or implementation documentation when future work elsewhere has no reason to follow it. Preserve useful local rationale with those documents.
+- Check existing decisions and the owning documentation before proposing a record. Put an application of an existing rule in the owning documentation. If the policy itself changes, propose revising its existing record. Keep naming and emergent or unconfirmed directions in the journal.
 - Check decisions before proposing a design or changing code. If the work would conflict with a decision, raise it with the user instead of diverging.
 - State each decision so its policy can be applied on its own. Keep cross-references sparse. When one decision genuinely depends on another, place the prerequisite earlier in the log and link back to it. Resolve ordering before assigning numbers where possible. Discuss renumbering published records before changing their identifiers or links.
 
@@ -165,7 +166,7 @@ Write in the present tense, as current fact and intent. Keep the binding rules a
 
 Before reporting a decision-record task complete, check each record and report any exceptions or unchecked items:
 
-- It states a distinct policy or chosen approach that future design and implementation work must respect; it is not a design document, implementation plan or a restatement of an existing decision.
+- It establishes a new binding rule that concrete future work can apply independently of the local design.
 - The record contains enough scope, rules and context to apply it correctly without reconstructing essential constraints from linked documents.
 - Every section and metadata line adds useful information. Essential obligations and applicability limits sit with the rules they qualify; implied conclusions and repeated summaries, rules and rationale have been removed.
 - Every section stays within the general rules, their scope and essential rationale. Specifics that could change without changing those rules live in supporting documentation; a named technology, type, API or format is essential to the binding choice itself. Nothing links to an implementation plan, delivery order or implementation status, or states details likely to go out of date. Links resolve, and removing detail has not removed binding constraints or useful evidence.
@@ -174,8 +175,7 @@ Before reporting a decision-record task complete, check each record and report a
 
 ## Backfilling a Decision Log
 
-- Offer to backfill the decision log by identifying and recording important decisions that have already been made in the project.
-- Gather candidate decisions already established in the project, from design documents, the journal, `README*`, and the code's structure and dependencies.
+- When backfilling a decision log, use the same test for a distinct binding rule with concrete future work. Look for already established rules in the design documents, journal, `README*`, code structure and dependencies.
 - Present them as a short list, each with a one-line summary and its evidence.
 - Record only the candidates the user confirms.
 - List unconfirmed or still-emerging candidates as deferred in a journal entry when the project keeps a journal; otherwise report them.

@@ -20,6 +20,7 @@ Draft wording for all five baseline and twelve skill proposals is in the owning 
 - **Branch scope.** Sam confirmed that small requested changes, including incidental unrelated fixes, default to the current branch. Commit them as the work proceeds and offer to move commits if the work grows substantial or drifts from the branch's purpose.
 - **Cleanup.** Sam confirmed that agents should offer to remove named branches and worktrees when they look obsolete.
 - **Decision ordering.** Place prerequisites first and discuss renumbering published decisions before changing durable identifiers or links.
+- **Decision proposals.** Name concrete future work that must follow a distinct rule before proposing a record. Keep local design choices and applications of existing rules in their owning documents.
 - **Memory and logging.** Propose shared wording for general corrections and follow the runtime's memory rules. Add diagnostic calls where they help explain operations and failures, with a disabled-by-default channel for each service or subsystem when Logger is present.
 
 ## Original Proposals
