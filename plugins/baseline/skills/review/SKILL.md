@@ -33,7 +33,7 @@ This requirement applies to every review mode, including plans and design docume
 
 Before assessing the subject, list the skills that apply to it: every skill in the `baseline` plugin, always; every skill in the plugin for each language the project uses, such as every `swift` plugin skill in a project with Swift code, or the language's own skill where it has no plugin, such as `python`; and any other skill the project's `AGENTS.md` assigns. Read each skill's `SKILL.md` and every one of its references in full, whether or not the skill marks the reference as required. Then check every file in scope against each applicable skill's checklist.
 
-Complete the reading and checklist coverage before giving a verdict. If you cannot read an applicable skill or a reference covered by this rule, or cannot complete an applicable checklist, identify the gap, report the review as incomplete, and give no verdict. Read the material in full even when time or context is limited. General knowledge of a language or framework does not substitute for its skill.
+Missing skill reading or checklist checks block completion. When you find a gap, go back and do the missing work before reporting the review. Read the material in full even when time or context is limited. General knowledge of a language or framework does not substitute for its skill. If a blocker still makes the required work impossible after you try to resolve it, report which reading or checks are blocked, state that the review is incomplete, and withhold the verdict.
 
 Name the skills read in the Summary. Report checklist deviations in Findings with the governing rule; omit clean checklist results.
 
@@ -235,7 +235,7 @@ Check before reporting the review:
 - The mode was chosen from the request, or the user was asked which was meant.
 - For an entire-codebase review, the scope and map are stated, a split was proposed when the scope exceeded about 10,000 lines, the report follows the codebase structure with the seams and whole-codebase findings first, every package has its own findings, and every package or file not read in full is listed.
 - Intent is stated, or its absence is a finding.
-- All reading and file checks specified in Skill Coverage are complete, and the Summary names the skills read. If coverage is incomplete, identify the gap and give no verdict.
+- Every skill and reference specified in Skill Coverage was read in full. Every file in scope was checked against the applicable skill checklists. The Summary names the skills read.
 - Every decision record was read in full and considered internally, or each missing read is explicitly listed as a coverage gap. If no decision log exists, that is stated.
 - Every applicable decision constraint has checked evidence or an explicit gap; contradictions are findings, and unclear status or supersession is reported when it affects the review.
 - Decision reporting contains only deviations, relevant conflicts or uncertainty, and unresolved coverage gaps; no compliance inventory or clean-result table is included unless explicitly requested. Incomplete decision coverage qualifies the verdict as partial and prevents an unqualified ready verdict or architectural compliance claim.

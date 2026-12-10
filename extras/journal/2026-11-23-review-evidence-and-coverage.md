@@ -5,3 +5,7 @@ The [shared review skill](../../plugins/baseline/skills/review/SKILL.md) now req
 The original draft proposed reading references according to their relevance. During integration on 10 December, the review skill kept the stronger rule already on `main`: read all applicable skills and all their references in every review mode. Missing reading or checklist coverage makes the review incomplete and blocks a verdict.
 
 Both baseline manifests advance to 0.8.43 for distribution through the shared installation workflow. The comparison used published workflows and the Codex rubric. Comparative review performance remains unmeasured.
+
+## 10 December Checklist Follow-Up
+
+Sam flagged wording that could make an incomplete coverage report look like a normal way to finish a review. The checklist now states the reading and file-check completion requirements. Skill Coverage sends reviewers back to finish missing work and reserves incomplete reporting for a blocker they cannot resolve. Both baseline manifests advance to 0.8.44.
