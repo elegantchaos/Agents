@@ -57,7 +57,7 @@ Follow the runtime's authorization process for each write. Git worktree creation
 ## History And Cleanup
 
 - Stage only the task's changes. Leave unrelated work in the working tree or index alone. Before pushing, inspect the commits the push would publish. If the push includes earlier unpublished work outside the requested scope, list those commits and get direction first.
-- Remove only branches and worktrees the user named or approved for removal. Verify that each branch is merged into its intended base. For each remote branch, use a lease pinned to the remote head you inspected so a concurrent update prevents deletion.
+- Proactively offer to remove branches and worktrees that appear obsolete. Name the candidates and why they look obsolete. Once removal is authorised, verify that each branch is merged into its intended base. For each remote branch, use a lease pinned to the remote head you inspected so a concurrent update prevents deletion.
 - Retry a plausible transient GitHub connection or authentication failure once before diagnosing local SSH configuration. Diagnose repeated failures from the actual output.
 
 ## Commit Identity

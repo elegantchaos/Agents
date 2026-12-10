@@ -18,6 +18,7 @@ Draft wording for all five baseline and twelve skill proposals is in the owning 
 - **Validation evidence.** Required validation must pass before merge. A previous pass carries forward only if none of the files changed since the tested commit can affect the result. Projects own readiness checks.
 - **Merge and release offers.** Sam confirmed that agents should offer to merge eligible PRs and offer to draft or publish releases when appropriate. Offers identify the PR or release, and existing authorisation carries through.
 - **Branch scope.** Sam confirmed that small requested changes, including incidental unrelated fixes, default to the current branch. Commit them as the work proceeds and offer to move commits if the work grows substantial or drifts from the branch's purpose.
+- **Cleanup.** Sam confirmed that agents should offer to remove named branches and worktrees when they look obsolete.
 - **Decision ordering.** Place prerequisites first and discuss renumbering published decisions before changing durable identifiers or links.
 - **Memory and logging.** Propose shared wording for general corrections and follow the runtime's memory rules. Add diagnostic calls where they help explain operations and failures, with a disabled-by-default channel for each service or subsystem when Logger is present.
 
