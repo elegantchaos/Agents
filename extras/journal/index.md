@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-10 Evaluation Evidence Reconciliation](2026-12-10-evaluation-evidence-reconciliation.md) — Preserved three distinct November model runs and documented the later isolated validation procedure.
+
 - [2026-12-09 Shared Guidance From Project Feedback](2026-12-09-shared-guidance-from-project-feedback.md) — Adopted the reviewed SG1 wording, integrated review evidence guidance, and recorded two validation follow-ups in AgentTools.
 
 - [2026-12-09 Worktree Placement And Attachment](2026-12-09-worktree-placement-and-attachment.md) — Updated shared guidance for runtime-created worktrees and attachment at the final path.
