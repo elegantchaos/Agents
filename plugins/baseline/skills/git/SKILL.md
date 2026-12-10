@@ -35,9 +35,15 @@ Git and `gh` for operations it does not cover, including Actions logs.
   linked worktrees. Read-only inspection normally needs no escalation.
 - This guidance grants no extra permission to unrelated commands.
 
+## Branch Scope And Integration
+
+- Default to the current branch for small requested changes, especially review follow-ups. Small unrelated changes can share the PR as separate commits, such as a one-file documentation edit.
+- Commit requested changes in focused commits on the current branch as the work proceeds. Offer to split the work into another branch or PR when it becomes substantial or clearly drifts from the branch's original purpose. If the user agrees, move the agreed commits and rewrite the existing branch as needed.
+- When the task requires updating a feature branch to its base, prefer rebasing. Check before merging the base into the feature branch. Get agreement before rewriting a published branch others use, and follow explicit repository rules. A branch being behind its base does not by itself require an update.
+
 ## Worktree Setup
 
-Work in a worktree, on a branch. Don't work in the repository's main checkout unless the user asks you to; a project's AGENTS.md can also say to work in the main checkout or commit straight to the default branch, and then no worktree or branch is needed. When a session starts its first task, work in the worktree the user points it at, such as one holding a PR that another agent wrote or reviewed, and stay on that branch. Otherwise make a worktree without asking. For the rest of the session, reuse that worktree. When the work is diverted, or one PR is stacked on another, commit what is in progress and create the new branch in the same worktree: from `origin/<default-branch>` for a diversion, or from the current branch for a stack. When the user asks for unrelated work, offer a new branch for it and wait for confirmation. Create another worktree only when the user asks for one, or when two branches must be checked out at once.
+Work in a worktree, on a branch. Don't work in the repository's main checkout unless the user asks you to; a project's AGENTS.md can also say to work in the main checkout or commit straight to the default branch, and then no worktree or branch is needed. When a session starts its first task, work in the worktree the user points it at, such as one holding a PR that another agent wrote or reviewed, and stay on that branch. Otherwise make a worktree without asking. For the rest of the session, reuse that worktree. When a split is agreed or one PR is stacked on another, commit what is in progress and create the new branch in the same worktree. Start separate work from `origin/<default-branch>` and stacked work from the current branch. Create another worktree only when the user asks for one, or when two branches must be checked out at once.
 
 To set up a new worktree, run these steps from an existing checkout:
 
@@ -47,6 +53,12 @@ To set up a new worktree, run these steps from an existing checkout:
 4. **Attach the prepared worktree.** If the runtime supports worktree attachments, attach the current session to the final path unless it is already attached there. In Codex, use `create_attachment` with `attachment_type: "worktree"` and the final `path`, or `attach_worktree` where that tool is available. When the checkout moved, attach at the final path before removing the stale attachment. If attachment fails, continue from the final path explicitly and report the integration limit. In Claude Code, skip attachment and continue from the final path.
 
 Follow the runtime's authorization process for each write. Git worktree creation writes repository metadata. AgentTools preparation may move the checkout, write Git metadata and evaluate package manifests. Request outside-sandbox execution for the individual command where those writes require it. AgentTools runs with the caller's permissions. Preparation leaves builds and tests to `swift:validation`.
+
+## History And Cleanup
+
+- Stage only the task's changes. Leave unrelated work in the working tree or index alone. Before pushing, inspect the commits the push would publish. If the push includes earlier unpublished work outside the requested scope, list those commits and get direction first.
+- Proactively offer to remove branches and worktrees that appear obsolete. Name the candidates and why they look obsolete. Once removal is authorised, verify that each branch is merged into its intended base. For each remote branch, use a lease pinned to the remote head you inspected so a concurrent update prevents deletion.
+- Retry a plausible transient GitHub connection or authentication failure once before diagnosing local SSH configuration. Diagnose repeated failures from the actual output.
 
 ## Commit Identity
 
@@ -72,10 +84,11 @@ Read only the references relevant to the task:
 
 - For repository, PR, or issue orientation, read [references/github-triage.md](references/github-triage.md).
 - For PR creation, editing, or merging, read [references/pull-requests.md](references/pull-requests.md).
-- For draft releases, read [references/draft-releases.md](references/draft-releases.md).
+- For drafting, editing, or publishing a release, read [references/draft-releases.md](references/draft-releases.md).
+- For validation when committing, pushing, preparing or merging a PR, or publishing a release, read [references/validation.md](references/validation.md).
+- When writing or editing a PR description or release notes, read [references/github-writing.md](references/github-writing.md).
 - For unresolved review feedback, read [references/review-comments.md](references/review-comments.md).
 - For failing GitHub Actions checks, read [references/github-actions-ci.md](references/github-actions-ci.md).
 
-Keep PRs and release notes factual and scoped to the actual diff. Run `actionlint`
-when changing GitHub Actions workflows if it is installed; otherwise report that
-it was unavailable without installing it solely for validation.
+Run `actionlint` when changing GitHub Actions workflows if it is installed;
+otherwise report that it was unavailable without installing it solely for validation.

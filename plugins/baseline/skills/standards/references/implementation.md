@@ -72,6 +72,8 @@ A project that requires data preservation can state:
 
 - Keep interfaces explicit, intentionally small, and unsurprising.
 - Avoid hidden coupling and unexpected side effects.
+- When changing a consumer, check the dependency's existing API first. Keep consumer-specific policy in the consumer. If a requirement belongs in the dependency's public contract and the existing API cannot meet it, propose an API change and get approval before making it, even if the user owns both projects.
+- Base caller behaviour on published guarantees. State API guarantees in terms that hold across supported implementations.
 - Do not add external dependencies without explicit permission and clear justification. Each dependency should remove meaningful complexity or provide capability the standard library and existing dependencies do not supply.
 - Keep secrets and credentials out of source control and out of committed configuration.
 - Use wrappers and adapters only when they have a concrete responsibility, such as translating an external contract, enforcing isolation, or managing resource lifetime. Explain why that boundary is needed.
@@ -94,6 +96,7 @@ A project that requires data preservation can state:
 ## Documentation
 
 - Keep documentation factual and concise. Describe current behavior in implementation and usage documentation, and the current intended design in design documents.
+- Explain the behaviour or contract the reader needs in the README or documentation comment itself. Cite a decision record when its rationale adds useful context.
 - Use `baseline:records` for design-document confirmation, shape, terminology and the boundary between design, implementation status and project history. The instruction to keep documentation current does not waive its confirmation gate.
 - Update when workflows, commands, designs, architecture or implementation changes.
 - Avoid historical framing. Describe current behavior or intent according to the document's purpose.

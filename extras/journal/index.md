@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-09 Shared Guidance From Project Feedback](2026-12-09-shared-guidance-from-project-feedback.md) — Drafted the SG1 wording in the owning files for Sam's review and recorded two validation follow-ups in AgentTools.
+
 - [2026-12-09 Worktree Placement And Attachment](2026-12-09-worktree-placement-and-attachment.md) — Updated shared guidance for runtime-created worktrees and attachment at the final path.
 
 - [2026-11-23 How Much Detail A Design Holds](2026-11-23-design-detail.md): the records skill makes communicating the overall shape a design document's primary purpose, draws the design/implementation line at commitment, not level of detail, and checks each detail for commitment, necessity and placement; bulky contracts go in detailed subsections or linked design documents; the design guidance is reordered to follow its own progressive disclosure; diagrams are hand-written SVG instead of Excalidraw; baseline plugin 0.8.39.
