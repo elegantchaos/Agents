@@ -8,4 +8,4 @@ Both baseline manifests advance to 0.8.43 for distribution through the shared in
 
 ## 10 December Checklist Follow-Up
 
-Sam flagged wording that could make an incomplete coverage report look like a normal way to finish a review. The checklist now states the reading and file-check completion requirements. Skill Coverage sends reviewers back to finish missing work and reserves incomplete reporting for a blocker they cannot resolve. Both baseline manifests advance to 0.8.44.
+Sam flagged wording that could make an incomplete coverage report look like a normal way to finish a review. [Agents PR #67](https://github.com/elegantchaos/Agents/pull/67) puts the reading and file-check requirements directly in the checklist. Skill Coverage sends reviewers back to finish missing work and reserves incomplete reporting for a blocker they cannot resolve. Both baseline manifests advance to 0.8.44. [RQ1](../work/RQ1%20Review%20Quality%20Evaluation.md) tracks behavioural evaluation of the revised gate.
