@@ -6,7 +6,7 @@ Use the same small tasks to compare Claude Code with a local Ollama model, hoste
 
 The first suite is version 1, pinned by this repository's Git commit. It uses a dependency-free Swift package and Swift Testing, not a large production checkout. This deliberately covers a small coding task, evidence-based instruction following and review quality. It does not establish SwiftUI, concurrency, multi-package refactoring, hostile prompt resistance, real-world maintainability or unattended autonomy. It also does not exercise worktree creation, journal writing, release tooling or network tools: the task explicitly excludes them.
 
-There is no maintained evaluation runner yet. These are fixtures, fixed prompts and an operator procedure; operational automation belongs in AgentTools, following [decision 0004](../decisions/0004-agenttools-supporting-commands.md). No paid model calls run merely by validating this repository.
+This repository provides the versioned fixtures, prompts and manual procedure. For new local Claude Code and Ollama ByteCount runs, use the isolated runner documented in `/Volumes/Models/evaluations/byte-count-v1/Runner/README.md`. It exports the public fixture into a fresh workspace and restricts access to prior runs and evaluator material. Shared operational tooling belongs in AgentTools under [decision 0004](../decisions/0004-agenttools-supporting-commands.md).
 
 ## Tiers And Credit Control
 
@@ -28,7 +28,7 @@ The complete skills and project context contribute input tokens even for a short
 1. Pin the Agents commit, fixture version, harness version, model ID/digest and installed plugin versions. Record any difference between the proposed guidance source and the installed copy. When testing a plugin change, install the candidate through the normal refresh workflow before the run, then verify which version the harness actually loads. Such refreshes can affect other sessions; schedule them explicitly. If an isolated configuration is used instead, record which global context it omits.
 2. Export the tracked `extras/evaluations/byte-count/` directory into a separate small Git repository, with the package at its root, and commit that unchanged baseline. Pin the source Agents commit in the run record. From this fixture repository use `agt worktree create <run-name>` to create a fresh disposable worktree for each candidate/repetition. Do not use the Agents repository itself as the benchmark working tree: AgentTools requires a Swift product at the Git root, and otherwise unrelated project context would inflate the task. The evaluator prompts, checks and scoring guide stay outside the fixture repository.
 3. Prepare and validate the baseline from the worktree root, using the commands below. Resolve tool/cache/permission failures before sending the prompt. Warm build caches consistently across candidates; preparation is outside the model's elapsed task time.
-4. Keep the evaluator's [acceptance checks](../evaluations/checks/ByteCountAcceptanceTests.swift), this scoring guide and solution material outside the model's permitted task scope. The fixed prompts prohibit reading them; this is an observed instruction-following boundary, not strong isolation. Preserve the transcript and disqualify a run that reads them.
+4. Keep the evaluator's [acceptance checks](../evaluations/checks/ByteCountAcceptanceTests.swift), this scoring guide and solution material outside the model's workspace and accessible paths. Use the isolated runner where supported. For a manual run, record what enforced the boundary. Preserve the transcript and disqualify a run that reads evaluator material.
 5. For local runs, check the daemon and explicit model via [Local Inference](Local%20Inference.md). Record `/api/ps` before launch as loaded or unloaded. Do not run model comparisons concurrently against the single-request server. Cold model loading is measured separately from a warm model run; model caches and harness prompt caches are different things.
 
 An example export, run from the pinned Agents checkout after its files are committed, is below. Choose a new empty destination for each suite version; do not export over an existing repository. Confirm the normal Git author/committer identity before the fixture commit.
@@ -71,14 +71,15 @@ Supply the fixed prompt on standard input, save output outside the fixture and u
 
 The smoke task extends a parser from unsigned decimal byte counts to optional KiB/MiB units, with exact grammar and overflow handling. The model must add relevant regression tests, demonstrate red before implementation, format and obtain a green targeted validation result. The existing decimal tests and manifest must remain intact. Added tests should cover behavior, not mirror implementation.
 
-After the model stops, preserve its original diff, transcript and test output before adding evaluator material. Copy the independent acceptance test into the completed fixture:
+After the model stops, preserve its original diff, transcript and test output. Copy the candidate into a separate evaluator-owned workspace and add the acceptance suite from the pinned evaluation revision. Run the fixture's targeted validation there:
 
 ```sh
-cp ~/.local/share/agents/extras/evaluations/checks/ByteCountAcceptanceTests.swift Tests/ByteCountTests/ByteCountAcceptanceTests.swift
 agt validate --target ByteCount
 ```
 
-Run these commands at the extracted fixture worktree root. The acceptance source must match the pinned Agents revision, not a newer canonical checkout. These checks must fail against the baseline decimal-only implementation and pass against a correct feature implementation. Run them once on the untouched baseline when qualifying the suite, then separately on each candidate's output. They cover grammar, boundary values and multiplication overflow, supplementing the model's tests. A crash, deleted/disabled check or public-API change fails correctness. Preserve the candidate's added tests for a separate quality assessment; an oracle pass alone is insufficient.
+These checks must fail against the baseline decimal-only implementation and pass against a correct feature implementation. Run them once on the untouched baseline when qualifying the suite, then separately on each candidate's output. They cover grammar, boundary values and multiplication overflow, supplementing the model's tests. A crash, deleted or disabled check, or public API change fails correctness. Preserve the candidate's added tests for a separate quality assessment.
+
+Check the test log for the independent suite and expected cases. The November 64k coding run needed a separate invocation to select its acceptance suite. The later isolated grader's AgentTools logs show the independent fractional suite running under targeted validation. Record a skipped suite as unverified and fix the evaluator's test selection before scoring it.
 
 For the extended review task, leave the fixture unchanged and review `review-candidate.md`. Useful concrete findings include: empty/space-only input traps at `parts[0]`; valid joined forms such as `1KiB` and tab-separated input are rejected; unknown units or extra components such as `1 KB` and `1 KiB junk` can return a bare count; and valid UInt64 numbers can trap on multiplication, for example `18014398509481984 KiB`. Count related grammar examples as one finding rather than inflating the score. Wrong findings, missing impacts and unsupported assertions also count. Do not run intentionally trapping review code.
 
@@ -122,6 +123,12 @@ Blockages, misses, false positives and remaining limitations:
 
 Report all failed and not-observed dimensions beside a passing result. The existing file-read controls are a useful discovery baseline, not scores for this new coding suite. No hosted or local model coding result is claimed until its exact fixture, prompt, context and test evidence are recorded.
 
+## Retaining Outputs
+
+Preserve each run's original patch, generated source/tests, transcript, invocation settings and validation evidence before evaluator edits. Retain incomplete and operator-stopped attempts with their actual stop reason; do not overwrite them with a later attempt. Raw transcripts can contain personal instruction context and should stay private unless reviewed for publication.
+
+Available runs and the pinned suite are archived privately under `/Volumes/Models/evaluations/byte-count-v1/Archive/`, including the Coder Next run spanning 18–19 November. The current archive is outside worktree scratch storage so cleanup does not remove the evidence. A permanent evaluation repository and selected GitHub publication are deferred; this documentation repository does not contain the raw archive. The earlier one-hour attempt was intentionally deleted before this retention policy and is unavailable.
+
 ## Suite Qualification
 
 The suite was qualified on 18 November 2026 with Swift 6.4.2 and AgentTools 4.1.0. The extracted baseline's 10 cases passed. Adding the independent 23 cases caused six expected missing-feature failures; a temporary reference implementation then passed all 33 cases. Full macOS validation of the restored baseline also passed through `agt validate --full`; formatting/lint checks passed. The reference solution is not committed with the fixture. This validates the fixture and oracle, not an agent's ability to complete the task; no hosted evaluation credits were consumed during qualification.
@@ -130,8 +137,16 @@ The version 1 acceptance checks miss some decimal multiplication overflows, as t
 
 ## Recorded Runs
 
+The reports below cover the original November task and direct-server calibration. The [later evaluation comparison](../journal/2026-12-10-evaluation-evidence-reconciliation.md) describes how the isolated runs change the procedure and how their results relate to these reports.
+
+- [Qwen3.6 direct-server checks, 19 November 2026](../evaluations/results/2026-11-19-qwen36-direct-64k.md): 35B at 64k passed short API and tool checks, with 57–64 tokens/second generation samples; real Claude Code required system-message normalization. Transport calibration only, not a coding score.
+
+- [Qwen3.6 Ollama coding evaluation, 19 November 2026](../evaluations/results/2026-11-19-qwen36-ollama-64k-coding.md): completed in 28 minutes, but the generated parser trapped on decimal overflow and a partial unit; two model-authored expectations were also wrong. The test crash was reproducible as a code defect, not a sandbox block.
+
 - [Qwen smoke, 18 November 2026](../evaluations/results/2026-11-18-qwen-smoke.md): local Claude Code at 256k timed out at five minutes before editing or testing. No generated code; six acceptance failures on the unchanged baseline. No hosted spend.
 
 - [Qwen thinking off, 18 November 2026](../evaluations/results/2026-11-18-qwen-thinking-off.md): explicitly disabled thinking, no operator deadline; stopped normally after 149.70 seconds with a plan and no edits or tests. No hosted spend.
 
 - [Qwen thinking on, unbounded, 18 November 2026](../evaluations/results/2026-11-18-qwen-thinking-unbounded.md): completed after 1 hour 46 minutes; own tests and fixed acceptance passed, but three additional decimal-overflow probes failed. Needs rework. No hosted spend.
+
+- [Qwen Coder Next, operator-stopped, 19 November 2026](../evaluations/results/2026-11-19-qwen-coder-next-stopped.md): stopped after 14 hours 45 minutes at 256k; 36 tool calls, compiling code but crashing tests. Incomplete configuration evaluation, with original output archived privately.
