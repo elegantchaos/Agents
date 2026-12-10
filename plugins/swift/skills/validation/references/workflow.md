@@ -79,7 +79,7 @@ Then, after each meaningful code change, run `agt validate --target <target-name
 
 To start a required full run, commit first, then use `agt validate --full --background` on the intended revision. Use `agt validate --status` to report the run's scope, commit and outcome.
 
-Use `agt validate --wait --full` on a clean checkout of the tested commit to confirm a passing full background result. If it reports a different revision, read the recorded result with `agt validate --status` and inspect `git diff <validated-commit> HEAD` using the reuse rule in `baseline:git`. Run full validation on the current head if inputs changed or the required evidence is missing. Use `--status` or `--wait --full` to check an existing background run. A new foreground run stops and replaces it.
+Use `agt validate --wait --full` on a clean checkout of the tested commit to confirm a passing full background result. If it reports a different revision, read the recorded result with `agt validate --status` and inspect `git diff --name-only <validated-commit> HEAD` using the reuse rule in `baseline:git`. Run full validation on the current head if there is no passing result that qualifies. Use `--status` or `--wait --full` to check an existing background run. A new foreground run stops and replaces it.
 
 When CI does not enforce full validation, confirm the local result before merging.
 

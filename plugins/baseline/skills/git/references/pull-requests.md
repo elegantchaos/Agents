@@ -4,7 +4,7 @@
 
 - Make every change to `main` through a pull request. Keep direct pushes and local merges off `main`.
 - Inspect branch protection or rulesets when relevant. Configure them only when requested. Do not require a full-validation status check until CI actually runs it reliably for the repository.
-- Full validation gates merge where the repository requires it. Before merging, verify a passing full result for the PR's latest commit that affects build or validation inputs. Record the result and tested commit on the PR. Inspect the actual diff before reusing a result after later edits. Prose and source comments qualify when they leave build and validation inputs unaffected. Comments can affect generated output or checks.
+- Before merging, verify that the repository's required validation has passed. Reuse an earlier pass only if none of the files changed since the tested commit can affect the validation result. Record the result and tested commit on the PR.
 - Follow project-specific checks for marking a PR ready.
 - Honor established change scope. Inspect status and the diff, stage explicit paths, and preserve unrelated work. Ask only when ownership or intended scope is ambiguous; do not default to `git add -A` in a mixed tree.
 - Push the intended head before creating a PR or publishing new commits. Editing only a PR title or body does not require a push.
