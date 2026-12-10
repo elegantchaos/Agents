@@ -17,6 +17,7 @@ Draft wording for all five baseline and twelve skill proposals is in the owning 
 - **Approval and diagnosis.** A material behavioural choice needs direction, including a small change that decides what happens to user data. Agents can retry the same check in a context they are authorised to use. Leave deletion of existing files outside the working tree to Sam and allow agents to clean up scratch files they created.
 - **Validation evidence.** Required validation must pass before merge. A previous pass carries forward only if none of the files changed since the tested commit can affect the result. Projects own readiness checks.
 - **Merge and release offers.** Sam confirmed that agents should offer to merge eligible PRs and offer to draft or publish releases when appropriate. Offers identify the PR or release, and existing authorisation carries through.
+- **Branch scope.** Sam confirmed that small requested changes, including incidental unrelated fixes, default to the current branch. Commit them as the work proceeds and offer to move commits if the work grows substantial or drifts from the branch's purpose.
 - **Decision ordering.** Place prerequisites first and discuss renumbering published decisions before changing durable identifiers or links.
 - **Memory and logging.** Propose shared wording for general corrections and follow the runtime's memory rules. Add diagnostic calls where they help explain operations and failures, with a disabled-by-default channel for each service or subsystem when Logger is present.
 

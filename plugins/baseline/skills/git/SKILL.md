@@ -37,12 +37,13 @@ Git and `gh` for operations it does not cover, including Actions logs.
 
 ## Branch Scope And Integration
 
-- Keep a requested bundle of small changes or a follow-up to an open PR on one branch. Ask before splitting the work across PRs.
+- Default to the current branch for small requested changes, especially review follow-ups. Small unrelated changes can share the PR as separate commits, such as a one-file documentation edit.
+- Commit requested changes in focused commits on the current branch as the work proceeds. Offer to split the work into another branch or PR when it becomes substantial or clearly drifts from the branch's original purpose. If the user agrees, move the agreed commits and rewrite the existing branch as needed.
 - When the task requires updating a feature branch to its base, prefer rebasing. Check before merging the base into the feature branch. Get agreement before rewriting a published branch others use, and follow explicit repository rules. A branch being behind its base does not by itself require an update.
 
 ## Worktree Setup
 
-Work in a worktree, on a branch. Don't work in the repository's main checkout unless the user asks you to; a project's AGENTS.md can also say to work in the main checkout or commit straight to the default branch, and then no worktree or branch is needed. When a session starts its first task, work in the worktree the user points it at, such as one holding a PR that another agent wrote or reviewed, and stay on that branch. Otherwise make a worktree without asking. For the rest of the session, reuse that worktree. When the work is diverted, or one PR is stacked on another, commit what is in progress and create the new branch in the same worktree: from `origin/<default-branch>` for a diversion, or from the current branch for a stack. When the user asks for unrelated work, offer a new branch for it and wait for confirmation. Create another worktree only when the user asks for one, or when two branches must be checked out at once.
+Work in a worktree, on a branch. Don't work in the repository's main checkout unless the user asks you to; a project's AGENTS.md can also say to work in the main checkout or commit straight to the default branch, and then no worktree or branch is needed. When a session starts its first task, work in the worktree the user points it at, such as one holding a PR that another agent wrote or reviewed, and stay on that branch. Otherwise make a worktree without asking. For the rest of the session, reuse that worktree. When a split is agreed or one PR is stacked on another, commit what is in progress and create the new branch in the same worktree. Start separate work from `origin/<default-branch>` and stacked work from the current branch. Create another worktree only when the user asks for one, or when two branches must be checked out at once.
 
 To set up a new worktree, run these steps from an existing checkout:
 
