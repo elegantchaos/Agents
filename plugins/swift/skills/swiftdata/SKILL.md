@@ -9,15 +9,20 @@ metadata:
 
 Write and review SwiftData code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues.
 
-Review process:
+## Required References
 
-1. Check for core SwiftData issues using `references/core-rules.md`.
-1. Check that predicates are safe and supported using `references/predicates.md`.
-1. If the project uses CloudKit, check for CloudKit-specific constraints using `references/cloudkit.md`.
-1. If the project targets iOS 18+, check for indexing opportunities using `references/indexing.md`.
-1. If the project targets iOS 26+, check for class inheritance patterns using `references/class-inheritance.md`.
+Read these before writing, changing, or reviewing SwiftData code:
 
-If doing partial work, load only the relevant reference files.
+- `references/core-rules.md`: autosaving, relationships, delete rules, property restrictions, and `FetchDescriptor` optimization.
+- `references/predicates.md`: supported predicate operations, dangerous patterns that crash at runtime, and unsupported methods.
+
+## Further References
+
+Read these when the task touches their topic:
+
+- `references/cloudkit.md`: uniqueness, optionality, and eventual consistency, for projects that use SwiftData with CloudKit.
+- `references/indexing.md`: single and compound property indexes, for projects that target iOS 18 or later.
+- `references/class-inheritance.md`: model subclassing, including `@available` requirements, schema setup, and predicate filtering, for projects that target iOS 26 or later.
 
 
 ## Local Integration Notes
@@ -32,6 +37,20 @@ If doing partial work, load only the relevant reference files.
 - Prefer current SwiftData APIs supported by the project toolchain. Use the `swift:language` skill for baseline toolchain expectations.
 - The user strongly prefers to use SwiftData across the board. Do not suggest Core Data functionality unless it is a feature that cannot be solved with SwiftData.
 - Do not introduce third-party frameworks without asking first.
+
+
+## Checklist
+
+Check every changed file that uses SwiftData before reporting work complete:
+
+- Relationships state their delete rule and inverse explicitly, with `@Relationship` on one side only.
+- Model instances and `ModelContext` stay in their own actor. Persistent identifiers cross actors, and the receiver fetches the model again.
+- Nothing relies on a persistent identifier before the model's first save.
+- `save()` is called explicitly wherever correctness depends on the data being stored.
+- Predicates use only stored properties and the operations `references/predicates.md` allows, with no `isEmpty == false`.
+- `@Query` appears only in SwiftUI views.
+- Each model has at most one `#Unique`, no property named `description`, and no property observers. `@Transient` properties have default values.
+- With CloudKit, there are no uniqueness constraints, every property is optional or has a default value, and every relationship is optional.
 
 
 ## Output Format
@@ -101,12 +120,3 @@ final class DestinationStore {
 3. **Incorrect behavior (high):** `@Query` on line 5 of DestinationListView.swift only works inside SwiftUI views.
 
 End of example.
-
-
-## References
-
-- `references/core-rules.md` - autosaving, relationships, delete rules, property restrictions, and FetchDescriptor optimization.
-- `references/predicates.md` - supported predicate operations, dangerous patterns that crash at runtime, and unsupported methods.
-- `references/cloudkit.md` - CloudKit-specific constraints including uniqueness, optionality, and eventual consistency.
-- `references/indexing.md` - database indexing for iOS 18+, including single and compound property indexes.
-- `references/class-inheritance.md` - model subclassing for iOS 26+, including @available requirements, schema setup, and predicate filtering.
