@@ -82,6 +82,10 @@ A project that requires data preservation can state:
 ## Failure Handling And Resource Ownership
 
 - Make failure and cancellation behavior explicit at operation boundaries, including whether partial work can remain. Follow the operation's contract and documented project requirements.
+- For an operation with several steps, work out what is left behind if each step fails or is cancelled. Order the steps so that every stopping point leaves valid state. Good ordering often makes recovery machinery unnecessary.
+- Record progress, such as a checkpoint, cursor or completion flag, only after the work it covers has been stored durably.
+- Do destructive steps last, once whatever replaces the old data has been stored. This is about the data an operation is handling; it does not require preserving data across storage-format changes.
+- When an operation covers several items and some fail, report which ones, and do not mark the whole operation complete.
 - Propagate failures with enough context to diagnose the cause. Do not silently swallow errors, substitute success-shaped defaults, or expose secrets in diagnostics.
 - Give resources a clear owner and lifetime. Release owned resources on success, failure, and cancellation, using the language or framework's established mechanisms.
 - Honor cancellation and avoid leaving work running after its owner has finished. Preserve meaningful distinctions between cancellation and failure.
