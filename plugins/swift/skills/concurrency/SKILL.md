@@ -9,22 +9,27 @@ metadata:
 
 Review Swift concurrency code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues.
 
-Review process:
+## Required References
 
-1. Scan for known-dangerous patterns using `references/hotspots.md` to prioritize what to inspect.
-1. Check for recent Swift 6.2 concurrency behavior using `references/new-features.md`.
-1. Validate actor usage for reentrancy and isolation correctness using `references/actors.md`.
-1. Ensure structured concurrency is preferred over unstructured where appropriate using `references/structured.md`.
-1. Check unstructured task usage for correctness using `references/unstructured.md`.
-1. Verify cancellation is handled correctly using `references/cancellation.md`.
-1. Validate async stream and continuation usage using `references/async-streams.md`.
-1. Check bridging code between sync and async worlds using `references/bridging.md`.
-1. Review any legacy concurrency migrations using `references/interop.md`.
-1. Cross-check against common failure modes using `references/bug-patterns.md`.
-1. If the project has strict-concurrency errors, map diagnostics to fixes using `references/diagnostics.md`.
-1. If reviewing tests, check async test patterns using `references/testing.md`.
+Read these before writing, changing, or reviewing Swift concurrency code:
 
-If doing a partial review, load only the relevant reference files.
+- `references/new-features.md`: build settings that decide where code runs, and Swift 6.2 changes: default actor isolation, isolated conformances, `@concurrent`, `Task.immediate`, isolated deinit, task naming, and priority escalation.
+- `references/actors.md`: actor reentrancy, shared-state annotations, global actor inference, and isolation patterns.
+- `references/unstructured.md`: `Task` and `Task.detached`, and when `Task {}` is a code smell.
+- `references/cancellation.md`: cancellation propagation, cooperative checking, and broken cancellation patterns.
+- `references/bug-patterns.md`: common concurrency failure modes and their fixes.
+
+## Further References
+
+Read these when the task touches their topic:
+
+- `references/hotspots.md`: search targets for finding dangerous patterns in existing code. Start here when reviewing.
+- `references/structured.md`: `async let`, task groups over loops, discarding task groups, partial results, and concurrency limits.
+- `references/async-streams.md`: `AsyncStream` factory, continuation lifecycle, and back pressure.
+- `references/bridging.md`: checked continuations, delegates and callbacks, and `@unchecked Sendable`.
+- `references/interop.md`: migrating from GCD, `Mutex` and locks, completion handlers, delegates, and Combine.
+- `references/diagnostics.md`: strict-concurrency compiler errors, protocol conformance fixes, and likely remedies.
+- `references/testing.md`: test isolation, race detection, and routing to Swift Testing's async test guidance.
 
 
 ## Local Integration Notes
@@ -45,6 +50,21 @@ If doing a partial review, load only the relevant reference files.
 - If an API offers both `async`/`await` and closure-based variants, always prefer `async`/`await` unless the project is explicitly constrained to an older toolchain that cannot support the modern form.
 - Do not introduce third-party concurrency frameworks without asking first.
 - Do not suggest `@unchecked Sendable` to fix compiler errors. It silences the diagnostic without fixing the underlying race. Prefer actors, value types, or `sending` parameters instead. The only legitimate use is for types with internal locking that are provably thread-safe.
+
+
+## Checklist
+
+Check every changed file that uses Swift concurrency before reporting work complete:
+
+- Conclusions about where a `nonisolated` async function runs match the target's build settings. CPU-heavy work that must leave the caller's actor is marked `@concurrent`.
+- State read before an `await` is not assumed unchanged after it.
+- Related child work uses `async let` or a task group. No `Task {}` in a loop, and none in `onAppear()`.
+- Each stored task has an owner that cancels it before replacing it and at the end of the owner's life. The task does not keep that owner alive and stop the cancellation from running.
+- Long-running and CPU-bound loops check for cancellation where it is safe to stop.
+- `CancellationError` is handled separately from failures.
+- Errors thrown inside a `Task {}` closure are handled there or by code that awaits the task.
+- Every continuation is resumed exactly once on every path. Every stream is finished, and a high-throughput stream has a buffering policy.
+- Any `@unchecked Sendable` or `nonisolated(unsafe)` is backed by synchronization or immutability you have verified.
 
 
 ## Output Format
@@ -115,19 +135,3 @@ try await withThrowingTaskGroup(of: Data.self) { group in
 2. **Structure (medium):** Unstructured tasks in loop on line 34 lose cancellation propagation.
 
 End of example.
-
-
-## References
-
-- `references/hotspots.md` - Grep targets for code review: known-dangerous patterns and what to check for each.
-- `references/new-features.md` - Swift 6.2 changes that alter review advice: default actor isolation, isolated conformances, caller-actor async behavior, `@concurrent`, `Task.immediate`, task naming, and priority escalation.
-- `references/actors.md` - Actor reentrancy, shared-state annotations, global actor inference, and isolation patterns.
-- `references/structured.md` - Task groups over loops, discarding task groups, concurrency limits.
-- `references/unstructured.md` - Task vs Task.detached, when Task {} is a code smell.
-- `references/cancellation.md` - Cancellation propagation, cooperative checking, broken cancellation patterns.
-- `references/async-streams.md` - AsyncStream factory, continuation lifecycle, back-pressure.
-- `references/bridging.md` - Checked continuations, wrapping legacy APIs, `@unchecked Sendable`.
-- `references/interop.md` - Migrating from GCD, `Mutex`/locks, completion handlers, delegates, and Combine.
-- `references/bug-patterns.md` - Common concurrency failure modes and their fixes.
-- `references/diagnostics.md` - Strict-concurrency compiler errors, protocol conformance fixes, and likely remedies.
-- `references/testing.md` - Test isolation, race detection, and routing to Swift Testing's async test guidance.

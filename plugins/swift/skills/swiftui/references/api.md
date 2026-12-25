@@ -15,7 +15,7 @@ Use APIs that are available for the project's deployment target. Put new SDK-spe
 - You can fill and stroke a shape with two chained modifiers; you do *not* need an overlay for the stroke. The overlay was required previously, but this is fixed in iOS 17 and later.
 - When referencing images from an asset catalog, prefer the generated symbol asset API when the project is configured to use them: `Image(.avatar)` rather than `Image("avatar")`.
 - When targeting iOS 26 and later, SwiftUI has a native `WebView` view type that replaces almost all uses of hand-wrapped `WKWebView` inside `UIViewRepresentable`. To use it, make sure to include `import WebKit`.
-- `ForEach` over an `enumerated()` sequence should not convert to an array first. Use `ForEach(items.enumerated(), id: \.element.id)` directly.
+- When the deployment target is iOS 26 or macOS 26 or later, pass an `enumerated()` sequence to `ForEach` directly: `ForEach(items.enumerated(), id: \.element.id)`. Earlier targets need an array: `ForEach(Array(items.enumerated()), id: \.element.id)`.
 - When hiding scroll indicators, use `.scrollIndicators(.hidden)` rather than `showsIndicators: false` in the initializer.
 - Never use `Text` concatenation with `+`.
 

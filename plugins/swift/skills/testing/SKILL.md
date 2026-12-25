@@ -9,15 +9,20 @@ metadata:
 
 Write and review Swift Testing code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues.
 
-Review process:
+## Required References
 
-1. Ensure tests follow core Swift Testing conventions using `references/core-rules.md`.
-1. Validate test structure, assertions, dependency injection, and other best practices using `references/writing-better-tests.md`.
-1. Check async test synchronization, cancellation, confirmations, time limits, actor isolation, and networking mocks using `references/async-tests.md`.
-1. Ensure new features like raw identifiers, test scopes, exit tests, and attachments are used correctly using `references/new-features.md`.
-1. If migrating from XCTest, follow the conversion guidance in `references/migrating-from-xctest.md`.
+Read these before writing, changing, or reviewing tests:
 
-`references/core-rules.md` and `references/writing-better-tests.md` are required whenever tests are written, changed, or reviewed. Read the other references when the work touches their topic.
+- `references/core-rules.md`: structs over classes, `init`/`deinit` over `setUp`/`tearDown`, parallel execution, parameterized tests, `withKnownIssue`, and tags.
+- `references/writing-better-tests.md`: test hygiene, structuring tests, hidden dependencies, `#expect` and `#require`, `Issue.record()`, `#expect(throws:)`, and verification methods.
+
+## Further References
+
+Read these when the task touches their topic:
+
+- `references/async-tests.md`: serialized tests, readiness, completion, teardown, cancellation, `confirmation()`, time limits, actor isolation, callback APIs, and networking mocks. Read it for any test that is `async` or covers asynchronous code.
+- `references/new-features.md`: raw identifiers, range-based confirmations, test scoping traits, exit tests, attachments, `ConditionTrait.evaluate()`, and the updated `#expect(throws:)` return value.
+- `references/migrating-from-xctest.md`: XCTest conversion steps, assertion mappings, and floating-point tolerance via Swift Numerics.
 
 
 ## Local Integration Notes
@@ -46,6 +51,22 @@ Swift Testing evolves quickly, so some details will vary by toolchain version an
 - Prefer focused unit and integration tests over heavy end-to-end coverage unless the risk clearly requires full-stack validation.
 - Test through stable interfaces where possible, and keep tests explicit and readable.
 - Cover important edge cases and failure paths touched by the change.
+
+
+## Checklist
+
+Check every changed test file before reporting work complete:
+
+- New behavior, bug fixes, edge cases and failure paths touched by the change are covered.
+- Every test makes at least one check, such as `#expect`, `#require` or a confirmation, that would fail if the behavior broke.
+- Tests sit with the code they cover, and moved or renamed code has taken its tests with it.
+- Each test can run in any order and in parallel. Shared state, time, randomness, `UserDefaults` and networking are injected or isolated.
+- Preconditions and optionals use `#require`, with no force unwraps.
+- Error tests name the specific error.
+- Boolean expectations compare with `== false` instead of negating with `!`.
+- Repetitive tests are parameterized.
+- Suites are structs unless they need a class, and `@Suite` appears only to add a name or traits.
+- Async tests await the operation or an explicit signal. None relies on sleeping or yielding.
 
 
 ## Output Format
@@ -102,12 +123,3 @@ let first = try #require(users.first)
 3. **Assertions (medium):** Force-unwrap on line 30 should use `#require` to unwrap safely and stop the test early on failure.
 
 End of example.
-
-
-## References
-
-- `references/core-rules.md` - core Swift Testing rules: structs over classes, `init`/`deinit` over setUp/tearDown, parallel execution, parameterized tests, `withKnownIssue`, and tags.
-- `references/writing-better-tests.md` - test hygiene, structuring tests, hidden dependencies, `#expect` vs `#require`, `Issue.record()`, `#expect(throws:)`, and verification methods.
-- `references/async-tests.md` - serialized tests, readiness, completion, teardown, cancellation, `confirmation()`, time limits, actor isolation, callback APIs, and networking mocks.
-- `references/new-features.md` - raw identifiers, range-based confirmations, test scoping traits, exit tests, attachments, `ConditionTrait.evaluate()`, and the updated `#expect(throws:)` return value.
-- `references/migrating-from-xctest.md` - XCTest-to-Swift Testing conversion steps, assertion mappings, and floating-point tolerance via Swift Numerics.

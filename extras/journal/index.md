@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-25 Skill Review Fixes](2026-12-25-skill-review-fixes.md): corrected Swift concurrency, SwiftData and SwiftUI guidance; required references and checklists for the skills that lacked them; design questions to answer before coding; contradictions between skills held in GC1; baseline plugin 0.8.45, Swift plugin 0.12.7.
+
 - [2026-12-10 Evaluation Evidence Reconciliation](2026-12-10-evaluation-evidence-reconciliation.md) — Preserved three distinct November model runs and documented the later isolated validation procedure.
 
 - [2026-12-09 Shared Guidance From Project Feedback](2026-12-09-shared-guidance-from-project-feedback.md) — Adopted the reviewed SG1 wording, integrated review evidence guidance, and recorded two validation follow-ups in AgentTools.
