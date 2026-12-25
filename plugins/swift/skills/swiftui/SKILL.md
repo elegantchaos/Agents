@@ -64,6 +64,7 @@ Check every changed SwiftUI file before reporting work complete:
 - Modifier values toggle with expressions, not by branching between view hierarchies.
 - No `Binding(get:set:)`, stored escaping view-builder closures or closures passed as view
   inputs where `references/data.md` and `references/performance.md` offer an alternative.
+- Views that load content show loading, empty and failed states, and no path leaves the loading state on screen forever.
 - Views depend only on the data they render.
 - No deprecated API from `references/api.md`.
 - Previews exist for new views.

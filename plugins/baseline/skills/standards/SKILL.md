@@ -61,7 +61,7 @@ Check the changed files and resulting design before reporting work complete. App
 - Old idioms found in our code are converted throughout the project, first and in a PR of their own when they would make this one hard to review.
 - Compatibility support is explicitly requested. Data from released versions, which include betas given to anyone other than us, is preserved, with migrations only from those versions. Unreleased data has no preservation machinery.
 - New external dependencies have explicit permission and clear justification.
-- Where applicable, failure, cancellation, partial completion, and resource cleanup follow the operation's contract.
+- Where applicable, failure, cancellation, partial completion, and resource cleanup follow the operation's contract. For an operation with several steps, the state left by a failure at each step has been worked out, and tests cover the steps that can leave partial work.
 - Changed behavior has meaningful tests. For non-UI behavior, the expected failure was observed before implementation.
 - Existing tests affected by the change meet the testing guidance; implementation-mirroring or redundant tests have been removed or rewritten.
 - Documentation and comments describe current behavior. Every type and member, including private ones, has a documentation comment; significant type comments explain concrete responsibilities, owned state, and intended use, verified against the implementation.
