@@ -81,8 +81,12 @@ class DestinationStore {
 }
 
 // After
-class DestinationStore {
-    var modelContext: ModelContext
+final class DestinationStore {
+    private let modelContext: ModelContext
+
+    init(modelContext: ModelContext) {
+        self.modelContext = modelContext
+    }
 
     func fetchDestinations() throws -> [Destination] {
         try modelContext.fetch(FetchDescriptor<Destination>())

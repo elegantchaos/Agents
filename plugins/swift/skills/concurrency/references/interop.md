@@ -69,7 +69,7 @@ func heavyComputation() async -> ComputationResult { ... }
 self.result = await heavyComputation()
 ```
 
-A plain `async` helper does not offload CPU work by itself. If the goal is to leave the caller's executor, make that explicit.
+Whether a plain `async` helper offloads CPU work depends on its isolation and the target's build settings; see `new-features.md`. If the goal is to leave the caller's actor, make that explicit.
 
 For parallel batch work, use `withTaskGroup`. See `structured.md`.
 

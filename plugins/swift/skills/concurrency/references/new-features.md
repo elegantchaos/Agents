@@ -49,9 +49,17 @@ Review implications:
 - If a protocol requirement truly must be callable from anywhere, this model is the wrong fit.
 
 
-## Run `nonisolated` async functions on the caller's actor by default
+## Where `nonisolated` async functions run
 
-Swift 6.2 changes the mental model for plain async methods. A `nonisolated` async function now stays on the caller's actor unless something explicitly offloads it elsewhere.
+This depends on a build setting, not only on the compiler version. Check the target's settings before reasoning about where a plain `nonisolated` async function runs:
+
+- **By default, including in Swift 6 language mode,** it leaves the caller's actor and runs on the concurrent pool.
+- **With the `NonisolatedNonsendingByDefault` upcoming feature enabled,** it stays on the caller's actor. Swift packages enable it per target with `.enableUpcomingFeature("NonisolatedNonsendingByDefault")`; Xcode's Approachable Concurrency build setting includes it.
+
+Two annotations give the same behavior under either setting. Use them when it matters where the function runs:
+
+- `nonisolated(nonsending)` stays on the caller's actor.
+- `@concurrent` always leaves it.
 
 ```swift
 struct Measurements {
@@ -73,13 +81,14 @@ struct WeatherStation {
 }
 ```
 
-Before Swift 6.2, the call to `measurements.fetchLatest()` would leave the caller's actor automatically. In Swift 6.2 and later, it stays on the caller's actor unless you say otherwise.
+With the feature enabled, `measurements.fetchLatest()` runs on the main actor here, including the JSON decoding. Without it, the call leaves the main actor and the decoding runs on the concurrent pool.
 
 Review implications:
 
-- Plain async on an owned helper no longer implies background execution.
-- This removes a whole class of "sending risks causing data races" diagnostics.
-- If the old behavior is actually desired, the function needs explicit offloading.
+- Never assume that a plain async helper runs in the background, or that it stays on the caller's actor, without checking the setting. Packages and targets in one project can differ.
+- Code moved between targets with different settings can change where it runs without any source change.
+- Enabling the feature removes a whole class of "sending risks causing data races" diagnostics.
+- When enabling it, look for functions that relied on leaving the caller's actor and mark them `@concurrent`.
 
 
 ## Offloading work with `@concurrent`

@@ -89,18 +89,35 @@ class ViewModel {
 }
 ```
 
-Cancel the previous task before starting a new one, and cancel on teardown:
+Cancel the previous task before starting a new one, and cancel on teardown. Cancelling in `deinit` only works if the task does not keep the object alive. A task that captures `self` strongly does, so `deinit` cannot run until the work has finished. `[weak self]` alone is not enough either: `await self?.fetchData()` holds `self` for as long as the call runs. Capture what the work needs, and use `self` only to publish the result:
 
 ```swift
-func load() {
-    loadTask?.cancel()
-    loadTask = Task { await fetchData() }
-}
+@MainActor
+final class ViewModel {
+    private(set) var items: [Item] = []
+    private let service: ItemService
+    private var loadTask: Task<Void, Never>?
 
-deinit {
-    loadTask?.cancel()
+    init(service: ItemService) {
+        self.service = service
+    }
+
+    func load() {
+        loadTask?.cancel()
+        loadTask = Task { [weak self, service] in
+            let items = await service.fetchItems()
+            guard !Task.isCancelled else { return }
+            self?.items = items
+        }
+    }
+
+    deinit {
+        loadTask?.cancel()
+    }
 }
 ```
+
+When the work has to call methods on `self`, have the owner call an explicit `cancel()` or `stop()` method at the end of the object's life instead of relying on `deinit`. In SwiftUI, prefer `.task()`, which cancels when the view disappears.
 
 **No cancellation checks in CPU-bound work:**
 
