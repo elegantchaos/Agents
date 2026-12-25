@@ -23,6 +23,42 @@ For baseline observation-model guidance, follow the `swift:language` skill. The 
 - Pass a collection element directly to its row. Do not make every row look an element up again from the parent collection.
 - Do not compute a derived value in a parent from frequently changing state and forward it to a child, e.g. `hasActiveFilter` from `searchText`. The parent then depends on every change. Store the derived value on the model, update it when its sources change, and let the consuming view read it directly.
 
+## Loading and failure states
+
+A view that loads content has several states: loading, loaded, empty and failed. Model them as one value, so that contradictory combinations such as "loading" and "failed" cannot occur together:
+
+```swift
+enum LoadState<Value> {
+    case loading
+    case loaded(Value)
+    case failed(any Error)
+}
+```
+
+- Every path out of a load ends in a state other than `loading` while the view is still on screen. Check thrown errors, early returns and missing values, because each can leave a spinner that never ends.
+- Show failures where the content would have been, with a way to try again when retrying can help. `ContentUnavailableView` suits both failed and empty states.
+- Distinguish empty from failed. An empty list shown after an error tells the user that their data is gone.
+- Keep showing loaded content while it refreshes. Return to `loading` only when there is nothing useful to show.
+- `.task(id:)` cancels the previous load but does not discard its result. Check `Task.isCancelled` after each `await`, before changing the state:
+
+```swift
+.task(id: attempt) { await load() }
+
+private func load() async {
+    if case .failed = state { state = .loading }
+    do {
+        let books = try await library.books()
+        guard !Task.isCancelled else { return }
+        state = .loaded(books)
+    } catch {
+        guard !Task.isCancelled else { return }
+        state = .failed(error)
+    }
+}
+```
+
+For loads owned by a model instead of a view, see the stale-result pattern in `swift:concurrency`.
+
 ## Bindings
 
 - Strongly prefer to avoid creating bindings using `Binding(get:set:)` in view body code. Prefer a projected binding from `@State`, `@Binding`, or `@Bindable`; when a model needs a computed binding, expose a subscript or property that can be addressed through `@Bindable` rather than creating closures in `body`.

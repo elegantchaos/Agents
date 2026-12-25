@@ -60,6 +60,7 @@ Check every changed file that uses Swift concurrency before reporting work compl
 - State read before an `await` is not assumed unchanged after it.
 - Related child work uses `async let` or a task group. No `Task {}` in a loop, and none in `onAppear()`.
 - Each stored task has an owner that cancels it before replacing it and at the end of the owner's life. The task does not keep that owner alive and stop the cancellation from running.
+- Work that can be replaced, cleared or torn down checks that it is still current after each `await`, before publishing a result, an error or a loading state.
 - Long-running and CPU-bound loops check for cancellation where it is safe to stop.
 - `CancellationError` is handled separately from failures.
 - Errors thrown inside a `Task {}` closure are handled there or by code that awaits the task.
