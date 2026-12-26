@@ -12,11 +12,13 @@ Work outwards, and stop when you find an owner for the job:
 
 1. The packages the project already depends on, including ones that arrive through another package.
 2. Our other projects, and the packages inside them. Local checkouts are directly under `~/Developer/Projects`.
-3. The rest of our repositories, listed with `gh repo list <owner>` and searched with `gh search code --owner <owner>`. Take the owner from the project's Git remote.
+3. The rest of our repositories, listed with `gh repo list <owner>`. Take the owner from the project's Git remote. `gh search code --owner <owner>` can find a match, but it leaves repositories out without saying so, so an empty result proves nothing. Search a checkout or a clone before concluding that something does not exist.
 
 Search for what the code has to do as well as what it might be called. Two implementations of the same job often share no type names, but they call the same system API, contact the same service or handle the same file format. Two tip jars both call `Product.products(for:)`, whatever their types are named.
 
 A local checkout can be months behind or on an old branch. Fetch, then read the remote's default branch, for example with `git grep <pattern> origin/main` and `git show origin/main:<path>`. Do not switch branches or change files in another project to look at it.
+
+For a likely owner, also look at its open pull requests and its other branches. The change you need may already be waiting there.
 
 Keep the search in proportion. A few searches settle whether anything exists; read another project's code in depth only when a search finds a likely match.
 
@@ -37,6 +39,12 @@ Then choose one outcome:
 | Change the shared package, then adopt it | It nearly fits, and the change would serve its other users too. |
 | Extract a new package | At least two projects need the same job today, and one design can serve both. |
 | Keep them separate | The contracts differ, or sharing would cost more than it saves. Record the reason where the next person will look. |
+
+Before recommending that a project adopt a package, check that it can:
+
+- The package builds for every platform the project ships on.
+- It does everything the project's own version does that the project needs.
+- Data that released versions have stored still loads, including anything part-finished, such as a purchase waiting to be recorded.
 
 Do not extract a package for one user and a guess about a second. When a comment or work item says that code should move once another project needs it, check whether that has happened.
 
