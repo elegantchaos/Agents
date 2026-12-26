@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-26 Absolute Swift Rules](2026-12-26-absolute-swift-rules.md): no `Task {}` in a loop and no `View` conformance in an extension, without exceptions; swift plugin 0.15.1.
+
 - [2026-12-26 Async And Failure Rules](2026-12-26-async-and-failure-rules.md): superseded work checks its own identity before publishing, progress is never recorded ahead of the work it covers, and every load ends in a visible state; baseline plugin 0.10.0 and swift plugin 0.15.0.
 
 - [2026-12-26 Guidance Contradictions](2026-12-26-guidance-contradictions.md): one rule for each of the eight places where the skills disagreed, including modernising old code, preserving released data, one review report format and zero lint findings; Swift warnings become errors; baseline plugin 0.9.0 and swift plugin 0.14.0.

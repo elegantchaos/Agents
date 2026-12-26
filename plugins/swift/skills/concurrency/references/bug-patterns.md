@@ -110,7 +110,7 @@ final class SearchModel {
 
 **Failure:** `for item in items { Task { await process(item) } }` creates fire-and-forget tasks with no cancellation propagation, no error collection, and no way to await completion.
 
-**Fix:** Use `withTaskGroup` or `withThrowingTaskGroup`. See `structured.md`.
+**Fix:** Use `withTaskGroup` or `withThrowingTaskGroup`. When the work must outlive the loop, give each piece an object that owns its task. See `structured.md`.
 
 
 ## Swallowed errors in Task closures

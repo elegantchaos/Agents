@@ -94,7 +94,7 @@ In a target that defaults to the main actor, the compiler supplies this annotati
 
 `@MainActor` does _not_ propagate to:
 
-- The rest of a type that conforms to a `@MainActor` protocol in an extension. Only the members that satisfy the protocol's requirements are isolated, so a helper view beside `body` in `extension Row: View` can be called from anywhere. Mark the type `@MainActor` when all of it is UI, or only the members that need it.
+- The rest of a type that conforms to a `@MainActor` protocol in an extension. Only the members that satisfy the protocol's requirements are isolated, so a helper view beside `body` in `extension Row: View` can be called from anywhere. Conform to `View` in the type's own declaration, never in an extension. For other `@MainActor` protocols, mark the type or the members that need it.
 - Closures passed to non-isolated functions (unless the parameter is explicitly `@MainActor`).
 
 ## `isolated` parameters
