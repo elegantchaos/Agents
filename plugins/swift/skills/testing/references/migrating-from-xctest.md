@@ -1,6 +1,6 @@
 # Migrating from XCTest
 
-If the project has existing tests written using XCTest, do *not* rewrite to Swift Testing unless requested. Even then, remember that XCTest supports UI testing, whereas Swift Testing does not.
+Convert existing XCTest unit and integration tests to Swift Testing, following the modernization rule in `baseline:standards`. Keep UI tests in XCTest, because Swift Testing does not support them.
 
 Most things in XCTest have a direct equivalent in Swift Testing:
 

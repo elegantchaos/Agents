@@ -6,7 +6,7 @@
 - Our content is primary. It is intentionally opinionated. Start each plugin skill from our own version and review outside material (Paul Hudson's skills, Xcode's guidance, books) against it; adopt what improves it and never let it overwrite our positions silently.
 - All six skills are in the plugin as direct copies of our standalone skills and forks. Further change happens here, reviewed against upstream sources rather than merged from them.
 - Attribute derived work in [NOTICE.md](NOTICE.md), with the upstream licence and a note that ours may diverge heavily.
-- Migrate Core Data to SwiftData and XCTest to Swift Testing during relevant implementation work. Preserve data, behavior, and test coverage; report migration blockers. Exclude legacy-maintenance guidance.
+- Migrate Core Data to SwiftData and XCTest to Swift Testing, following the modernization rule in `baseline:standards`. Preserve data, behavior, and test coverage; report migration blockers. Exclude legacy-maintenance guidance.
 - Keep validation orchestration separate from test design.
 - Keep portable Swift guidance useful without Xcode or Apple frameworks.
 - Evaluate Apple guidance individually; distinguish technical requirements from architecture and style preferences.

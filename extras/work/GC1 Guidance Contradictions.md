@@ -13,7 +13,7 @@ Sam has chosen a rule for each contradiction below, the owning skill states it o
 The December skill review found these. Sam held them back from the fixes that followed, to go through one at a time.
 
 1. **Grand Central Dispatch.** Settled 2026-12-26: banned except where an API requires a queue. [swift:concurrency](../../plugins/swift/skills/concurrency/SKILL.md) owns the rule.
-2. **Modernising old code.** [implementation.md](../../plugins/baseline/skills/standards/references/implementation.md) says to modernise aggressively, and the Swift plugin's [review plan](../../plugins/swift/REVIEW.md) says to migrate XCTest during relevant work. The [XCTest](../../plugins/swift/skills/testing/references/migrating-from-xctest.md) and [completion-handler](../../plugins/swift/skills/concurrency/references/interop.md) references say to leave existing code alone unless asked.
+2. **Modernising old code.** Settled 2026-12-26: our code is modernised wherever an old idiom is found, in a PR of its own first when it would make the requested change hard to review. [implementation.md](../../plugins/baseline/skills/standards/references/implementation.md) owns the rule.
 3. **SwiftData migrations.** [core-rules.md](../../plugins/swift/skills/swiftdata/references/core-rules.md) recommends a migration schema nearly always. `implementation.md` says not to add migrations unless the project requires data preservation.
 4. **Building Xcode projects.** [toolchain.md](../../plugins/swift/skills/language/references/toolchain.md) prefers the Xcode MCP's `BuildProject`. `swift:validation` requires `agt validate`.
 5. **Review report format.** `swift:concurrency`, `swift:testing` and `swift:swiftdata` each define an output format for reviews. `baseline:review` defines its own.

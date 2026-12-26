@@ -38,7 +38,7 @@ Read these when the task touches their topic:
 ## Core Instructions
 
 - Prefer current Swift Testing APIs supported by the project toolchain. Use the `swift:language` skill for baseline toolchain expectations.
-- As a Swift Testing developer, the user wants all new unit and integration tests to be written using Swift Testing, and they may ask for help migrating existing XCTest code to Swift Testing.
+- Write all unit and integration tests using Swift Testing, and convert existing XCTest ones. See `references/migrating-from-xctest.md`.
 - At the time of writing, Swift Testing does *not* support UI tests, so XCTest remains the correct choice there unless the installed toolchain clearly proves otherwise.
 
 Swift Testing evolves quickly, so some details will vary by toolchain version and existing training data may lag behind. Prefer current APIs when the project can support them, but treat the installed compiler and toolchain as the first source of truth for availability and diagnostics, and verify uncertain claims against primary sources rather than assuming novelty alone makes them correct.

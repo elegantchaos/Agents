@@ -58,6 +58,7 @@ Check the changed files and resulting design before reporting work complete. App
 - Where a decision log exists, every record has been considered and applicable constraints checked; conflicts and coverage gaps are reported.
 - The Design Before Coding questions were answered before the work started, or the change was a small local fix. The result matches the stated design, or the difference is explained.
 - Root problems are fixed, and the resulting design is applied consistently without competing implementations or superficial compliance layers.
+- Old idioms found in our code are converted throughout the project, first and in a PR of their own when they would make this one hard to review.
 - Compatibility support is explicitly requested; data-preservation machinery follows explicit project requirements.
 - New external dependencies have explicit permission and clear justification.
 - Where applicable, failure, cancellation, partial completion, and resource cleanup follow the operation's contract.
