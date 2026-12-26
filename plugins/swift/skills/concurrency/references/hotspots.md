@@ -9,7 +9,7 @@ In app-level code, `DispatchQueue.main.async`, `DispatchQueue.global()`, and cus
 
 ## `Task.detached`
 
-Rarely correct. Usually means the author wanted background execution but should have used `@concurrent` (Swift 6.2) or a task group. Check whether shedding actor isolation and priority is truly intentional. See `unstructured.md`.
+Rarely correct. Usually means the author wanted background execution but should have used `@concurrent` or a task group. Check whether shedding actor isolation and priority is truly intentional. See `unstructured.md`.
 
 
 ## `Task {}` inside a loop

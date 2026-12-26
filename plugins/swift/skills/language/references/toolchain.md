@@ -4,7 +4,8 @@ Use this file when deciding which Swift language and platform conventions should
 
 - Target the latest Swift for new projects (see https://www.swift.org/install/)
 - Target the latest system for Apple-focussed projects (see https://developer.apple.com/platforms/)
-- Target Swift 6 language mode for new projects.
+- Require Swift 6.4 or later, in Swift 6 language mode. Packages declare `// swift-tools-version: 6.4`.
+- Use the same concurrency settings in every target. `swift:concurrency` owns them in its `references/isolation.md`.
 - Always prefer Swift 6+ modern idioms.
 - Do not assume all targets in a multi-target workspace use identical build settings; verify toolchain and deployment expectations before applying broad migrations.
 
@@ -12,11 +13,11 @@ Use this file when deciding which Swift language and platform conventions should
 
 If an existing project or target is using Swift 5 language mode:
 
-- Migrate to Swift 6 if trivial, otherwise suggest a migration path.
+- Migrate to Swift 6.4 and Swift 6 language mode if trivial, otherwise suggest a migration path.
 - Implement new code with Swift 6 migration in mind.
 - Prefer modern concurrency-safe patterns where practical.
 - Consider splitting code into multiple packages to ease migration.
-- Default UI-facing types to `@MainActor` when it improves correctness; explicitly justify non-main-actor types.
+- Mark UI-facing types `@MainActor`.
 - Implement changes in a migration-friendly style.
 
 ## Xcode MCP

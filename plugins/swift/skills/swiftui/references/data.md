@@ -17,7 +17,7 @@ For baseline observation-model guidance, follow the `swift:language` skill. The 
 ## Observable models
 
 - Prefer `@Observable` to `ObservableObject` for view-facing reference models.
-- Mark a UI-facing `@Observable` model `@MainActor` unless the project enables default main-actor isolation. This keeps writes from racing with SwiftUI reads.
+- Mark a UI-facing `@Observable` model `@MainActor`, even in a target that defaults to the main actor. This keeps writes from racing with SwiftUI reads.
 - Prefer `Equatable` types for frequently assigned stored properties of an `@Observable` model. Observation can then skip invalidation when a new value equals the old one.
 - Observation is per stored property, not per field within a stored struct or per element of a stored collection. Expose frequently and independently observed fields as separate properties; cache a derived value rather than hiding a wide collection read behind a computed property.
 - Pass a collection element directly to its row. Do not make every row look an element up again from the parent collection.
