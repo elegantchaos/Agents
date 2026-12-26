@@ -68,9 +68,11 @@ Look for refactors that:
 - Treat a refactored API, tool, script, or interface as the new source of truth.
 - Update known call sites, tests, and documentation as part of the same change.
 - If compatibility support is requested, make it explicit and keep its scope tight.
-- Treat data preservation as a requirement only when project documentation explicitly requires avoiding data loss, preferably under `Project Specific Rules` in `AGENTS.md`.
-- Otherwise, assume existing data can be reset. Do not add migrations, schema-version handling, or data-preservation layers merely to retain it.
-- When preservation is required, keep its implementation scoped to the documented requirement.
+- Preserve stored data once it is real: the software has been released, or people other than us use it.
+- During development, when the only deployed copies are our own and the only data is test data, assume it can be reset. Do not add migrations, schema-version handling, shims, or data-preservation layers merely to retain it.
+- In released software, migrate only from versions that were released. Change an unreleased format or schema version in place, without migrating between its drafts.
+- A project's own instructions override these defaults.
+- When preservation is required, keep its implementation scoped to that need.
 
 A project that requires data preservation can state:
 
