@@ -131,7 +131,7 @@ After approved fallback verification completes, report it separately from the bl
 
 ## Output Checklist
 
-If the validation command succeeds, produce minimal output confirming success. If warnings were present, mention that there were warnings, but do not list them in the final output. Offer to provide details on the warnings if the user wants to see them.
+If the validation command succeeds, produce minimal output confirming success. Warnings in our own code are failures, even when `agt` reports a pass; fix them before reporting success. If dependencies produced warnings, mention that without listing them, and offer details.
 
 If the validation command fails, produce output that includes:
 

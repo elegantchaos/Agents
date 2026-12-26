@@ -9,6 +9,24 @@ Use this file when deciding which Swift language and platform conventions should
 - Always prefer Swift 6+ modern idioms.
 - Do not assume all targets in a multi-target workspace use identical build settings; verify toolchain and deployment expectations before applying broad migrations.
 
+## Warnings Are Errors
+
+Our own code builds without warnings, and the build enforces it. Every target treats all warnings as errors, including tests and deprecations.
+
+- **Packages:** add `.treatAllWarnings(as: .error)` to every target. The loop in `swift:concurrency`'s `references/isolation.md` includes it. Do not use `unsafeFlags` for this, because it stops other packages from depending on ours.
+- **Xcode targets:** set `SWIFT_TREAT_WARNINGS_AS_ERRORS = YES` once in the project's configuration.
+
+The package setting does not affect the package's dependencies, or projects that fetch the package by URL.
+
+Fix the cause of a warning. Do not silence it. When a warning cannot be fixed yet, such as a deprecation with no replacement, make only that group a warning again, in only the affected target. Say why in a comment:
+
+```swift
+// Nothing replaces `oldCall()` until macOS 28.
+.treatWarning("DeprecatedDeclaration", as: .warning)
+```
+
+When adopting this in an existing project, fix its current warnings first, as the modernization rule in `baseline:standards` describes.
+
 ## Legacy Projects
 
 If an existing project or target is using Swift 5 language mode:
