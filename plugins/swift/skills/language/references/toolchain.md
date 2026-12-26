@@ -18,6 +18,8 @@ Our own code builds without warnings, and the build enforces it. Every target tr
 
 The package setting does not affect the package's dependencies, or projects that fetch the package by URL.
 
+A build can still pass with warnings, because the compiler keeps some as warnings whatever the setting. SwiftUI marks `View` as `@preconcurrency`, so calling a view's helper from outside the main actor is one of them. Read the build's output, and treat every warning in our code as a failure.
+
 Fix the cause of a warning. Do not silence it. When a warning cannot be fixed yet, such as a deprecation with no replacement, make only that group a warning again, in only the affected target. Say why in a comment:
 
 ```swift

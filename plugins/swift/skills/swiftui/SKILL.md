@@ -65,7 +65,7 @@ Check every changed SwiftUI file before reporting work complete:
 - No `Binding(get:set:)`, stored escaping view-builder closures or closures passed as view
   inputs where `references/data.md` and `references/performance.md` offer an alternative.
 - Views that load content show loading, empty and failed states. No path leaves the loading state on screen forever, and a cancelled load never shows an error.
-- Every view conforms to `View` in its own declaration, never in an extension, which would leave its helper views off the main actor.
+- Every view conforms to `View` in its own declaration, never in an extension. A conformance in an extension does not put the view's helpers on the main actor.
 - Views depend only on the data they render.
 - No deprecated API from `references/api.md`.
 - Previews exist for new views.
