@@ -4,7 +4,7 @@ A cross-project review compares several of our projects and the packages they sh
 
 Run one only when the user asks for it.
 
-It does not review each project's code for correctness or readiness, and it gives no verdict on whether any project is ready. This file replaces Decision Coverage, Skill Coverage, the Process and Publish the Review. The evidence rules under Rules still apply. The `baseline:standards` skill's `references/shared-code.md` says how to search and how to judge duplication.
+It does not review each project's code for correctness or readiness, and it gives no verdict on whether any project is ready. This file replaces Decision Coverage, Skill Coverage, Required References, the Process and Publish the Review. The evidence rules under Rules still apply. The `baseline:standards` skill's `references/shared-code.md` says how to search and how to judge duplication.
 
 ## Preparation
 
