@@ -81,6 +81,8 @@ struct WeatherStation {
 }
 ```
 
+This assumes that the target's default isolation is `nonisolated`. With a main-actor default, `Measurements` is on the main actor too, and the decoding stays there under either setting.
+
 With the feature enabled, `measurements.fetchLatest()` runs on the main actor here, including the JSON decoding. Without it, the call leaves the main actor and the decoding runs on the concurrent pool.
 
 Review implications:

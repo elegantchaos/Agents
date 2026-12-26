@@ -64,7 +64,7 @@ Check every changed test file before reporting work complete:
 - Preconditions and optionals use `#require`, with no force unwraps.
 - Error tests name the specific error.
 - Boolean expectations compare with `== false` instead of negating with `!`.
-- Repetitive tests are parameterized.
+- Tests that differ only in their inputs and expected results are parameterized.
 - Suites are structs unless they need a class, and `@Suite` appears only to add a name or traits.
 - Async tests await the operation or an explicit signal. None relies on sleeping or yielding.
 

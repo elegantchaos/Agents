@@ -7,21 +7,21 @@ Real concurrency failure modes that LLMs produce frequently, with the preferred 
 **Failure:** Actor method checks state, awaits, then acts on the stale check. Other callers may have mutated state during the suspension.
 
 ```swift
-// BUG: Two callers can both see nil and both download.
-// The force unwrap can crash if a third caller clears the cache mid-flight.
+// BUG: Two callers can both see nil and both download. If another caller clears
+// the cache during a download, the old data is put back afterwards.
 actor Cache {
     var data: [String: Data] = [:]
 
     func load(_ key: String) async throws -> Data {
-        if data[key] == nil {
-            data[key] = try await download(key)
-        }
-        return data[key]!
+        if let cached = data[key] { return cached }
+        let loaded = try await download(key)
+        data[key] = loaded
+        return loaded
     }
 }
 ```
 
-**Fix:** Capture the async result into a local before writing. For deduplication, store in-flight `Task` handles. See `actors.md` for the full pattern.
+**Fix:** Store the in-flight `Task`, so that later callers wait for it, and drop it when the cache is cleared. After the `await`, store the result only if that task is still the current one. See `actors.md` for the full pattern.
 
 
 ## Continuation resumed zero times

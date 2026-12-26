@@ -41,7 +41,7 @@ Group tests logically, using suites and files. Aim to follow the organisational 
 - If there are test fixtures, put them in a dedicated file. If there are only a handful, a simple Fixtures folder is fine. If there are many and if they vary across tests, it's better to have multiple Fixtures folders placed alongside whatever tests they work with.
 - Use tags to mark up different kinds of work. At the very least this should be a `.networking` tag for network-related tests, even if they are mocked. You might also consider `.slow` for any tests that are unexpectedly slow, `.edgeCase` for tests that must be treated with extra care, `.smoke` for smoke tests, and more.
 - Add user-facing messages to `#expect` and `#require` when they provide value. This is not _always_ the case, but it usually is.
-- Recommend converting repetitive tests into parameterized tests where it makes sense.
+- Convert tests that differ only in their inputs and expected results into parameterized tests. Keep tests separate when they need different setup.
 - It is generally preferred to test only one behavior in each unit test, but multiple `#expect` lines may be used if needed.
 
 ## Expose hidden dependencies

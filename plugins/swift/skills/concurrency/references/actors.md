@@ -5,24 +5,9 @@
 **Important:** This is the most common concurrency bug LLMs produce: after every `await` inside an actor, all assumptions about the actor's state are invalidated because other calls may have run in the meantime.
 
 ```swift
-// Bug: After the await, items[key] may already have been set by another caller.
-// This causes duplicate work, and the force unwrap will crash if another caller
-// removed the key between assignment and return.
-actor VideoCache {
-    var items: [URL: Video] = [:]
-
-    func video(for url: URL) async throws -> Video {
-        if items[url] == nil {
-            items[url] = try await downloadVideo(url)
-        }
-        return items[url]!
-    }
-}
-```
-
-Fix: capture the result in a local, then assign. **Never assume state is unchanged after `await`.**
-
-```swift
+// Bug: the check comes before the `await` and the assignment after it. Two callers
+// can both find nothing and both download. If the cache is cleared during a download,
+// the old result is put back afterwards.
 actor VideoCache {
     var items: [URL: Video] = [:]
 
@@ -32,41 +17,47 @@ actor VideoCache {
         items[url] = video
         return video
     }
+
+    func clear() {
+        items.removeAll()
+    }
 }
 ```
 
-To avoid two callers both downloading the same URL, you could try storing in-flight tasks similar to this:
+**Never assume state is unchanged after `await`.** Other calls run only while the method is suspended, so state assigned after the last `await` can be read straight back safely.
+
+Fix: store the download in progress, so that later callers wait for it. After the `await`, store the result only if that download is still the current one:
 
 ```swift
 actor VideoCache {
     var items: [URL: Video] = [:]
-    var inFlight: [URL: Task<Video, Error>] = [:]
+    var inFlight: [URL: Task<Video, any Error>] = [:]
 
     func video(for url: URL) async throws -> Video {
         if let cached = items[url] { return cached }
+        if let download = inFlight[url] { return try await download.value }
 
-        if let task = inFlight[url] {
-            return try await task.value
-        }
+        let download = Task { try await downloadVideo(url) }
+        inFlight[url] = download
+        let result = await download.result
 
-        let task = Task {
-            try await downloadVideo(url)
-        }
-
-        inFlight[url] = task
-
-        do {
-            let video = try await task.value
-            items[url] = video
+        // `clear()` may have dropped this download, and a newer one may have replaced it.
+        if inFlight[url] == download {
             inFlight[url] = nil
-            return video
-        } catch {
-            inFlight[url] = nil
-            throw error
+            items[url] = try? result.get()
         }
+        return try result.get()
+    }
+
+    func clear() {
+        items.removeAll()
+        inFlight.removeAll()
     }
 }
 ```
+
+Without the shared download, repeated work may be acceptable, but a method that can be cleared still needs the check after the `await`.
+
 
 ## Protecting global and static state
 

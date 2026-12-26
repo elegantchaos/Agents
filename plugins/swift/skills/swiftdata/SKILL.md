@@ -43,7 +43,7 @@ Read these when the task touches their topic:
 
 Check every changed file that uses SwiftData before reporting work complete:
 
-- Relationships state their delete rule and inverse explicitly, with `@Relationship` on one side only.
+- Relationships state their delete rule, and their inverse where one exists, with `@Relationship` on one side only. A comment says why a relationship has no inverse.
 - Model instances and `ModelContext` stay in their own actor. Persistent identifiers cross actors, and the receiver fetches the model again.
 - Nothing relies on a persistent identifier before the model's first save.
 - `save()` is called explicitly wherever correctness depends on the data being stored.

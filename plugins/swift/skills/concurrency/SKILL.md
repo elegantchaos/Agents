@@ -58,7 +58,7 @@ Check every changed file that uses Swift concurrency before reporting work compl
 
 - Conclusions about where a `nonisolated` async function runs match the target's build settings. CPU-heavy work that must leave the caller's actor is marked `@concurrent`.
 - State read before an `await` is not assumed unchanged after it.
-- Related child work uses `async let` or a task group. No `Task {}` in a loop, and none in `onAppear()`.
+- Related child work uses `async let` or a task group. No `Task {}` in a loop, unless each task must outlive the loop and has its own owner that cancels it. None in `onAppear()`.
 - Each stored task has an owner that cancels it before replacing it and at the end of the owner's life. The task does not keep that owner alive and stop the cancellation from running.
 - Long-running and CPU-bound loops check for cancellation where it is safe to stop.
 - `CancellationError` is handled separately from failures.
@@ -81,7 +81,7 @@ Example output:
 
 ### DataLoader.swift
 
-**Line 18: Actor reentrancy – state may have changed across the `await`.**
+**Line 18: Actor reentrancy – two callers can both download the same item.**
 
 ```swift
 // Before
@@ -99,10 +99,16 @@ actor Cache {
 // After
 actor Cache {
     var items: [String: Data] = [:]
+    var inFlight: [String: Task<Data, any Error>] = [:]
 
     func fetch(_ key: String) async throws -> Data {
         if let existing = items[key] { return existing }
-        let data = try await download(key)
+        if let task = inFlight[key] { return try await task.value }
+
+        let task = Task { try await download(key) }
+        inFlight[key] = task
+        defer { inFlight[key] = nil }
+        let data = try await task.value
         items[key] = data
         return data
     }
@@ -131,7 +137,7 @@ try await withThrowingTaskGroup(of: Data.self) { group in
 
 ### Summary
 
-1. **Correctness (high):** Actor reentrancy bug on line 18 may cause duplicate downloads and a force-unwrap crash.
+1. **Correctness (high):** Actor reentrancy bug on line 18 may cause duplicate downloads.
 2. **Structure (medium):** Unstructured tasks in loop on line 34 lose cancellation propagation.
 
 End of example.
