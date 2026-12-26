@@ -4,9 +4,9 @@ Approved patterns for migrating legacy concurrency mechanisms to Swift concurren
 
 ## Completion handlers → `async`/`await`
 
-Unless the user requested you to modernize their code, it’s better to leave existing completion handler code alone because it’s understood, tested, and mature.
+Convert our own completion handler code to `async`/`await`, together with its callers, following the modernization rule in `baseline:standards`.
 
-Instead, provide modern Swift concurrency wrappers for it using `withCheckedThrowingContinuation`. Resume exactly once on every path. See `bridging.md` for detailed rules.
+Where the completion handler belongs to an API we do not own, wrap it using `withCheckedThrowingContinuation`. Resume exactly once on every path. See `bridging.md` for detailed rules.
 
 ```swift
 func loadUser(id: String) async throws -> User {

@@ -22,7 +22,7 @@ In the transcripts, skills that mark required references had them read in most s
 
 ## Held And Proposed
 
-Sam held back every contradiction between skills to go through one at a time. They are in [GC1](../work/GC1%20Guidance%20Contradictions.md).
+Sam held back every contradiction between skills to go through one at a time. They are in [GC1](https://github.com/elegantchaos/Agents/blob/182ea6dae23e0a4a04e3030a65397dae867ee7e3/extras/work/GC1%20Guidance%20Contradictions.md).
 
 Rules for stale async results, partial failure, and loading and failure states are drafted in a separate PR for Sam to approve. About ten of the 45 or so most recent reports contain a finding of each of the first two kinds, judged from finding titles.
 

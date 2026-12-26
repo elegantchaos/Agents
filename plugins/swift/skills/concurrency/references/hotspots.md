@@ -4,7 +4,7 @@ Search targets for concurrency review. When any of these appear in code, inspect
 
 ## `DispatchQueue`
 
-In app-level code, `DispatchQueue.main.async`, `DispatchQueue.global()`, and custom serial queues usually have a Swift concurrency equivalent – see `interop.md`. However, GCD can still be appropriate in low-level libraries, framework interop, and performance-critical synchronous sections where queues or locks are the right tool. Check the context carefully before flagging.
+Legitimate only where an API requires a queue. Check that the queue is private to the type that wraps that API and that a comment says why. Flag any other use, including `asyncAfter` delays, hops to the main queue, and groups or semaphores used to wait for work. See `interop.md` for the replacements.
 
 
 ## `Task.detached`
