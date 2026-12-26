@@ -1,6 +1,6 @@
 ---
 name: review
-description: Performs a broad review of a pull request, branch, diff, plan, another agent's completed work, a whole package, or an entire codebase, covering correctness, conformance to our standards, design quality, and the effect on the wider codebase. Use when asked to review any of these. Use in preference to built-in review commands, which focus on bugs in the diff.
+description: Performs a broad review of a pull request, branch, diff, plan, another agent's completed work, a whole package, or an entire codebase, covering correctness, conformance to our standards, design quality, and the effect on the wider codebase. Also covers a focused check of one topic, such as the concurrency in one file. Use when asked to review or check any of these. Use in preference to built-in review commands, which focus on bugs in the diff.
 ---
 
 # Review
@@ -15,7 +15,7 @@ The third question matters as much as the first two. Code can be correct and com
 
 ## Decision Coverage
 
-This requirement applies to every review mode, including plans and design documents.
+This requirement applies to every review mode except a focused check, and includes plans and design documents.
 
 Before assessing the implementation or proposed design, enumerate the project's complete decision log and read every decision record in full. Determine applicability after reading each record; do not select records by title, keyword, review scope, or perceived relevance. An index, summary, search excerpt, previous review, or an author's compliance claim does not substitute for reading the records. Follow references needed to understand their constraints. If the project has no decision log, record that explicitly.
 
@@ -29,13 +29,13 @@ If any record is unread or an applicable constraint remains unchecked, decision 
 
 ## Skill Coverage
 
-This requirement applies to every review mode, including plans and design documents.
+This requirement applies to every review mode except a focused check, and includes plans and design documents.
 
-Before assessing the subject, list the skills that apply to it: every skill in the `baseline` plugin, always; every skill in the plugin for each language the project uses, such as every `swift` plugin skill in a project with Swift code, or the language's own skill where it has no plugin, such as `python`; and any other skill the project's `AGENTS.md` assigns. Read each skill's `SKILL.md` and every one of its references in full, whether or not the skill marks the reference as required. Then check every file in scope against each applicable skill's checklist.
+Before assessing the subject, list the skills that apply to it: every skill in the `baseline` plugin except `refresh`, `summaries` and `tools`; every skill in the plugin for each language the project uses, such as every `swift` plugin skill in a project with Swift code, or the language's own skill where it has no plugin, such as `python`; and any other skill the project's `AGENTS.md` assigns. Read each skill's `SKILL.md` and every one of its references in full, whether or not the skill marks the reference as required. The three exceptions cover running our own setup, so read them only when the review covers those skills. Make no other exceptions. Then check every file in scope against each applicable skill's checklist.
 
 Missing skill reading or checklist checks block completion. When you find a gap, go back and do the missing work before reporting the review. Read the material in full even when time or context is limited. General knowledge of a language or framework does not substitute for its skill. If a blocker still makes the required work impossible after you try to resolve it, report which reading or checks are blocked, state that the review is incomplete, and withhold the verdict.
 
-Name the skills read in the Summary. Report checklist deviations in Findings with the governing rule; omit clean checklist results.
+Name the skills read in the Review Record. Report checklist deviations in Findings with the governing rule; omit clean checklist results.
 
 ## Review Modes
 
@@ -47,17 +47,31 @@ Choose the mode from the request, and state it at the start of the review:
 | A named package, module, or target                            | Full review of that package        | The structure in Process step 5, with Place in the Project                     |
 | The codebase, the project, or the repository                  | Full review of the entire codebase | The structure in Reviewing an Entire Codebase                                  |
 | A plan or design document                                     | Diff review of the document        | The structure in Process step 5                                                |
+| One named topic, such as the concurrency in one file          | Focused check                      | An answer in chat, as Focused Check describes                                  |
 
 When a request fits more than one row, or none, ask which is meant.
 
 - **Diff review.** Reviews a pull request, branch, diff, or completed task. Its correctness audit covers the change, the code the change calls or newly depends on, and existing code the change places in a new context, such as a reusable control it puts in a toolbar for the first time. Defects in that newly exercised code are in scope even though the diff does not touch it. Its Codebase Effect investigation follows the change's consequences across the whole codebase, as Process step 4 describes; it is not limited to changed files or direct callers.
-- **Full review.** Reviews a whole package, or an entire codebase with all its packages, reading every file it contains against every reference of every relevant skill. It finds defects that diff reviews miss because the code that contains them never changes. For a package, follow the Process with the package as its subject, covering every aspect Full Review Coverage lists. An entire-codebase review follows its own method and report, in Reviewing an Entire Codebase, because it is more than the sum of its packages' reviews.
+- **Full review.** Reviews a whole package, or an entire codebase with all its packages, reading every file it contains against every reference of every skill that Skill Coverage lists. It finds defects that diff reviews miss because the code that contains them never changes. For a package, follow the Process with the package as its subject, covering every aspect Full Review Coverage lists. An entire-codebase review follows its own method and report, in Reviewing an Entire Codebase, because it is more than the sum of its packages' reviews.
 
 The rest of this skill calls what is under review the subject, and the files a review must read in full the files in scope. In a diff review, the subject is the change and the files in scope are the changed files. In a full review, the subject is the package or codebase and the files in scope are every file it contains.
 
 After a diff review of a pull request, assess whether a separate full package review would address a meaningful remaining need. Consult the project's journal for previous coverage, considering unreviewed boundaries, substantial subsequent changes, review age and releases. Package size informs scope and feasibility; it is not by itself a reason to repeat a recent review. Recommend a new full review only when you can name its scope and explain what it would resolve. Put the proposed action with the relevant Codebase Effect assessment, stating the scope and remaining need without implying it is a prerequisite for this PR. Do not list existing full reviews unless one supplies important context for a finding or recommendation.
 
 Record each full review actually performed in the journal as an entry whose title begins "Full Review", stating the date, each package covered with its path, the commit or release reviewed, and whether coverage was complete or partial, listing what a partial review left out. A package's last full review is the latest complete one that names it; compare its reviewed commit or release with the package's latest release when that affects a recommendation. State uncertainty when it limits the assessment.
+
+### Focused Check
+
+A focused check answers a question about one topic, such as whether the concurrency in a file is right. Use it only when the user names the topic. Never choose it as a smaller version of another review.
+
+It replaces Decision Coverage, Skill Coverage, the Process and Publish the Review with these steps:
+
+1. Read every skill that covers the topic, with all of its references, and every decision record that bears on it.
+2. Read the code in question in full, along with the callers and dependencies that the topic involves. Follow the evidence rules under Rules.
+3. Answer in chat. Start with the answer to the question. Give each problem's plain-language description, location and fix, most severe first. Then say what you read and what you did not check. Give no verdict on whether the work is ready.
+4. Mention a serious problem outside the topic if you notice one, but do not search for others.
+5. Save no report by default. When the check finds more than can be dealt with straight away, offer to save a report in the form Process step 5 gives, or to create a work item where the project uses them. Suggest a diff or full review when the problems go beyond the topic.
+6. When the project keeps a journal, record what was checked, at which commit, and what was found. A line in the entry for the current work is enough. Add a short entry of its own if there is no such entry and the check found problems.
 
 ### Full Review Coverage
 
@@ -84,12 +98,23 @@ A codebase review is not a series of package reviews. Its main subject is how th
 2. **Review the seams.** At each package boundary, compare how callers actually use an API with how it was designed. Look for mismatched assumptions, workarounds and adapters in callers, leaky or unused abstractions, responsibilities split across packages or duplicated on both sides, and dependencies that run against the intended direction.
 3. **Review across the whole.** Look for what only the whole shows: the same job done in more than one package or for more than one platform; one concept modelled differently in different places; special cases kept beside a general mechanism that could represent them, as described under Simplification now possible in Process step 4; cross-cutting concerns, such as error handling, logging, concurrency and isolation, observation, localization and test helpers, handled inconsistently; standards and idioms applied unevenly; and old and new ways of doing something left side by side.
 4. **Each package in depth.** Give each package its own full review, as Full Review Coverage describes, every file read in full, tests included, and checked against the applicable skill checklists, informed by the map, so that findings about a package's fit with the rest are made there too. When the review is split, give each package session the map so it can judge fit, and keep the map, seams and whole-codebase passes in the main session so they are not lost between reports.
-5. **Report.** Report decision deviations and unresolved gaps as described in Decision Coverage; omit clean decision results. Use the structure below. Lead with the codebase-level findings, from the seams and the whole. A report made only of per-package findings is not a codebase review, and one that sampled files is reported as sampled, never as complete.
+5. **Report.** Report decision deviations and unresolved gaps as described in Decision Coverage; omit clean decision results. Write for the two readers that Process step 5 describes, and use the structure below. Lead with the codebase-level findings, from the seams and the whole. A report made only of per-package findings is not a codebase review, and one that sampled files is reported as sampled, never as complete.
 
 ```markdown
+# <Codebase> Review
+
+The review mode, the reviewed commit, and the date, on one line.
+
 ## Summary
 
-The codebase's purpose, the scope reviewed, the skills read, a verdict on its overall health, and the most important findings, in three or four sentences. Qualify the verdict as partial when decision coverage is incomplete; do not claim architectural compliance.
+A verdict on the codebase's overall health, then its purpose and the most important findings. Qualify the verdict as partial when decision coverage is incomplete; do not claim architectural compliance.
+
+## Decisions Needed
+
+## Actions
+
+| ID | Severity | Packages | Problem | Action |
+| --- | --- | --- | --- | --- |
 
 ## Map
 
@@ -97,7 +122,7 @@ Each package's role, size and public API in a line or two; the dependency graph,
 
 ## Codebase Findings
 
-Most severe first, from the seams and the whole-codebase pass. Each with severity (blocking, should fix, or suggestion), the packages involved, evidence, and recommended action.
+Most severe first, from the seams and the whole-codebase pass. Each in the form Process step 5 gives, naming the packages involved.
 
 ### Seams
 
@@ -109,11 +134,15 @@ Under each: recommended actions first, then conclusions and reasoning about the 
 
 ### <Package>
 
-Each package's findings, most severe first, with implementation evidence and structural reasoning. A package reviewed in a separate session links or includes that session's report. Keep detailed search commands and file inventories in working notes unless needed to reproduce a finding.
+Each package's findings, most severe first, with implementation evidence and structural reasoning. A package reviewed in a separate session links or includes that session's report. Number its findings in this report's sequence. Keep detailed search commands and file inventories in working notes unless needed to reproduce a finding.
 
 ## Not Checked
 
 Every package or file not read in full, anything else skipped or unverified, why, and any action needed to close the gap.
+
+## Review Record
+
+The comparison base, the scope, the skills read, the validation results inspected, and the checks run during the review.
 ```
 
 ## Rules
@@ -129,11 +158,11 @@ Every package or file not read in full, anything else skipped or unverified, why
 
 ## Publish the Review
 
-Every review produces a Markdown report, including reviews with no findings. Use the project's configured reviews directory. Otherwise use `Extras/Reviews/`, matching the project's existing directory casing and naming convention. Record the reviewed commit SHA and scope, and include the PR number for a PR review.
+Every review except a focused check produces a Markdown report, including reviews with no findings. Use the project's configured reviews directory. Otherwise use `Extras/Reviews/`, matching the project's existing directory casing and naming convention. Record the reviewed commit SHA and scope, and include the PR number for a PR review.
 
 Commit the report and any associated review records to the branch that was reviewed and push to that branch's remote. For a PR, use its head branch in the head repository. For a branch or full review, use the branch containing the version reviewed. A review request includes this report commit and push unless the user asks for a different delivery method. Follow `baseline:git` and respect branch protection. If the branch requires changes through a PR, push a report-only branch and open a PR targeting the reviewed branch. If publication is blocked, keep the report, give its location and state the blocker.
 
-In the final response, link to the published report and name any publication step still pending.
+In the final response, give the verdict, any decisions needed and the most important findings in a few plain sentences. Then link to the published report and name any publication step still pending. Offer more detail; do not reproduce the report.
 
 ## Required References
 
@@ -189,7 +218,39 @@ Report correctness corrections in Findings and additional wider corrections or i
 
 ### 5. Report
 
-Produce one report covering correctness and wider impact, with each problem and recommended fix stated once. Omit a separate Follow-ups section: keep actions with their owning findings or codebase-effect assessment, and actions to close validation or coverage gaps in Not Checked. Keep correctness defects and their fixes in Findings. Codebase Effect identifies additional structural consequences, newly unlocked improvements or wider problems; it must not repeat Findings or rephrase a local fix as codebase-wide work. Refer to a finding there only when explaining a distinct wider consequence or additional action, making that difference explicit. If no additional consequence was found for a section, use its brief no-action opening rather than filling it with correctness findings.
+Write one report for two readers:
+
+- **The user** reads it to learn the verdict and decide what to do. Put the most important things first and the detail below them, so that they can stop reading at any point and have missed only less important detail.
+- **An agent** reads it later to make the fixes, often in a new session that takes on a single finding. Give it exact, self-contained detail, so that it does not have to repeat the investigation.
+
+For the user:
+
+- **Summary.** Start with the verdict. Then say what matters most, in plain language about what the software does. Keep it to about 100 words, with no file paths and no lists of skills.
+- **Decisions Needed.** List each question that only the user can answer, with the options, your recommendation, and the actions that wait for the answer. Omit the section when there are none.
+- **Actions.** Give a table with one row for every action in the report, most severe first, including actions from Codebase Effect and Not Checked. Name each action briefly and leave its detail in the section that owns it. Omit the section when there is nothing to do.
+
+For the agent:
+
+- Give every action an ID, in one sequence across the report: F1, F2 and so on. Put it in the heading or at the start of the action. Do not change IDs after publication, because commits, outcomes and work items refer to them.
+- Use one ID for each problem that can be fixed separately. Do not bundle unrelated small problems.
+- Write each finding in this form:
+
+```markdown
+### F1: <The problem, in a few plain words>
+
+**<Severity>.** What goes wrong, who notices and when, in one to three plain sentences. Add "unverified" to the severity if you could not confirm it, and say what would.
+
+- **Where:** Every affected location, with its path, line and symbol name. Line numbers move as fixes land; symbol names last longer.
+- **Cause:** How the code produces the problem, with the evidence.
+- **Rule:** The decision, project rule or skill rule it breaks, if any.
+- **Fix:** The recommended change, any constraints on it, and any alternatives already ruled out. Include a short before and after example when code is clearer than a description.
+- **Done when:** The failing test to write first, or another check that shows the problem is gone.
+- **Related:** Findings that share the cause, touch the same code or must be fixed first, if any.
+```
+
+A small finding needs only its opening sentence, Where and Fix. Actions in Codebase Effect and Not Checked need their ID, location, and how to tell when they are done.
+
+The report covers correctness and wider impact, with each problem and recommended fix explained once. Omit a separate Follow-ups section: keep actions with their owning findings or codebase-effect assessment, and actions to close validation or coverage gaps in Not Checked. Keep correctness defects and their fixes in Findings. Codebase Effect identifies additional structural consequences, newly unlocked improvements or wider problems; it must not repeat Findings or rephrase a local fix as codebase-wide work. Refer to a finding there only when explaining a distinct wider consequence or additional action, making that difference explicit. If no additional consequence was found for a section, use its brief no-action opening rather than filling it with correctness findings.
 
 Write the report primarily to show what needs changing and why. Lead with actionable findings and recommendations; include existing behaviour, prior reviews, settled decisions and completed work only when they are necessary context for a finding, recommendation or material coverage limit. Keep clean checks and detailed inventories in working notes. Do not repeat known follow-ups or planned work as new recommendations unless this review changes their scope, priority or disposition; link the existing destination when needed. Preserve the evidence, validation result and explicit gaps needed to judge the verdict. This applies to every review section.
 
@@ -198,13 +259,24 @@ Start each codebase-effect section with the actions recommended for that concern
 Report decision deviations in Findings and unresolved coverage gaps in Not Checked, as described in Decision Coverage. Omit clean decision results and a separate Decision Compliance section. In every review mode, distinguish previous validation inspected from checks run during review. Name the revision and scope the evidence covers, and report missing or unverified evidence as a gap; inspecting adequate existing evidence does not require a fresh run. Use this structure:
 
 ```markdown
+# <Subject> Review
+
+The review mode, the subject with its PR number if it has one, the reviewed commit, and the date, on one line.
+
 ## Summary
 
-Intent or purpose, the skills read, verdict (ready, ready after fixes, or needs rework), and the most important findings, in two or three sentences. Qualify the verdict as partial when decision coverage is incomplete; do not claim architectural compliance.
+The verdict (ready, ready after fixes, or needs rework), then the intent or purpose and the most important findings. Qualify the verdict as partial when decision coverage is incomplete; do not claim architectural compliance.
+
+## Decisions Needed
+
+## Actions
+
+| ID | Severity | Problem | Action |
+| --- | --- | --- | --- |
 
 ## Findings
 
-Most severe first. Each with severity (blocking, should fix, or suggestion), location, evidence, and recommended action.
+Most severe first, each in the form above. Severity is blocking, should fix, or suggestion.
 
 ## Place in the Project
 
@@ -225,17 +297,21 @@ Under each codebase-effect heading, lead with recommended actions or a brief no-
 ## Not Checked
 
 What was skipped or could not be verified, why, and any action needed to close the gap.
+
+## Review Record
+
+The comparison base, the scope, the skills read, the validation results inspected, and the checks run during the review.
 ```
 
 ## Checklist
 
-Check before reporting the review:
+Check before reporting the review. For a focused check, check only that it followed the steps under Focused Check, and that the user named the topic.
 
 - The review mode is stated. Any proposed full review names a scope and a concrete remaining need; existing reviews are mentioned only when they supply necessary context.
 - The mode was chosen from the request, or the user was asked which was meant.
 - For an entire-codebase review, the scope and map are stated, a split was proposed when the scope exceeded about 10,000 lines, the report follows the codebase structure with the seams and whole-codebase findings first, every package has its own findings, and every package or file not read in full is listed.
 - Intent is stated, or its absence is a finding.
-- Every skill and reference specified in Skill Coverage was read in full. Every file in scope was checked against the applicable skill checklists. The Summary names the skills read.
+- Every skill and reference specified in Skill Coverage was read in full. Every file in scope was checked against the applicable skill checklists. The Review Record names the skills read.
 - Every decision record was read in full and considered internally, or each missing read is explicitly listed as a coverage gap. If no decision log exists, that is stated.
 - Every applicable decision constraint has checked evidence or an explicit gap; contradictions are findings, and unclear status or supersession is reported when it affects the review.
 - Decision reporting contains only deviations, relevant conflicts or uncertainty, and unresolved coverage gaps; no compliance inventory or clean-result table is included unless explicitly requested. Incomplete decision coverage qualifies the verdict as partial and prevents an unqualified ready verdict or architectural compliance claim.
@@ -246,6 +322,8 @@ Check before reporting the review:
 - Each codebase-effect section, or corresponding whole-codebase section, opens with recommended actions separated from the assessment, or a brief, bold, section-specific sentence explicitly saying nothing needs doing. Immediate fixes and later opportunities are distinguished.
 - One report covers both correctness and wider impact without repeating findings. Every action in Codebase Effect addresses an additional wider consequence or improvement, not the same fix already stated in Findings.
 - For a diff or package review, all four codebase-effect sections are present. For an entire-codebase review, the Map, Seams, Across the Whole and Package Findings sections are present. Together they cover obsolete concepts and code, possible simplification, duplication and design clarity, with explicit coverage limits. Every recommendation has implementation evidence and reasoning; a clean section needs only its no-action sentence.
+- The Summary opens with the verdict and is about 100 words of plain language. Questions for the user are in Decisions Needed. The Actions table has one row for every action in the report, each with its own ID.
+- An agent could fix each finding from its own text: it gives every location, the cause, the fix with its constraints, and how to tell when it is done.
 - Every finding has evidence and a recommended action. Each correctness finding explains its trigger and consequence, and its severity reflects that impact. Findings from a second pass have been checked and deduplicated. The report omits known status, clean-check inventories and unchanged plans unless needed to assess a finding, recommendation or material gap.
 - Every defect was searched for across the codebase, and all instances are reported.
 - Existing validation evidence was assessed for the reviewed revision, with its scope, result and gaps reported separately from any checks run during review. Any new run addresses a specific concern or missing, stale or inconclusive evidence; full application validation is left to the merge workflow.

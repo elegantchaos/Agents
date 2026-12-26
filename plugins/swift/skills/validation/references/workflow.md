@@ -2,6 +2,19 @@
 
 Formatting and validation run `agt format` and `agt validate` from AgentTools.
 
+## Choosing A Tool
+
+Build, test and validate with the first of these that can do the job:
+
+1. `agt`.
+2. Xcode's MCP tools, such as `BuildProject`, when they are configured and the project is Xcode-based. Make sure they act on the checkout you are working in.
+3. `xcodebuild` and related commands, when the project needs Xcode and its MCP tools are not available.
+4. SwiftPM commands, such as `swift build` and `swift test`, when the project does not need Xcode.
+
+Move down the list only when `agt` does not support the job. When `agt` supports it but fails or is blocked, follow Failure Classification below; using another tool then needs the user's permission.
+
+Say which fallback you used and why. Its result does not count as `agt` validation. When the job is likely to come up again, suggest adding it to `agt`.
+
 ## Commands
 
 - Prepare dependencies in an existing checkout without building targets or running tests:
@@ -10,6 +23,8 @@ Formatting and validation run `agt format` and `agt validate` from AgentTools.
   - `agt prepare --plan`
 - Format and lint every Swift file:
   - `agt format`
+- Lint every Swift file without changing any, failing on any finding:
+  - `agt format --check`
 - Targeted validation of one target, including uncommitted edits:
   - `agt validate --target <target-name>`
 - Change-scoped validation of the committed changes against `main`:
@@ -65,15 +80,15 @@ Where these restrictions apply to an existing checkout, request approval for one
 
 Repeat preparation after dependency graph changes, switching to revisions that need different dependencies, removing checkout directories or `agt validate --clean`. Worktree creation does not copy ignored machine-local configuration; account for any needed settings explicitly. Preparation and targeted validation share a checkout lock: execution requires another operation on that lock to finish. Both `--plan` commands wait for the current lock holder, reporting its PID and operation. Change-scoped and full validation prepare dependencies in their own validation worktree as they run, so `agt prepare` does not cover them. Retain a partially prepared checkout and use the reported resume command. Report remaining failures as external blockages or source failures according to their evidence.
 
-Run every test through `agt validate`, including the failing and passing steps of red/green TDD. Do not run `swift test`, `xcodebuild test` or another runner directly: `agt` is the approved workflow, and inside an agent's sandbox it turns off SwiftPM's and Xcode's own sandboxes, which otherwise fail when nested.
+Run every test through `agt validate`, including the failing and passing steps of red/green TDD. Use another runner only as Choosing A Tool allows: `agt` is the approved workflow, and inside an agent's sandbox it turns off SwiftPM's and Xcode's own sandboxes, which otherwise fail when nested.
 
 For a red or green step, run `agt validate --target <target-name>`, naming the target under test. It builds that target and runs every test target that depends on it, so the new test's failure and its neighbours' results arrive together. Red and green steps are uncommitted, so they always use `--target`. `agt` has no per-test filter; run the whole target.
 
-If `agt` itself is blocked, classify the blockage as described under Failure Classification. Do not fall back to a direct test runner, or step outside the sandbox to run one, without the user's permission.
+If `agt` itself is blocked, classify the blockage as described under Failure Classification. Do not fall back to another runner, or step outside the sandbox to run one, without the user's permission.
 
 ## Required Workflow
 
-Run `agt format` after every change. It formats every Swift file in the repository and then lints them, reporting findings without failing. Fix lint findings in files you changed. Report the number of remaining findings elsewhere, but do not fix them unless the user asks.
+Run `agt format` after every change. It formats every Swift file in the repository and then lints them, reporting findings without failing. Fix every finding, including those in files you did not change. Work is not complete until `agt format --check` passes. Put formatting and fixes outside the requested change in their own commit, following the modernization rule in `baseline:standards`.
 
 Then, after each meaningful code change, run `agt validate --target <target-name>` for each target the change touched. After committing, run `agt validate` to check everything the branch's commits touched. Fix source failures and report the checks that ran and any gaps. Follow `baseline:git` for publication, readiness and merge gates.
 
@@ -116,7 +131,7 @@ After approved fallback verification completes, report it separately from the bl
 
 ## Output Checklist
 
-If the validation command succeeds, produce minimal output confirming success. If warnings were present, mention that there were warnings, but do not list them in the final output. Offer to provide details on the warnings if the user wants to see them.
+If the validation command succeeds, produce minimal output confirming success. Warnings in our own code are failures, even when `agt` reports a pass; fix them before reporting success. If dependencies produced warnings, mention that without listing them, and offer details.
 
 If the validation command fails, produce output that includes:
 

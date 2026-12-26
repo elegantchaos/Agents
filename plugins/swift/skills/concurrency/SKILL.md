@@ -7,7 +7,7 @@ metadata:
   version: "1.0"
 ---
 
-Review Swift concurrency code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues.
+Review Swift concurrency code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues. When reviewing, report findings in the form `baseline:review` gives.
 
 ## Required References
 
@@ -47,7 +47,7 @@ Read these when the task touches their topic:
 - Prefer strict concurrency checking and current Swift concurrency features when the project toolchain supports them. Use the `swift:language` skill for baseline toolchain expectations.
 - If code spans multiple targets or packages, compare their concurrency build settings before assuming behavior should match.
 - Prefer structured concurrency (task groups) over unstructured (`Task {}`) when you need child-task lifetimes, cancellation, or result aggregation.
-- Prefer Swift concurrency over Grand Central Dispatch for new code. GCD is still acceptable in low-level code, framework interop, or performance-critical synchronous work where queues and locks are the right tool – don't flag these as errors.
+- Don't use Grand Central Dispatch to run, delay or serialize your own work. Use a queue only where an API requires one, such as the delegate queue of `AVCaptureVideoDataOutput`. Keep it private to the type that wraps that API, and say why in a comment. For short synchronous critical sections, use `Mutex`.
 - If an API offers both `async`/`await` and closure-based variants, always prefer `async`/`await` unless the project is explicitly constrained to an older toolchain that cannot support the modern form.
 - Do not introduce third-party concurrency frameworks without asking first.
 - Do not suggest `@unchecked Sendable` to fix compiler errors. It silences the diagnostic without fixing the underlying race. Prefer actors, value types, or `sending` parameters instead. The only legitimate use is for types with internal locking that are provably thread-safe.
@@ -69,73 +69,4 @@ Check every changed file that uses Swift concurrency before reporting work compl
 - Errors thrown inside a `Task {}` closure are handled there or by code that awaits the task.
 - Every continuation is resumed exactly once on every path. Every stream is finished, and a high-throughput stream has a buffering policy.
 - Any `@unchecked Sendable` or `nonisolated(unsafe)` is backed by synchronization or immutability you have verified.
-
-
-## Output Format
-
-Organize findings by file. For each issue:
-
-1. State the file and relevant line(s).
-2. Name the rule being violated.
-3. Show a brief before/after code fix.
-
-Skip files with no issues. End with a prioritized summary of the most impactful changes to make first.
-
-Example output:
-
-### DataLoader.swift
-
-**Line 18: Actor reentrancy – state may have changed across the `await`.**
-
-```swift
-// Before
-actor Cache {
-    var items: [String: Data] = [:]
-
-    func fetch(_ key: String) async throws -> Data {
-        if items[key] == nil {
-            items[key] = try await download(key)
-        }
-        return items[key]!
-    }
-}
-
-// After
-actor Cache {
-    var items: [String: Data] = [:]
-
-    func fetch(_ key: String) async throws -> Data {
-        if let existing = items[key] { return existing }
-        let data = try await download(key)
-        items[key] = data
-        return data
-    }
-}
-```
-
-**Line 34: Use `withTaskGroup` instead of creating tasks in a loop.**
-
-```swift
-// Before
-for url in urls {
-    Task { try await fetch(url) }
-}
-
-// After
-try await withThrowingTaskGroup(of: Data.self) { group in
-    for url in urls {
-        group.addTask { try await fetch(url) }
-    }
-
-    for try await result in group {
-        process(result)
-    }
-}
-```
-
-### Summary
-
-1. **Correctness (high):** Actor reentrancy bug on line 18 may cause duplicate downloads and a force-unwrap crash.
-2. **Structure (medium):** Unstructured tasks in loop on line 34 lose cancellation propagation.
-
-End of example.
+- Any dispatch queue is there because an API requires it, is private to the type that wraps that API, and has a comment saying why.

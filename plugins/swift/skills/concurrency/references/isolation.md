@@ -14,11 +14,14 @@ For Xcode targets, set `SWIFT_APPROACHABLE_CONCURRENCY = YES` once in the projec
 
 ```swift
 for target in package.targets where [.regular, .executable, .test, .macro].contains(target.type) {
-  target.swiftSettings = (target.swiftSettings ?? []) + [
-    .enableUpcomingFeature("ApproachableConcurrency")
-  ]
+  target.swiftSettings = [
+    .enableUpcomingFeature("ApproachableConcurrency"),
+    .treatAllWarnings(as: .error),
+  ] + (target.swiftSettings ?? [])
 }
 ```
+
+Keep the shared settings first, so that a target's own settings can override them. The second setting is not about concurrency. It is here so that one loop holds every shared setting; `swift:language` explains it in its `references/toolchain.md`.
 
 `ApproachableConcurrency` includes `NonisolatedNonsendingByDefault` and `InferIsolatedConformances`; do not list them as well. The compiler ignores feature names it does not recognize, so a misspelled name builds cleanly and has no effect.
 

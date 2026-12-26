@@ -23,7 +23,7 @@ Use this file when deciding how broad a change should be and how code should be 
 - Apply focused changes to perform the requested actions.
 - Fix root problems, don't layer workarounds.
 - Propose a new architecture when it is the best solution. Explain what problem it solves and why it is necessary.
-- Modernize code aggressively.
+- Modernize our code aggressively, as described under Modernization.
 - Ask permission before adding complexity to an existing design. Explain what problem it solves and why it is necessary.
 
 ## Refactoring
@@ -39,6 +39,14 @@ Do not leave competing implementations merely to keep the patch small.
 For large changes, prefer a series of small refactorings to one large one.
 
 Record issues discovered during implementation. Suggest follow-ups when useful.
+
+### Modernization
+
+Keep our code modern. When you find an old idiom in it, convert that idiom throughout the project, including in files the requested change would not otherwise touch. Keep behavior and test coverage, and put the conversion in its own commits.
+
+When the conversion would make the PR hard to review, do it first in a PR of its own, then build the requested change on top of it.
+
+Leave third-party code alone.
 
 ### Useful Patterns
 
@@ -60,9 +68,11 @@ Look for refactors that:
 - Treat a refactored API, tool, script, or interface as the new source of truth.
 - Update known call sites, tests, and documentation as part of the same change.
 - If compatibility support is requested, make it explicit and keep its scope tight.
-- Treat data preservation as a requirement only when project documentation explicitly requires avoiding data loss, preferably under `Project Specific Rules` in `AGENTS.md`.
-- Otherwise, assume existing data can be reset. Do not add migrations, schema-version handling, or data-preservation layers merely to retain it.
-- When preservation is required, keep its implementation scoped to the documented requirement.
+- Preserve stored data once it is real: the software has been released, or people other than us use it.
+- During development, when the only deployed copies are our own and the only data is test data, assume it can be reset. Do not add migrations, schema-version handling, shims, or data-preservation layers merely to retain it.
+- In released software, migrate only from versions that were released. Change an unreleased format or schema version in place, without migrating between its drafts.
+- A project's own instructions override these defaults.
+- When preservation is required, keep its implementation scoped to that need.
 
 A project that requires data preservation can state:
 

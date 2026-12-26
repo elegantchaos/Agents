@@ -6,7 +6,7 @@
 - Our content is primary. It is intentionally opinionated. Start each plugin skill from our own version and review outside material (Paul Hudson's skills, Xcode's guidance, books) against it; adopt what improves it and never let it overwrite our positions silently.
 - All six skills are in the plugin as direct copies of our standalone skills and forks. Further change happens here, reviewed against upstream sources rather than merged from them.
 - Attribute derived work in [NOTICE.md](NOTICE.md), with the upstream licence and a note that ours may diverge heavily.
-- Migrate Core Data to SwiftData and XCTest to Swift Testing during relevant implementation work. Preserve data, behavior, and test coverage; report migration blockers. Exclude legacy-maintenance guidance.
+- Migrate Core Data to SwiftData and XCTest to Swift Testing, following the modernization rule in `baseline:standards`. Preserve data, behavior, and test coverage; report migration blockers. Exclude legacy-maintenance guidance.
 - Keep validation orchestration separate from test design.
 - Keep portable Swift guidance useful without Xcode or Apple frameworks.
 - Evaluate Apple guidance individually; distinguish technical requirements from architecture and style preferences.
@@ -17,7 +17,7 @@
 2. Inventory guidance and referenced resources in `/Applications/Xcode-27.0.0-rc.app`. Record the actual bundle version and build. Search supporting locations under `~/Library` only if missing resources or references point there.
 3. Compare substantive rules. Record each source, version/platform/build-setting assumptions, existing local rule, recommendation, rationale, destination skill, and decision status. Classify recommendations as adopt, adapt, retain, reject, or investigate. Review preference changes before implementation.
 4. Pilot the testing skill's async guidance and its boundary with validation. The serialized-suite correction is in the async testing reference. Adapt accepted material with attribution, then apply the structure to concurrency and SwiftData. Review language and SwiftUI alongside their original sources.
-5. Reconcile shared baseline instructions, project overrides, Xcode MCP usage, and `agt` validation. Decide when targeted checks suffice, when broader checks are required, and how blocked verification is handled.
+5. Reconcile shared baseline instructions, project overrides, and `agt` validation. Decide when targeted checks suffice, when broader checks are required, and how blocked verification is handled.
 6. Evaluate realistic requests against an Apple app, a portable Swift package, older deployment targets, mixed concurrency settings, async tests, and a blocked build. Check skill selection, correctness, scope control, tool calls, and honest coverage reporting. Compile technical examples where supported.
 7. Installation and discovery are done: both runtimes install from this repository and name skills `swift:<skill>`. Keep tools independently released unless a later decision changes that boundary.
 
