@@ -47,7 +47,7 @@ Read these when the task touches their topic:
 - Prefer strict concurrency checking and current Swift concurrency features when the project toolchain supports them. Use the `swift:language` skill for baseline toolchain expectations.
 - If code spans multiple targets or packages, compare their concurrency build settings before assuming behavior should match.
 - Prefer structured concurrency (task groups) over unstructured (`Task {}`) when you need child-task lifetimes, cancellation, or result aggregation.
-- Prefer Swift concurrency over Grand Central Dispatch for new code. GCD is still acceptable in low-level code, framework interop, or performance-critical synchronous work where queues and locks are the right tool – don't flag these as errors.
+- Don't use Grand Central Dispatch to run, delay or serialize your own work. Use a queue only where an API requires one, such as the delegate queue of `AVCaptureVideoDataOutput`. Keep it private to the type that wraps that API, and say why in a comment. For short synchronous critical sections, use `Mutex`.
 - If an API offers both `async`/`await` and closure-based variants, always prefer `async`/`await` unless the project is explicitly constrained to an older toolchain that cannot support the modern form.
 - Do not introduce third-party concurrency frameworks without asking first.
 - Do not suggest `@unchecked Sendable` to fix compiler errors. It silences the diagnostic without fixing the underlying race. Prefer actors, value types, or `sending` parameters instead. The only legitimate use is for types with internal locking that are provably thread-safe.
@@ -69,6 +69,7 @@ Check every changed file that uses Swift concurrency before reporting work compl
 - Errors thrown inside a `Task {}` closure are handled there or by code that awaits the task.
 - Every continuation is resumed exactly once on every path. Every stream is finished, and a high-throughput stream has a buffering policy.
 - Any `@unchecked Sendable` or `nonisolated(unsafe)` is backed by synchronization or immutability you have verified.
+- Any dispatch queue is there because an API requires it, is private to the type that wraps that API, and has a comment saying why.
 
 
 ## Output Format
