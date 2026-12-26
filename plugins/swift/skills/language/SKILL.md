@@ -39,7 +39,7 @@ Check every changed Swift file before reporting work complete:
 - Classes are `final` unless inheritance is intended, and visibility is as tight as possible.
 - No force unwraps or `try!` outside genuinely unrecoverable paths.
 - `@Observable` classes are marked `@MainActor`, and `async` work that must leave its caller's actor is marked `@concurrent`.
-- No legacy Foundation formatters (`DateFormatter`, `NumberFormatter`) or Grand Central Dispatch.
+- No legacy Foundation formatters (`DateFormatter`, `NumberFormatter`), and no Grand Central Dispatch except where an API requires a queue.
 - Booleans are negated with `!`, not compared with `true` or `false` literals. Test expectations follow `swift:testing` instead.
 
 ## References
