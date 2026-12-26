@@ -161,6 +161,14 @@ The comparison base, the scope, the skills read, the validation results inspecte
 - Keep fixes outside the review unless requested. Posting review comments or submitting a hosting-service review requires a separate request. Follow the `baseline:git` skill's review-comment guidance when asked to post.
 - Use this skill to guide every review mode. For a high-risk change or a consequential finding that remains uncertain, consider a focused second pass with a fresh reviewer, such as Claude Code's `/code-review` or Codex's `/review`. Give it the same revision and comparison base, the expected behaviour, and the question to investigate. Check each candidate against the code or a targeted test before treating it as confirmed. Merge duplicate findings and keep the main reviewer responsible for coverage, severity, and the final verdict.
 
+## Private Evidence
+
+A review of a public repository can depend on code in a private one, such as a caller that a change breaks. The private-project rule in `baseline:standards`' `references/shared-code.md` overrides every instruction here to name consumers, list locations or publish evidence. In anything public:
+
+- Describe the problem through the public API, with a made-up call that reproduces it.
+- Say that the evidence comes from a private project, and identify nothing about that project.
+- Give the user the private project and locations in chat. If the fix belongs in the private project, offer to create the work item there.
+
 ## Publish the Review
 
 Every review except a focused check produces a Markdown report, including reviews with no findings. Use the project's configured reviews directory. Otherwise use `Extras/Reviews/`, matching the project's existing directory casing and naming convention. Record the reviewed commit SHA and scope, and include the PR number for a PR review.
@@ -331,7 +339,8 @@ Check before reporting the review. For a focused check, check only that it follo
 - One report covers both correctness and wider impact without repeating findings. Every action in Codebase Effect addresses an additional wider consequence or improvement, not the same fix already stated in Findings.
 - For a diff or package review, all four codebase-effect sections are present. For an entire-codebase review, the Map, Seams, Across the Whole and Package Findings sections are present. Together they cover obsolete concepts and code, possible simplification, duplication and design clarity, with explicit coverage limits. Every recommendation has implementation evidence and reasoning; a clean section needs only its no-action sentence.
 - The Summary opens with the verdict and is about 100 words of plain language. Questions for the user are in Decisions Needed. The Actions table has one row for every action in the report, each with its own ID.
-- An agent could fix each finding from its own text: it gives every location, the cause, the fix with its constraints, and how to tell when it is done.
+- Nothing public identifies a private project or its code. The user has been given any private locations in chat.
+- An agent could fix each finding from its own text: it gives every location that Private Evidence allows, the cause, the fix with its constraints, and how to tell when it is done.
 - Every finding has evidence and a recommended action. Each correctness finding explains its trigger and consequence, and its severity reflects that impact. Findings from a second pass have been checked and deduplicated. The report omits known status, clean-check inventories and unchanged plans unless needed to assess a finding, recommendation or material gap.
 - Every defect was searched for across the codebase, and all instances are reported.
 - Existing validation evidence was assessed for the reviewed revision, with its scope, result and gaps reported separately from any checks run during review. Any new run addresses a specific concern or missing, stale or inconclusive evidence; full application validation is left to the merge workflow.

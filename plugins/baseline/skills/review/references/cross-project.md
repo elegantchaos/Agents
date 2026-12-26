@@ -21,7 +21,7 @@ It does not review each project's code for correctness or readiness, and it give
    - **Shared package not used.** A project does for itself what one of our packages does.
    - **Shared package that does not fit.** Its users wrap it, work around it, extend it in the same way, or ignore much of its API.
    - **Different versions.** Projects use versions of a shared package that differ in what they offer or how they are called.
-   - **Work that never reached the main branch.** A project uses a commit of a shared package that is not on that package's default branch, so the other projects do not get its fixes. Compare each project's submodule and package revisions with the default branch.
+   - **Work that never reached the main branch.** A project uses a commit of a shared package that is not on that package's default branch, so the other projects do not get its fixes. Compare each project's submodule and package revisions with the default branch. A commit that is missing there is only a lead: a rebase, squash or cherry-pick gives the same change a new ID, and a merged change can be reverted later. Check with `git cherry`, then compare the code on both sides and in the latest release, before saying that a fix is missing.
    - **Leftovers from where a package began.** A package built from one project's code still contains things only that project needs, or the project still runs the original without later fixes.
    - **Planned work that is already done.** An open work item describes something one of our packages provides.
    - **Different ways of doing one thing.** Projects handle the same concern by different conventions, with no reason found.
