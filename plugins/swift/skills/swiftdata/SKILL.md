@@ -47,6 +47,7 @@ Check every changed file that uses SwiftData before reporting work complete:
 - Model instances and `ModelContext` stay in their own actor. Persistent identifiers cross actors, and the receiver fetches the model again.
 - Nothing relies on a persistent identifier before the model's first save.
 - `save()` is called explicitly wherever correctness depends on the data being stored.
+- In a released app, a change to released models comes with a new schema version and a tested migration. An unreleased app has no migration code.
 - Predicates use only stored properties and the operations `references/predicates.md` allows, with no `isEmpty == false`.
 - `@Query` appears only in SwiftUI views.
 - Each model has at most one `#Unique`, no property named `description`, and no property observers. `@Transient` properties have default values.

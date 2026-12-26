@@ -14,7 +14,7 @@ The December skill review found these. Sam held them back from the fixes that fo
 
 1. **Grand Central Dispatch.** Settled 2026-12-26: banned except where an API requires a queue. [swift:concurrency](../../plugins/swift/skills/concurrency/SKILL.md) owns the rule.
 2. **Modernising old code.** Settled 2026-12-26: our code is modernised wherever an old idiom is found, in a PR of its own first when it would make the requested change hard to review. [implementation.md](../../plugins/baseline/skills/standards/references/implementation.md) owns the rule.
-3. **SwiftData migrations.** [core-rules.md](../../plugins/swift/skills/swiftdata/references/core-rules.md) recommends a migration schema nearly always. `implementation.md` says not to add migrations unless the project requires data preservation.
+3. **SwiftData migrations.** Settled 2026-12-26: stored data is preserved once software is released or other people use it, and migrations start only from released versions. During development it can be reset. [implementation.md](../../plugins/baseline/skills/standards/references/implementation.md) owns the rule.
 4. **Building Xcode projects.** [toolchain.md](../../plugins/swift/skills/language/references/toolchain.md) prefers the Xcode MCP's `BuildProject`. `swift:validation` requires `agt validate`.
 5. **Review report format.** `swift:concurrency`, `swift:testing` and `swift:swiftdata` each define an output format for reviews. `baseline:review` defines its own.
 6. **Reading every skill for a review.** `baseline:review` requires every applicable skill and all its references. `refresh`, `summaries` and `tools` add about 6,100 words and rarely bear on a code change. Sam set the rule deliberately, so this asks whether to keep it as it is.
