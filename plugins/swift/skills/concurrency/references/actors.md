@@ -79,7 +79,7 @@ final class Library {
 }
 ```
 
-With main-actor default isolation enabled for the target, this annotation may be implicit – check for the setting!
+In a target that defaults to the main actor, the compiler supplies this annotation when it is missing. Write it anyway; see `isolation.md`.
 
 **Note:** `@preconcurrency` can relax an older protocol boundary when isolated conformance is unavailable. Keep it as a fallback only if there is no alternative.
 
@@ -89,11 +89,12 @@ With main-actor default isolation enabled for the target, this annotation may be
 
 - A subclass of a `@MainActor` class is also `@MainActor`.
 - Values stored through actor-isolated property wrapper storage are used from that actor context. (This includes older, built-in property wrappers, such as `@StateObject`.)
-- Conforming to a `@MainActor` protocol infers `@MainActor` on the entire conforming type, including members unrelated to the protocol. For mismatches with non-isolated protocols, see `diagnostics.md`. (SwiftUI’s `View` is a `@MainActor` protocol.) For more help with SwiftUI, suggest the `swift:swiftui` skill.
+- Conforming to a `@MainActor` protocol in the type's own declaration infers `@MainActor` on the entire conforming type, including members unrelated to the protocol. For mismatches with non-isolated protocols, see `diagnostics.md`. (SwiftUI’s `View` is a `@MainActor` protocol.) For more help with SwiftUI, suggest the `swift:swiftui` skill.
 - Extensions of a `@MainActor` type inherit that isolation. Members defined in the extension are `@MainActor` without needing a separate annotation.
 
 `@MainActor` does _not_ propagate to:
 
+- The rest of a type that conforms to a `@MainActor` protocol in an extension. Only the members that satisfy the protocol's requirements are isolated, so a helper view beside `body` in `extension Row: View` can be called from anywhere. Mark the type `@MainActor` when all of it is UI, or only the members that need it.
 - Closures passed to non-isolated functions (unless the parameter is explicitly `@MainActor`).
 
 ## `isolated` parameters

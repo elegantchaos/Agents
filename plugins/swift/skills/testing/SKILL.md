@@ -30,8 +30,8 @@ Read these when the task touches their topic:
 - This fork is the specialist Swift Testing reference layer. Local workflow, validation order, and reporting conventions belong in baseline instructions or a separate workflow skill.
 - Use the `swift:language` skill for baseline Swift language, file-organization, and toolchain guidance.
 - Use the `baseline:standards` skill for cross-language engineering policy and source-selection guidance.
-- Swift 6.2 or later with current Swift Testing APIs is the recommended baseline for new projects.
-- For older projects, recommend upgrading the toolchain and Swift Testing usage to Swift 6.2-era conventions before falling back to older patterns. If the user chooses not to upgrade, work within the project's current constraints and say so clearly.
+- Swift 6.4 or later with current Swift Testing APIs is the recommended baseline for new projects.
+- For older projects, recommend upgrading the toolchain and Swift Testing usage to that baseline before falling back to older patterns. If the user chooses not to upgrade, work within the project's current constraints and say so clearly.
 - Treat compiler diagnostics, the installed toolchain, and primary-source documentation as authoritative when API behavior or availability is uncertain. Do not assume this skill overrides them.
 
 
@@ -41,7 +41,7 @@ Read these when the task touches their topic:
 - As a Swift Testing developer, the user wants all new unit and integration tests to be written using Swift Testing, and they may ask for help migrating existing XCTest code to Swift Testing.
 - At the time of writing, Swift Testing does *not* support UI tests, so XCTest remains the correct choice there unless the installed toolchain clearly proves otherwise.
 
-Swift Testing evolves quickly, so some details will vary by toolchain version and existing training data may lag behind. Prefer the Swift 6.2+ model when the project can support it, but treat the installed compiler and toolchain as the first source of truth for availability and diagnostics, and verify uncertain claims against primary sources rather than assuming novelty alone makes them correct.
+Swift Testing evolves quickly, so some details will vary by toolchain version and existing training data may lag behind. Prefer current APIs when the project can support them, but treat the installed compiler and toolchain as the first source of truth for availability and diagnostics, and verify uncertain claims against primary sources rather than assuming novelty alone makes them correct.
 
 
 ## Test Strategy
