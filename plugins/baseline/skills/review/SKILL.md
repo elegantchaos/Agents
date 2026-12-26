@@ -1,6 +1,6 @@
 ---
 name: review
-description: Performs a broad review of a pull request, branch, diff, plan, another agent's completed work, a whole package, or an entire codebase, covering correctness, conformance to our standards, design quality, and the effect on the wider codebase. Also covers a focused check of one topic, such as the concurrency in one file. Use when asked to review or check any of these. Use in preference to built-in review commands, which focus on bugs in the diff.
+description: Performs a broad review of a pull request, branch, diff, plan, another agent's completed work, a whole package, or an entire codebase, covering correctness, conformance to our standards, design quality, and the effect on the wider codebase. Also compares several projects to find duplicated work and shared packages worth creating or changing, and covers a focused check of one topic, such as the concurrency in one file. Use when asked to review or check any of these. Use in preference to built-in review commands, which focus on bugs in the diff.
 ---
 
 # Review
@@ -15,7 +15,7 @@ The third question matters as much as the first two. Code can be correct and com
 
 ## Decision Coverage
 
-This requirement applies to every review mode except a focused check, and includes plans and design documents.
+This requirement applies to every review mode except a focused check and a cross-project review, and includes plans and design documents.
 
 Before assessing the implementation or proposed design, enumerate the project's complete decision log and read every decision record in full. Determine applicability after reading each record; do not select records by title, keyword, review scope, or perceived relevance. An index, summary, search excerpt, previous review, or an author's compliance claim does not substitute for reading the records. Follow references needed to understand their constraints. If the project has no decision log, record that explicitly.
 
@@ -29,7 +29,7 @@ If any record is unread or an applicable constraint remains unchecked, decision 
 
 ## Skill Coverage
 
-This requirement applies to every review mode except a focused check, and includes plans and design documents.
+This requirement applies to every review mode except a focused check and a cross-project review, and includes plans and design documents.
 
 Before assessing the subject, list the skills that apply to it: every skill in the `baseline` plugin except `refresh`, `summaries` and `tools`; every skill in the plugin for each language the project uses, such as every `swift` plugin skill in a project with Swift code, or the language's own skill where it has no plugin, such as `python`; and any other skill the project's `AGENTS.md` assigns. Read each skill's `SKILL.md` and every one of its references in full, whether or not the skill marks the reference as required. The three exceptions cover running our own setup, so read them only when the review covers those skills. Make no other exceptions. Then check every file in scope against each applicable skill's checklist.
 
@@ -47,9 +47,12 @@ Choose the mode from the request, and state it at the start of the review:
 | A named package, module, or target                            | Full review of that package        | The structure in Process step 5, with Place in the Project                     |
 | The codebase, the project, or the repository                  | Full review of the entire codebase | The structure in Reviewing an Entire Codebase                                  |
 | A plan or design document                                     | Diff review of the document        | The structure in Process step 5                                                |
+| Several projects, or what they have in common                 | Cross-project review               | The structure in `references/cross-project.md`                                 |
 | One named topic, such as the concurrency in one file          | Focused check                      | An answer in chat, as Focused Check describes                                  |
 
 When a request fits more than one row, or none, ask which is meant.
+
+For a cross-project review, follow `references/cross-project.md`. The rest of this file covers the other modes.
 
 - **Diff review.** Reviews a pull request, branch, diff, or completed task. Its correctness audit covers the change, the code the change calls or newly depends on, and existing code the change places in a new context, such as a reusable control it puts in a toolbar for the first time. Defects in that newly exercised code are in scope even though the diff does not touch it. Its Codebase Effect investigation follows the change's consequences across the whole codebase, as Process step 4 describes; it is not limited to changed files or direct callers.
 - **Full review.** Reviews a whole package, or an entire codebase with all its packages, reading every file it contains against every reference of every skill that Skill Coverage lists. It finds defects that diff reviews miss because the code that contains them never changes. For a package, follow the Process with the package as its subject, covering every aspect Full Review Coverage lists. An entire-codebase review follows its own method and report, in Reviewing an Entire Codebase, because it is more than the sum of its packages' reviews.
@@ -57,6 +60,8 @@ When a request fits more than one row, or none, ask which is meant.
 The rest of this skill calls what is under review the subject, and the files a review must read in full the files in scope. In a diff review, the subject is the change and the files in scope are the changed files. In a full review, the subject is the package or codebase and the files in scope are every file it contains.
 
 After a diff review of a pull request, assess whether a separate full package review would address a meaningful remaining need. Consult the project's journal for previous coverage, considering unreviewed boundaries, substantial subsequent changes, review age and releases. Package size informs scope and feasibility; it is not by itself a reason to repeat a recent review. Recommend a new full review only when you can name its scope and explain what it would resolve. Put the proposed action with the relevant Codebase Effect assessment, stating the scope and remaining need without implying it is a prerequisite for this PR. Do not list existing full reviews unless one supplies important context for a finding or recommendation.
+
+Any review can also recommend a cross-project review, when it finds the same job done in several of our projects and settling it needs more than one comparison. Name the projects and the job.
 
 Record each full review actually performed in the journal as an entry whose title begins "Full Review", stating the date, each package covered with its path, the commit or release reviewed, and whether coverage was complete or partial, listing what a partial review left out. A package's last full review is the latest complete one that names it; compare its reviewed commit or release with the package's latest release when that affects a recommendation. State uncertainty when it limits the assessment.
 
@@ -84,7 +89,7 @@ Assess the package's place in the project or application it serves. This steps o
 - **Boundaries.** Would it be better split into two packages, or merged with another package or back into the app? Name the responsibilities that would move and what each resulting part would own.
 - **Exposed surfaces.** Does its public API, or any other surface it exposes, such as configuration, resources, notifications or persisted formats, need refactoring to suit how it is actually used? Look for workarounds and adapters in callers, unused or leaky API, and callers reaching past the API.
 
-When the package serves more than one project, judge it against the consumers within reach and name them. Within an entire-codebase review, use the codebase map for this, and leave findings that belong to a seam between packages to the seams pass.
+When the package serves more than one project, judge it against the consumers within reach and name them. Look for duplication in our other projects and shared packages too, as the `baseline:standards` skill's `references/shared-code.md` describes. Within an entire-codebase review, use the codebase map for this, and leave findings that belong to a seam between packages to the seams pass.
 
 Coverage must be complete. Read every file the package contains in full: sources, tests, test support such as fixtures and fakes, the manifest and documentation. Reading by search, sampling or reading only the files near a finding is not full coverage. As with skill coverage, a file in scope that has not been read in full blocks the report: read it before reporting, rather than listing it under Not Checked. If the package is too large to read in full in one session, propose a split before starting, as an entire-codebase review does.
 
@@ -209,8 +214,9 @@ Consider:
 
 - **Made obsolete.** Does the subject supersede a concept, representation, responsibility, workflow or architectural boundary? Look for types, protocols, services, packages, configuration and documentation that remain active but whose original purpose has disappeared. Referenced code can still be obsolete: its callers may now be doing unnecessary work. Also check remaining references to removed or renamed symbols and behaviour.
 - **Simplification now possible.** Given the subject's assumptions and capabilities, or how a change alters them, could the design use fewer states, representations, layers, dependencies or independently maintained facts? Examine whether types can collapse, ownership can move to one place, special cases can become instances of a general mechanism, or a boundary can disappear. Treat restrictions of the general mechanism as open to examination: a static member, fixed type or non-optional field may be the only reason a special case exists. Explain which distinct responsibilities would remain and why.
-- **Duplication.** Look for the same domain rule, state, transformation or orchestration expressed in different places, even under unrelated names or different code structures. Trace who owns each fact and who can change it. Distinguish duplicated knowledge from superficially similar code that serves different contracts. Recommend consolidation only when it produces a clearer owner or shared abstraction.
+- **Duplication.** Look for the same domain rule, state, transformation or orchestration expressed in different places, even under unrelated names or different code structures. Trace who owns each fact and who can change it. Distinguish duplicated knowledge from superficially similar code that serves different contracts. Recommend consolidation only when it produces a clearer owner or shared abstraction. When the subject does a job that another of our projects could need, check our shared packages and other projects as well, following `references/shared-code.md` in `baseline:standards`.
 - **Design clarity.** Can a reader explain where each responsibility belongs and which mechanism to use? Identify competing models, overlapping abstractions, misleading boundaries and documentation that describes a different architecture. Assess whether the subject establishes a coherent direction or adds another approach beside the existing ones.
+- **Public API.** When the subject adds or changes API that another package or project uses, read the code that calls it and judge the API from that side. Look for what callers have to know, convert or work around, API that nothing uses, and changes that break a caller. When nothing calls new API yet, write out the most likely call and judge that. For a package that other projects use, include their calls.
 
 For each material conclusion, explain the relevant design relationship, the implementation evidence and the consequence. For a proposed simplification, describe what would disappear, what would take over its responsibility and which constraints prevent or permit it.
 
@@ -307,7 +313,7 @@ The comparison base, the scope, the skills read, the validation results inspecte
 
 ## Checklist
 
-Check before reporting the review. For a focused check, check only that it followed the steps under Focused Check, and that the user named the topic.
+Check before reporting the review. For a focused check, check only that it followed the steps under Focused Check, and that the user named the topic. For a cross-project review, check it against `references/cross-project.md`.
 
 - The review mode is stated. Any proposed full review names a scope and a concrete remaining need; existing reviews are mentioned only when they supply necessary context.
 - The mode was chosen from the request, or the user was asked which was meant.
@@ -320,7 +326,7 @@ Check before reporting the review. For a focused check, check only that it follo
 - Every file in scope, for a full review test code and test support included, was read in full and checked against the applicable skill checklists. A full review's Not Checked lists no unread file in scope.
 - For a full package review, Place in the Project assesses fitness for purpose, duplication with the app and other packages, splitting or merging, and the exposed surfaces, from how its consumers actually use it, and names the consumers examined.
 - For a full review, the package's place, design, code, tests and documentation were each reviewed in full, in that order, with the design and the code checked for conformance to the standards as well as for correctness. Tests were checked for where each behaviour is tested, whether they follow the code's shape, and gaps in coverage.
-- The codebase-effect investigation maps the subject's capabilities and assumptions, searches across the whole codebase and traces their wider consequences beyond direct callers. Recommendations identify what the subject unlocks or breaks, the implementation evidence, the action and relevant constraints; unexplored material boundaries are explicit. Local design descriptions and reference inventories do not substitute for this pass. For a full package review, these are the package's current concepts, responsibilities and assumptions.
+- The codebase-effect investigation maps the subject's capabilities and assumptions, searches across the whole codebase and traces their wider consequences beyond direct callers. Recommendations identify what the subject unlocks or breaks, the implementation evidence, the action and relevant constraints; unexplored material boundaries are explicit. New or changed public API was judged from the code that calls it, and jobs that other projects could need were checked against our shared packages and other projects. Local design descriptions and reference inventories do not substitute for this pass. For a full package review, these are the package's current concepts, responsibilities and assumptions.
 - Each codebase-effect section, or corresponding whole-codebase section, opens with recommended actions separated from the assessment, or a brief, bold, section-specific sentence explicitly saying nothing needs doing. Immediate fixes and later opportunities are distinguished.
 - One report covers both correctness and wider impact without repeating findings. Every action in Codebase Effect addresses an additional wider consequence or improvement, not the same fix already stated in Findings.
 - For a diff or package review, all four codebase-effect sections are present. For an entire-codebase review, the Map, Seams, Across the Whole and Package Findings sections are present. Together they cover obsolete concepts and code, possible simplification, duplication and design clarity, with explicit coverage limits. Every recommendation has implementation evidence and reasoning; a clean section needs only its no-action sentence.

@@ -76,6 +76,8 @@ Collect what is still open from the source records. For coming-week planning, in
 
 Drop an item when a later entry or commit in the records resolves it.
 
+In a previous-week summary, also say when the last cross-project review was, from the newest entry titled "Cross-Project Review" in the shared agents repository's journal. Say so if there has never been one. Do not recommend one unless the records give a reason.
+
 ## Suggestions for the Coming Week
 
 - Base suggestions on the open items, not on invention. Each suggestion names the item and the evidence for it.
