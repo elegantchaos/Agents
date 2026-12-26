@@ -18,3 +18,4 @@ The December skill review found these. Sam held them back from the fixes that fo
 4. **Building Xcode projects.** [toolchain.md](../../plugins/swift/skills/language/references/toolchain.md) prefers the Xcode MCP's `BuildProject`. `swift:validation` requires `agt validate`.
 5. **Review report format.** `swift:concurrency`, `swift:testing` and `swift:swiftdata` each define an output format for reviews. `baseline:review` defines its own.
 6. **Reading every skill for a review.** `baseline:review` requires every applicable skill and all its references. `refresh`, `summaries` and `tools` add about 6,100 words and rarely bear on a code change. Sam set the rule deliberately, so this asks whether to keep it as it is.
+7. **Lint findings elsewhere.** Raised by the answer to item 2. The `swift:validation` [workflow](../../plugins/swift/skills/validation/references/workflow.md) says to report lint findings in files the work did not change, and not to fix them unless asked.
