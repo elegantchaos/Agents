@@ -171,7 +171,7 @@ In the final response, give the verdict, any decisions needed and the most impor
 
 ## Required References
 
-This requirement applies to every review mode except a focused check.
+This requirement applies to every review mode except a focused check and a cross-project review.
 
 - Follow Skill Coverage for all skill and reference reading before assessing the subject.
 - The project's `AGENTS.md`, every record in its decision log when it keeps one, and references needed to understand those records' constraints. Follow Decision Coverage before assessing the subject.
