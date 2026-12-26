@@ -12,7 +12,7 @@ It covers language choice, module boundaries, runtime expectations, async behavi
 
 Read these before writing, changing, or reviewing JavaScript or TypeScript code:
 
-- `references/toolchain.md`: TypeScript preference, runtime assumptions, and baseline platform expectations.
+- `references/toolchain.md`: when to use TypeScript, runtime assumptions, and baseline platform expectations.
 - `references/organization.md`: module boundaries, explicit data flow, and state ownership.
 - `references/async-and-state.md`: promises, async behavior, input validation, and runtime failures.
 - `references/tooling-and-validation.md`: dependencies, scripts, build setup, and validation expectations.
@@ -29,7 +29,7 @@ If framework-specific behavior is central to the task, treat the relevant specia
 
 Check every changed JavaScript or TypeScript file before reporting work complete:
 
-- New code is TypeScript where the project supports it.
+- New code is TypeScript wherever the project compiles it. The only new JavaScript files are ones that a runtime or tool loads directly as JavaScript, such as a build hook.
 - Each module's runtime, such as browser, Node, edge or worker, is clear from its design.
 - No hidden mutable global state. Domain logic is separate from framework, CLI and browser startup code.
 - Every promise is awaited, returned or has its failure handled.

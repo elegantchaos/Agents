@@ -21,7 +21,7 @@ Read these before writing, changing, or reviewing Python code:
 
 Read these when the task touches their topic:
 
-- `references/sources.md`: primary Python language, packaging, and standard-library sources, for technical decisions that depend on external references, packaging rules, or language evolution.
+- `references/sources.md`: primary Python language, packaging, and standard-library sources, for technical decisions that depend on external references, standard-library behavior, packaging rules, or language evolution.
 
 If framework-specific behavior is central to the task, treat the relevant specialist skill or project guidance as the source of truth and use this skill only for residual baseline Python questions. If source selection, policy guidance, or general engineering tradeoffs are central to the task, pair this skill with `baseline:standards`.
 

@@ -30,12 +30,16 @@ If framework-specific behavior is central to the task, treat the relevant specia
 
 Check every changed Ruby file before reporting work complete:
 
-- Objects have narrow responsibilities, and collaborators are injected instead of reached through globals, constants or singletons.
+- Objects have narrow responsibilities.
+- Collaborators that hold state, do I/O or vary between environments are injected, and never reached through a global, constant or singleton. Constants hold only fixed values and stateless code.
 - Constant names match file paths and namespaces.
 - Methods that change state or cause side effects are easy to identify and separate from queries.
-- Domain concepts use small value objects instead of loose hashes or positional arrays.
-- `rescue` names specific errors, covers the smallest useful unit of work, and never continues silently. Cleanup that must always run is in `ensure`.
+- A domain concept with a known set of fields is a value object, never a loose hash or positional array. Hashes are for mappings whose keys are data.
+- `rescue` names specific errors, covers the smallest useful unit of work, and never continues silently. `StandardError` is rescued only at an operation's outermost boundary, which reports the error and ends the operation as failed. Nothing rescues `Exception`.
+- Cleanup that must always run is in `ensure`.
 - External input is validated and normalized where it enters the code.
-- No new monkey-patching or metaprogramming without a clear, contained reason.
-- Behavior changes have tests, and the project's tests and linter have run through its own entry points or Bundler.
-- New gems remove meaningful complexity or add something the standard library lacks.
+- No core or third-party class is monkey-patched, except through an extension point the project already has.
+- Methods are defined dynamically only where that removes real duplication and the result is still easy to find, test and debug.
+- Logic changes have tests, and changes to gem metadata or executables have a packaging check.
+- The project's tests and linter have run through its own entry points or Bundler. A project with no linter is reported as a gap.
+- New gems remove meaningful complexity, or add something that neither the standard library nor an existing dependency provides.

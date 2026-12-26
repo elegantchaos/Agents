@@ -4,7 +4,7 @@ JavaScript guidance from Elegant Chaos, packaged as a plugin for Claude Code and
 
 | Skill | Owns |
 | --- | --- |
-| [javascript:language](skills/language/SKILL.md) | TypeScript preference, module boundaries, runtime assumptions, async behaviour, state, dependencies, and validation |
+| [javascript:language](skills/language/SKILL.md) | When to use TypeScript, module boundaries, runtime assumptions, async behaviour, state, dependencies, and validation |
 
 ## Installation
 

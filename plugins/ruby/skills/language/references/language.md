@@ -11,5 +11,5 @@ Use this file for idiomatic Ruby coding conventions that are not owned by a fram
 - Favor small methods that expose intent, but do not split logic so aggressively that readers need to jump across many trivial wrappers.
 - Prefer symbols, immutable value objects, and dedicated objects over shape-shifting hashes or arrays with positional meaning.
 - Use pattern matching when it makes branching on structure materially clearer. Avoid it when a simple `case`, predicate method, or polymorphic dispatch is easier to read.
-- Avoid monkey-patching core or third-party classes in shared application code unless the project already relies on a well-contained extension point and the tradeoff is explicit.
-- Be deliberate with metaprogramming. Prefer plain method definitions and explicit objects unless dynamic behavior removes real duplication and remains easy to inspect, test, and debug.
+- Never monkey-patch core or third-party classes. The one exception is adding to a well-contained extension point that the project already has, with the tradeoff written down.
+- Use plain method definitions and explicit objects. Define methods dynamically only when that removes real duplication and the result remains easy to inspect, test, and debug.
