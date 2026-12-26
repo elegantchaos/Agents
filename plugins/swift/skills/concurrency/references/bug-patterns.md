@@ -24,6 +24,74 @@ actor Cache {
 **Fix:** Store the in-flight `Task`, so that later callers wait for it, and drop it when the cache is cleared. After the `await`, store the result only if that task is still the current one. See `actors.md` for the full pattern.
 
 
+## Stale results after the work was superseded
+
+**Failure:** A search, load, save or restore finishes after it was replaced or cleared, or after its owner was torn down, and overwrites newer state. Cancelling the old task does not prevent this. Cancellation is cooperative, so the callee may ignore it or may already have its result.
+
+```swift
+// BUG: a slow result for "a" can replace the results for "ab".
+func search(_ query: String) {
+    searchTask?.cancel()
+    searchTask = Task { results = (try? await service.search(query)) ?? [] }
+}
+```
+
+**Fix:** Give each operation an identity, stored with the state it updates. After every `await`, and before every write, check that the operation is still the current one.
+
+```swift
+@MainActor
+@Observable
+final class SearchModel {
+    private(set) var results: [Book] = []
+    private(set) var failure: String?
+    private let service: SearchService
+    private var searchTask: Task<Void, Never>?
+    private var currentSearch: UUID?
+
+    init(service: SearchService) {
+        self.service = service
+    }
+
+    isolated deinit {
+        searchTask?.cancel()
+    }
+
+    func search(_ query: String) {
+        clear()
+        let id = UUID()
+        currentSearch = id
+        searchTask = Task { [weak self, service] in
+            do {
+                let found = try await service.search(query)
+                guard let self, currentSearch == id else { return }
+                results = found
+            } catch is CancellationError {
+                // The search was stopped, so there is no failure to show.
+            } catch {
+                guard let self, currentSearch == id else { return }
+                failure = error.localizedDescription
+            }
+        }
+    }
+
+    func clear() {
+        searchTask?.cancel()
+        currentSearch = nil
+        results = []
+        failure = nil
+    }
+}
+```
+
+- Everything that ends the operation, such as replacing, clearing, closing, signing out or teardown, both cancels it and resets the identity.
+- Errors, loading flags and cleanup go through the same check as results.
+- Check before writing to storage or calling another service, because a later check cannot undo that write.
+- Give every operation an identity of its own, even when the state already has a key such as the selected item's ID. When the user selects A, then B, then A again, the first request for A still matches that ID, and its late result or error replaces the newer one.
+- Cancel the task when its owner goes away. A weak `self` only stops the result from being published; the work itself carries on.
+- `Task.isCancelled` is enough only when everything that supersedes the work cancels that same task, from the same actor that checks it.
+- Test it: start A, start B, let B finish before A, and expect B's result. Then start A, clear, let A finish, and expect the cleared state. Then start A, B and A again, let the first A finish last, and expect the second A's result. Then release the owner during an operation, and expect the operation to be cancelled.
+
+
 ## Continuation resumed zero times
 
 **Failure:** A `withCheckedThrowingContinuation` callback never fires (object deallocated, network timeout with no callback, early return before registering the handler, etc). The caller hangs forever.
