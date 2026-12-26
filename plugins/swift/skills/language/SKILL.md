@@ -20,7 +20,7 @@ Read these before writing, changing, or reviewing Swift code:
 
 Read these when the task touches their topic:
 
-- `references/toolchain.md`: version and platform expectations.
+- `references/toolchain.md`: version and platform expectations, warnings as errors, and Xcode's tools.
 - `references/localization.md`: user-facing strings and localization.
 - `references/sources.md`: Swift or Apple technical decisions that depend on external references, API semantics, or platform policy.
 
@@ -40,6 +40,7 @@ Check every changed Swift file before reporting work complete:
 - No force unwraps or `try!` outside genuinely unrecoverable paths.
 - `@Observable` classes are marked `@MainActor`, and `async` work that must leave its caller's actor is marked `@concurrent`.
 - No legacy Foundation formatters (`DateFormatter`, `NumberFormatter`), and no Grand Central Dispatch except where an API requires a queue.
+- Every target treats warnings as errors, and any exception covers one warning group in one target, with a comment saying why.
 - Booleans are negated with `!`, not compared with `true` or `false` literals. Test expectations follow `swift:testing` instead.
 
 ## References
