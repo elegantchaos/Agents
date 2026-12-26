@@ -29,6 +29,7 @@ In rough order of need.
 | Item | Status |
 | --- | --- |
 | [RQ1: Review Quality Evaluation](extras/work/RQ1%20Review%20Quality%20Evaluation.md) | Planned |
+| [GC1: Guidance Contradictions](extras/work/GC1%20Guidance%20Contradictions.md) | Planned |
 | [CC1: Claude Code Allow Rules](extras/work/CC1%20Claude%20Code%20Allow%20Rules.md) | Proposed |
 | [TR1: SwiftUI Trace Command](extras/work/TR1%20SwiftUI%20Trace%20Command.md) | Proposed |
 | [LP1: Language Skills As Plugins](extras/work/LP1%20Language%20Skills%20As%20Plugins.md) | Proposed |
@@ -61,6 +62,7 @@ What the shared guidance provides now. The journal holds the detail and evidence
 - **Calendar and session tools:** guidance merged in Agents #40.
 - **Localisation:** generated string catalog symbols by default, text parameters and storage chosen by what callers pass and what the type does with the text, and the `defaultLocalization` that SwiftPM symbol generation needs. See [Generated localisation symbols](extras/journal/2026-11-18-generated-localisation-symbols.md).
 - **Swift organisation and async tests:** declaration reordering preserves affected contracts, synthesized conformances stay where the compiler can synthesize them, and Swift Testing owns suite serialization and explicit readiness and completion checks. See the [Hughes skill comparison](extras/journal/2026-11-09-hughes-skill-comparison.md).
+- **Design before coding:** `baseline:standards` asks what already owns a responsibility, what a change makes obsolete and what it could simplify before work starts. The Swift language, SwiftUI, concurrency, SwiftData and testing skills each name their required references and have a checklist. See [Skill review fixes](extras/journal/2026-12-25-skill-review-fixes.md).
 
 ## Keeping This Current
 

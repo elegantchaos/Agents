@@ -24,6 +24,18 @@ Read these when the task touches their topic:
 - `references/scripting.md`: repository-maintained scripts, automation, and task runners.
 - `references/external.md`: external references, vendor APIs, language semantics, and policy guidance.
 
+## Design Before Coding
+
+Before editing anything larger than a small local fix, answer these questions. Search the whole codebase for the answers, including code that shares no names with the task.
+
+- **Existing home.** Which type, service or module already owns this responsibility, state or rule? Extend it instead of adding a second one beside it.
+- **General mechanism.** Could an existing mechanism handle this case if one of its restrictions were lifted? A fixed type, static member or non-optional field may be the only reason a special case seems necessary.
+- **Obsolete parts.** Which types, states, layers, settings, tests or documents will this change make unnecessary? Include removing them in the work.
+- **Simplification.** Once the change is in place, can the design use fewer states, representations, layers or separately maintained facts?
+- **Duplication.** Does the same rule, state or transformation already exist elsewhere, perhaps under another name? Give it one owner. Leave code alone when it only looks similar and serves a different contract.
+
+State the chosen design, and what it replaces, in the plan before coding. If the answers lead beyond the request or add complexity to the existing design, follow Change Strategy in `references/implementation.md`. Return to these questions when the implementation shows that an answer was wrong.
+
 ## Debugging
 
 When tracking down a bug or regression, read every reference of every relevant skill, including
@@ -44,6 +56,7 @@ If the task has a language or framework specialist skill, use the guidance here 
 Check the changed files and resulting design before reporting work complete. Apply checks relevant to the work performed; editing guidance does not itself require executing the workflows it describes.
 
 - Where a decision log exists, every record has been considered and applicable constraints checked; conflicts and coverage gaps are reported.
+- The Design Before Coding questions were answered before the work started, or the change was a small local fix. The result matches the stated design, or the difference is explained.
 - Root problems are fixed, and the resulting design is applied consistently without competing implementations or superficial compliance layers.
 - Compatibility support is explicitly requested; data-preservation machinery follows explicit project requirements.
 - New external dependencies have explicit permission and clear justification.

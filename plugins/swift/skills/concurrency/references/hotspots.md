@@ -44,4 +44,4 @@ Check for reentrancy bugs: any method that reads state, awaits, then writes stat
 
 ## Force unwraps after `await` inside actors
 
-A `!` on actor state after an `await` is a prime target for a latent crash, because another caller may have set the value to `nil` during the suspension. See `bug-patterns.md`.
+A `!` on actor state that was checked before an `await` is a prime target for a latent crash, because another caller may have set the value to `nil` during the suspension. A value assigned after the last `await` is safe to read. See `actors.md`.

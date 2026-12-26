@@ -7,7 +7,7 @@ Use `async let` when you have a fixed number of independent operations that retu
 
 ## Task groups over loops
 
-It’s generally a bad idea to use unstructured tasks in a loop; prefer task groups.
+Use a task group instead of unstructured tasks in a loop. The exception is a loop that starts tasks which must outlive it, such as subscriptions, when each task has its own owner that cancels it.
 
 ```swift
 // WRONG: No cancellation propagation, no way to await all results, leaked tasks on failure.
