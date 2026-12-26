@@ -64,6 +64,7 @@ What the shared guidance provides now. The journal holds the detail and evidence
 - **Design before coding:** `baseline:standards` asks what already owns a responsibility, what a change makes obsolete and what it could simplify before work starts. The Swift language, SwiftUI, concurrency, SwiftData and testing skills each name their required references and have a checklist. See [Skill review fixes](extras/journal/2026-12-25-skill-review-fixes.md).
 - **Explicit isolation:** `swift:concurrency` sets one group of concurrency settings for every Swift target, with Swift 6.4 as the minimum, and says when to write `@MainActor`, `nonisolated` and `@concurrent`. See [decision 0006](extras/decisions/0006-explicit-swift-isolation.md) and [Explicit isolation convention](extras/journal/2026-12-26-explicit-isolation-convention.md).
 - **One rule where skills disagreed:** old idioms are converted wherever they are found, released data is preserved, builds go through `agt` where it supports them, and lint findings and Swift warnings are always fixed. See [GC1](extras/work/Done/GC1%20Guidance%20Contradictions.md) and [Guidance contradictions](extras/journal/2026-12-26-guidance-contradictions.md).
+- **Async and failure rules:** superseded work checks that it is still current before publishing, progress is never recorded ahead of the work it covers, and loading views always end in a visible state. See [Async and failure rules](extras/journal/2026-12-26-async-and-failure-rules.md).
 
 ## Keeping This Current
 

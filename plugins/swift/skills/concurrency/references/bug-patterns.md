@@ -52,6 +52,10 @@ final class SearchModel {
         self.service = service
     }
 
+    isolated deinit {
+        searchTask?.cancel()
+    }
+
     func search(_ query: String) {
         clear()
         let id = UUID()
@@ -61,6 +65,8 @@ final class SearchModel {
                 let found = try await service.search(query)
                 guard let self, currentSearch == id else { return }
                 results = found
+            } catch is CancellationError {
+                // The search was stopped, so there is no failure to show.
             } catch {
                 guard let self, currentSearch == id else { return }
                 failure = error.localizedDescription
@@ -80,9 +86,10 @@ final class SearchModel {
 - Everything that ends the operation, such as replacing, clearing, closing, signing out or teardown, both cancels it and resets the identity.
 - Errors, loading flags and cleanup go through the same check as results.
 - Check before writing to storage or calling another service, because a later check cannot undo that write.
-- When the state already has a natural key, such as the selected item's ID, compare that instead of adding an identity.
+- Give every operation an identity of its own, even when the state already has a key such as the selected item's ID. When the user selects A, then B, then A again, the first request for A still matches that ID, and its late result or error replaces the newer one.
+- Cancel the task when its owner goes away. A weak `self` only stops the result from being published; the work itself carries on.
 - `Task.isCancelled` is enough only when everything that supersedes the work cancels that same task, from the same actor that checks it.
-- Test it: start A, start B, let B finish before A, and expect B's result. Then start A, clear, let A finish, and expect the cleared state.
+- Test it: start A, start B, let B finish before A, and expect B's result. Then start A, clear, let A finish, and expect the cleared state. Then start A, B and A again, let the first A finish last, and expect the second A's result. Then release the owner during an operation, and expect the operation to be cancelled.
 
 
 ## Continuation resumed zero times

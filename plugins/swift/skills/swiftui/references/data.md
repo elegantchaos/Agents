@@ -25,18 +25,20 @@ For baseline observation-model guidance, follow the `swift:language` skill. The 
 
 ## Loading and failure states
 
-A view that loads content has several states: loading, loaded, empty and failed. Model them as one value, so that contradictory combinations such as "loading" and "failed" cannot occur together:
+A view that loads content has several states: loading, loaded, empty, stopped and failed. Model them as one value, so that contradictory combinations such as "loading" and "failed" cannot occur together:
 
 ```swift
 enum LoadState<Value> {
     case loading
     case loaded(Value)
+    case stopped
     case failed(any Error)
 }
 ```
 
 - Every path out of a load ends in a state other than `loading` while the view is still on screen. Check thrown errors, early returns and missing values, because each can leave a spinner that never ends.
 - Show failures where the content would have been, with a way to try again when retrying can help. `ContentUnavailableView` suits both failed and empty states.
+- Handle `CancellationError` separately from failures. When the view goes away, change nothing. When something else stops the load, keep any loaded content, and otherwise use `stopped`, which offers to try again without showing an error.
 - Distinguish empty from failed. An empty list shown after an error tells the user that their data is gone.
 - Keep showing loaded content while it refreshes. Return to `loading` only when there is nothing useful to show.
 - `.task(id:)` cancels the previous load but does not discard its result. Check `Task.isCancelled` after each `await`, before changing the state:
@@ -45,11 +47,17 @@ enum LoadState<Value> {
 .task(id: attempt) { await load() }
 
 private func load() async {
-    if case .failed = state { state = .loading }
+    switch state {
+    case .stopped, .failed: state = .loading
+    case .loading, .loaded: break
+    }
     do {
         let books = try await library.books()
         guard !Task.isCancelled else { return }
         state = .loaded(books)
+    } catch is CancellationError {
+        guard !Task.isCancelled else { return }
+        if case .loading = state { state = .stopped }
     } catch {
         guard !Task.isCancelled else { return }
         state = .failed(error)
