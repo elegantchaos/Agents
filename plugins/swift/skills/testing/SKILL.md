@@ -7,7 +7,7 @@ metadata:
   version: "1.0"
 ---
 
-Write and review Swift Testing code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues.
+Write and review Swift Testing code for correctness, modern API usage, and adherence to project conventions. Report only genuine problems - do not nitpick or invent issues. When reviewing, report findings in the form `baseline:review` gives.
 
 ## Required References
 
@@ -67,59 +67,3 @@ Check every changed test file before reporting work complete:
 - Repetitive tests are parameterized.
 - Suites are structs unless they need a class, and `@Suite` appears only to add a name or traits.
 - Async tests await the operation or an explicit signal. None relies on sleeping or yielding.
-
-
-## Output Format
-
-If the user asks for a review, organize findings by file. For each issue:
-
-1. State the file and relevant line(s).
-2. Name the rule being violated.
-3. Show a brief before/after code fix.
-
-Skip files with no issues. End with a prioritized summary of the most impactful changes to make first.
-
-If the user asks you to write or improve tests, follow the same rules above but make the changes directly instead of returning a findings report.
-
-Example output:
-
-### UserTests.swift
-
-**Line 5: Use struct, not class, for test suites.**
-
-```swift
-// Before
-class UserTests: XCTestCase {
-
-// After
-struct UserTests {
-```
-
-**Line 12: Use `#expect` instead of `XCTAssertEqual`.**
-
-```swift
-// Before
-XCTAssertEqual(user.name, "Taylor")
-
-// After
-#expect(user.name == "Taylor")
-```
-
-**Line 30: Use `#require` for preconditions, not `#expect`.**
-
-```swift
-// Before
-#expect(users.isEmpty == false)
-let first = users.first!
-
-// After
-let first = try #require(users.first)
-```
-
-### Summary
-
-1. **Fundamentals (high):** Test suite on line 5 should be a struct, not a class inheriting from `XCTestCase`.
-2. **Migration (medium):** `XCTAssertEqual` on line 12 should be migrated to `#expect`.
-3. **Assertions (medium):** Force-unwrap on line 30 should use `#require` to unwrap safely and stop the test early on failure.
-
-End of example.
