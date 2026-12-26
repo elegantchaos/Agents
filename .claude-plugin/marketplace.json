@@ -15,6 +15,21 @@
       "name": "baseline",
       "source": "./plugins/baseline",
       "description": "Coding standards, Git and GitHub, reviews, project records, work summaries, and shared-agent maintenance."
+    },
+    {
+      "name": "javascript",
+      "source": "./plugins/javascript",
+      "description": "JavaScript and TypeScript language guidance: modules, runtimes, async behaviour, state, and tooling."
+    },
+    {
+      "name": "python",
+      "source": "./plugins/python",
+      "description": "Python language guidance: readability, typing, module structure, exceptions, environments, and validation."
+    },
+    {
+      "name": "ruby",
+      "source": "./plugins/ruby",
+      "description": "Ruby language guidance: object design, idiomatic APIs, errors, packaging, and tooling."
     }
   ]
 }

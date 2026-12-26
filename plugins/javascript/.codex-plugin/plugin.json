@@ -1,0 +1,22 @@
+{
+  "name": "javascript",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript language guidance: modules, runtimes, async behaviour, state, and tooling, from Elegant Chaos.",
+  "author": {
+    "name": "Elegant Chaos",
+    "url": "https://elegantchaos.com"
+  },
+  "homepage": "https://github.com/elegantchaos/Agents/tree/main/plugins/javascript",
+  "repository": "https://github.com/elegantchaos/Agents",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "JavaScript",
+    "shortDescription": "General JavaScript and TypeScript guidance.",
+    "longDescription": "JavaScript and TypeScript language guidance: modules, runtimes, async behaviour, state, and tooling.",
+    "developerName": "Elegant Chaos",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Review this JavaScript or TypeScript project using its actual runtime and tooling."
+  }
+}

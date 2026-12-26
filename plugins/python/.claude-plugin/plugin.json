@@ -1,0 +1,12 @@
+{
+  "name": "python",
+  "version": "0.1.0",
+  "description": "Python language guidance: readability, typing, module structure, exceptions, environments, and validation, from Elegant Chaos.",
+  "author": {
+    "name": "Elegant Chaos",
+    "url": "https://elegantchaos.com"
+  },
+  "homepage": "https://github.com/elegantchaos/Agents/tree/main/plugins/python",
+  "repository": "https://github.com/elegantchaos/Agents",
+  "license": "MIT"
+}
