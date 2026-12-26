@@ -1,6 +1,6 @@
 # Explicit Isolation Convention
 
-Sam asked whether Swift targets should default to the main actor or keep the language's default, and whether isolation should be written out. After a look at the existing projects, a trial on Stack and the Swift Evolution discussions, he chose the language default with explicit annotations, `@concurrent` for work that must leave its caller's actor, and Swift 6.4 as the minimum everywhere. The convention is in [isolation.md](../../plugins/swift/skills/concurrency/references/isolation.md).
+Sam asked whether Swift targets should default to the main actor or keep the language's default, and whether isolation should be written out. After a look at the existing projects, a trial on Stack and the Swift Evolution discussions, he chose the language default with explicit annotations, `@concurrent` for work that must leave its caller's actor, and Swift 6.4 as the minimum everywhere. The convention is in [isolation.md](../../plugins/swift/skills/concurrency/references/isolation.md), and [decision 0006](../decisions/0006-explicit-swift-isolation.md) records the choice.
 
 ## Why
 
@@ -36,6 +36,5 @@ Stack's instructions already ask for `@MainActor` on UI-facing types, and severa
 ## Open
 
 - Existing projects have not been moved. That work belongs in each project.
-- No shared decision record exists for this convention. It needs Sam's separate confirmation.
 
 Swift plugin 0.13.0.
