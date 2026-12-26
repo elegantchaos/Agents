@@ -59,6 +59,7 @@ Projects opt in to a development journal or decision log through `Project Specif
 
 ## Tool Paths
 
+- Do deterministic, repeatable work through `agt`, `rt` or another suitable tool, so that agents do not spend time and tokens making the same decisions again. When no tool covers a job that will recur, suggest adding it to one.
 - At the start of every session, before other work, update the standard tools as the `baseline:tools` skill describes.
 - Run Python-based agent utilities, including skill validators, using `~/.local/share/agents/.venv/bin/python` explicitly. Use each project's own environment for project Python code. If the shared environment or a required dependency is missing, report it.
 - Install shared Python agent dependencies from `~/.local/share/agents/requirements-agent-tools.lock` with `--require-hashes --only-binary=:all:`. Review version and hash changes before updating the lock file.

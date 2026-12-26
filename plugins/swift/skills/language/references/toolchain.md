@@ -20,14 +20,13 @@ If an existing project or target is using Swift 5 language mode:
 - Mark UI-facing types `@MainActor`.
 - Implement changes in a migration-friendly style.
 
-## Xcode MCP
+## Building And Xcode's Tools
 
-For Xcode projects, if the Xcode MCP is configured, prefer its tools over generic alternatives:
+Build and test as `swift:validation` describes. It prefers `agt`, then Xcode's MCP tools, then `xcodebuild` or SwiftPM.
 
-    DocumentationSearch — verify API availability and correct usage before writing code
-    BuildProject — build the project after making changes to confirm compilation succeeds
-    GetBuildLog — inspect build errors and warnings
-    RenderPreview — visually verify SwiftUI views using Xcode Previews
-    XcodeListNavigatorIssues — check for issues visible in the Xcode Issue Navigator
-    ExecuteSnippet — test a code snippet in the context of a source file
-    XcodeRead, XcodeWrite, XcodeUpdate — prefer these over generic file tools when working with Xcode project files
+When the Xcode MCP is configured and the project is Xcode-based, also use its tools for work `agt` does not do:
+
+- `DocumentationSearch`: check API availability and correct usage before writing code.
+- `RenderPreview`: look at SwiftUI views in Xcode Previews.
+- `ExecuteSnippet`: try out a code snippet in the context of a source file.
+- `XcodeRead`, `XcodeWrite` and `XcodeUpdate`: work with Xcode project files.
