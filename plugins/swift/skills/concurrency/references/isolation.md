@@ -27,7 +27,7 @@ Keep the shared settings first, so that a target's own settings can override the
 
 ## What to write
 
-- **`@MainActor`** on UI state, including `@Observable` models, and on anything else that must run on the main actor. Isolation that comes from the type's own declaration, such as `struct BookList: View`, does not need repeating. A conformance added in an extension does not isolate the rest of the type, so mark the type, or the members that need it. See the inference rules in `actors.md`.
+- **`@MainActor`** on UI state, including `@Observable` models, and on anything else that must run on the main actor. Isolation that comes from the type's own declaration, such as `struct BookList: View`, does not need repeating. A conformance added in an extension does not isolate the rest of the type. Never conform to `View` in an extension. For other `@MainActor` protocols, mark the type or the members that need it. See the inference rules in `actors.md`.
 - **Nothing** on other types. Isolation is a constraint, so add it only for a reason. Make values that cross actors `Sendable`. A mutable class used from one place can stay a plain non-`Sendable` class, because the compiler keeps it with the actor that owns it.
 - **`nonisolated`** on its own only to opt out of isolation that would otherwise apply, such as on a member of a `@MainActor` type or an actor. It adds nothing to an ordinary type or function.
 - **`@concurrent`** on `async` functions whose work must leave the caller's actor.

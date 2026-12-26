@@ -14,7 +14,7 @@ Rarely correct. Usually means the author wanted background execution but should 
 
 ## `Task {}` inside a loop
 
-Frequently a bad idea – evaluate whether it should be a task group instead. See `structured.md`.
+Always a finding. Use a task group, or a type that owns one task. See `structured.md`.
 
 
 ## `withCheckedContinuation` / `withCheckedThrowingContinuation`

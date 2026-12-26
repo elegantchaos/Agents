@@ -11,12 +11,14 @@ Use this file when deciding which Swift language and platform conventions should
 
 ## Warnings Are Errors
 
-Our own code builds without warnings, and the build enforces it. Every target treats all warnings as errors, including tests and deprecations.
+Our own code builds without warnings, and the build enforces that as far as it can. Every target treats all warnings as errors, including tests and deprecations.
 
 - **Packages:** add `.treatAllWarnings(as: .error)` to every target. The loop in `swift:concurrency`'s `references/isolation.md` includes it. Do not use `unsafeFlags` for this, because it stops other packages from depending on ours.
 - **Xcode targets:** set `SWIFT_TREAT_WARNINGS_AS_ERRORS = YES` once in the project's configuration.
 
 The package setting does not affect the package's dependencies, or projects that fetch the package by URL.
+
+A build can still pass with warnings, because the compiler keeps some as warnings whatever the setting. SwiftUI marks `View` as `@preconcurrency`, so calling a view's helper from outside the main actor is one of them. Read the build's output, and treat every warning in our code as a failure.
 
 Fix the cause of a warning. Do not silence it. When a warning cannot be fixed yet, such as a deprecation with no replacement, make only that group a warning again, in only the affected target. Say why in a comment:
 
