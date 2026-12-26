@@ -6,7 +6,7 @@ The [December skill review](2026-12-25-skill-review-fixes.md) found six places w
 
 - **Dispatch queues** are allowed only where an API requires one.
 - **Old idioms in our code** are converted wherever they are found. A conversion that would swamp the requested change goes first, in its own PR. Two narrower options were considered: converting only what the work touches, which Sam found too narrow, and converting only on request.
-- **Stored data** is preserved once software is released or other people use it. The older rule, that data can be reset, was written to stop needless migrations during development, and it still applies there. Migrations start only from released versions.
+- **Stored data** is preserved once software is released, which includes a beta given to anyone other than us. The older rule, that data can be reset, was written to stop needless migrations during development, and it still applies there. Migrations start only from released versions.
 - **Builds** go through `agt` wherever it supports the job, then Xcode's MCP tools, `xcodebuild` or SwiftPM. `COMMON.md` now states the principle: repeatable work belongs in a tool, so that agents do not make the same decisions again.
 - **Review reports** have one format, for two readers. The user gets a verdict, decisions and a list of actions before any detail. The agent that makes the fixes gets an ID, every location, the cause, the constraints and a completion check for each finding.
 - **Review reading** exempts `refresh`, `summaries` and `tools` by name. Everything else stays compulsory, because a review that chose its own reading missed several findings in November.

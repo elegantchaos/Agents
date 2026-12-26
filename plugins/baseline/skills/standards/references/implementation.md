@@ -68,9 +68,9 @@ Look for refactors that:
 - Treat a refactored API, tool, script, or interface as the new source of truth.
 - Update known call sites, tests, and documentation as part of the same change.
 - If compatibility support is requested, make it explicit and keep its scope tight.
-- Preserve stored data once it is real: the software has been released, or people other than us use it.
+- Preserve stored data once a version of the software has been released. A version counts as released once anyone other than us has it, betas included.
 - During development, when the only deployed copies are our own and the only data is test data, assume it can be reset. Do not add migrations, schema-version handling, shims, or data-preservation layers merely to retain it.
-- In released software, migrate only from versions that were released. Change an unreleased format or schema version in place, without migrating between its drafts.
+- Once a version has been released, migrate only from released versions, and test the upgrade from each one still supported. Change an unreleased format or schema version in place, without migrating between its drafts.
 - A project's own instructions override these defaults.
 - When preservation is required, keep its implementation scoped to that need.
 

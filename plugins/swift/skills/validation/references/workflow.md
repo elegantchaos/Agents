@@ -8,10 +8,10 @@ Build, test and validate with the first of these that can do the job:
 
 1. `agt`.
 2. Xcode's MCP tools, such as `BuildProject`, when they are configured and the project is Xcode-based. Make sure they act on the checkout you are working in.
-3. `xcodebuild` and related commands, when the project needs Xcode and its MCP tools are not available.
+3. `xcodebuild` and related commands, when the project needs Xcode and its MCP tools are unavailable or cannot do the job.
 4. SwiftPM commands, such as `swift build` and `swift test`, when the project does not need Xcode.
 
-Move down the list only when `agt` does not support the job. When `agt` supports it but fails or is blocked, follow Failure Classification below; using another tool then needs the user's permission.
+Move down the list only when the tools above are unavailable or do not support the job. When one of them supports it but fails or is blocked, follow Failure Classification below; using another tool then needs the user's permission.
 
 Say which fallback you used and why. Its result does not count as `agt` validation. When the job is likely to come up again, suggest adding it to `agt`.
 
@@ -131,7 +131,7 @@ After approved fallback verification completes, report it separately from the bl
 
 ## Output Checklist
 
-If the validation command succeeds, produce minimal output confirming success. Warnings in our own code are failures, even when `agt` reports a pass; fix them before reporting success. If dependencies produced warnings, mention that without listing them, and offer details.
+If the validation command succeeds, produce minimal output confirming success. Warnings in our own code are failures, even when `agt` reports a pass; fix them before reporting success. The only exception is a warning group that the target's own settings allow, with a comment giving the reason, as `swift:language` describes. Report it as allowed, with the target, the group and the reason. The same warning in any other target is a failure. If dependencies produced warnings, mention that without listing them, and offer details.
 
 If the validation command fails, produce output that includes:
 

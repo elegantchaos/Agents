@@ -64,13 +64,13 @@ Record each full review actually performed in the journal as an entry whose titl
 
 A focused check answers a question about one topic, such as whether the concurrency in a file is right. Use it only when the user names the topic. Never choose it as a smaller version of another review.
 
-It replaces Decision Coverage, Skill Coverage, the Process and Publish the Review with these steps:
+It replaces Decision Coverage, Skill Coverage, Required References, the Process and Publish the Review with these steps:
 
 1. Read every skill that covers the topic, with all of its references, and every decision record that bears on it.
 2. Read the code in question in full, along with the callers and dependencies that the topic involves. Follow the evidence rules under Rules.
 3. Answer in chat. Start with the answer to the question. Give each problem's plain-language description, location and fix, most severe first. Then say what you read and what you did not check. Give no verdict on whether the work is ready.
 4. Mention a serious problem outside the topic if you notice one, but do not search for others.
-5. Save no report by default. When the check finds more than can be dealt with straight away, offer to save a report in the form Process step 5 gives, or to create a work item where the project uses them. Suggest a diff or full review when the problems go beyond the topic.
+5. Save no report by default. When the check finds more than can be dealt with straight away, offer to save a report, or to create a work item where the project uses them. A saved report says that it is a focused check, and gives the question, the answer, the Actions and Findings in the form Process step 5 describes, and Not Checked. It gives no verdict. Suggest a diff or full review when the problems go beyond the topic.
 6. When the project keeps a journal, record what was checked, at which commit, and what was found. A line in the entry for the current work is enough. Add a short entry of its own if there is no such entry and the check found problems.
 
 ### Full Review Coverage
@@ -134,7 +134,7 @@ Under each: recommended actions first, then conclusions and reasoning about the 
 
 ### <Package>
 
-Each package's findings, most severe first, with implementation evidence and structural reasoning. A package reviewed in a separate session links or includes that session's report. Number its findings in this report's sequence. Keep detailed search commands and file inventories in working notes unless needed to reproduce a finding.
+Each package's findings, most severe first, with implementation evidence and structural reasoning. A package reviewed in a separate session links or includes that session's report. Number its findings in this report's sequence. When that session's report is already published, leave its IDs as they are and name the source beside each new one, such as `F12 (Storage review F1)`, so that references to either still work. Keep detailed search commands and file inventories in working notes unless needed to reproduce a finding.
 
 ## Not Checked
 
@@ -165,6 +165,8 @@ Commit the report and any associated review records to the branch that was revie
 In the final response, give the verdict, any decisions needed and the most important findings in a few plain sentences. Then link to the published report and name any publication step still pending. Offer more detail; do not reproduce the report.
 
 ## Required References
+
+This requirement applies to every review mode except a focused check.
 
 - Follow Skill Coverage for all skill and reference reading before assessing the subject.
 - The project's `AGENTS.md`, every record in its decision log when it keeps one, and references needed to understand those records' constraints. Follow Decision Coverage before assessing the subject.
