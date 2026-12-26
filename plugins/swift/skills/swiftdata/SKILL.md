@@ -29,7 +29,7 @@ Read these when the task touches their topic:
 
 - Use the `swift:language` skill for baseline Swift language, file-organization, and toolchain guidance.
 - Use the `baseline:standards` skill for cross-language engineering policy and source-selection guidance.
-- Swift 6.2 or later with current SwiftData APIs is the recommended baseline for new projects. For older projects, suggest upgrading first, then work within the existing toolchain only if the user declines or project constraints block the migration.
+- Swift 6.4 or later with current SwiftData APIs is the recommended baseline for new projects. For older projects, suggest upgrading first, then work within the existing toolchain only if the user declines or project constraints block the migration.
 
 
 ## Core Instructions

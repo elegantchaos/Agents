@@ -88,7 +88,7 @@ final class Library {
 }
 ```
 
-With main-actor default isolation enabled for the target, this annotation may be implicit – check for the setting!
+In a target that defaults to the main actor, the compiler supplies this annotation when it is missing. Write it anyway; see `isolation.md`.
 
 **Note:** `@preconcurrency` can relax an older protocol boundary when isolated conformance is unavailable. Keep it as a fallback only if there is no alternative.
 

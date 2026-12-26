@@ -1,25 +1,6 @@
 # Swift 6.2 concurrency
 
-Use this file for recent concurrency changes that materially affect review advice. For new projects, treat these Swift 6.2 behaviors as the recommended baseline. For older projects, suggest upgrading to a toolchain that supports them before falling back to older assumptions.
-
-## Control default actor isolation inference
-
-Swift 6.2 can opt a module into main-actor isolation by default. For many app targets, this is as useful as it sounds: a large amount of code can stay effectively single-threaded until the project deliberately chooses otherwise.
-
-When this mode is on, most declarations behave as if they were `@MainActor` unless you opt out. That removes concurrency friction for UI-heavy code and lets teams defer concurrency decisions until they actually need parallelism.
-
-Review implications:
-
-- This is a per-module setting. Neighboring modules and dependencies can use different defaults.
-- A missing `@MainActor` annotation may still be present implicitly because of the target configuration.
-- This mode is especially attractive for app code that already spends most of its time on the main actor.
-- Networking and other naturally async APIs still work fine. Suspending I/O does not mean the caller blocks the main actor.
-- Many codebases were already using "make it `@MainActor` until proven otherwise" as their practical default. Swift 6.2 turns that into an explicit tool.
-- This sits inside the larger approachability push for data-race safety rather than standing alone.
-- If a target is mostly UI and lifecycle code, this mode is a serious option rather than an edge case.
-
-**Important:** Some users believe that making their app target `@MainActor` means that networking will also run on the main actor, which is not true – that’s an external module, so it runs elsewhere like it always has.
-
+Use this file for recent concurrency changes that materially affect review advice. For older projects, suggest upgrading to a toolchain that supports them before falling back to older assumptions. Default isolation, `@concurrent` and where `async` functions run are in `isolation.md`.
 
 ## Global-actor isolated conformances
 
@@ -47,68 +28,6 @@ Review implications:
 - A `@MainActor` type can satisfy a protocol while keeping the conformance actor-bound.
 - The compiler will reject uses of that conformance from the wrong isolation domain.
 - If a protocol requirement truly must be callable from anywhere, this model is the wrong fit.
-
-
-## Where `nonisolated` async functions run
-
-This depends on a build setting, not only on the compiler version. Check the target's settings before reasoning about where a plain `nonisolated` async function runs:
-
-- **By default, including in Swift 6 language mode,** it leaves the caller's actor and runs on the concurrent pool.
-- **With the `NonisolatedNonsendingByDefault` upcoming feature enabled,** it stays on the caller's actor. Swift packages enable it per target with `.enableUpcomingFeature("NonisolatedNonsendingByDefault")`; Xcode's Approachable Concurrency build setting includes it.
-
-Two annotations give the same behavior under either setting. Use them when it matters where the function runs:
-
-- `nonisolated(nonsending)` stays on the caller's actor.
-- `@concurrent` always leaves it.
-
-```swift
-struct Measurements {
-    func fetchLatest() async throws -> [Double] {
-        let url = URL(string: "https://hws.dev/readings.json")!
-        let (data, _) = try await URLSession.shared.data(from: url)
-        return try JSONDecoder().decode([Double].self, from: data)
-    }
-}
-
-@MainActor
-struct WeatherStation {
-    let measurements = Measurements()
-
-    func getAverageTemperature() async throws -> Double {
-        let readings = try await measurements.fetchLatest()
-        return readings.reduce(0, +) / Double(readings.count)
-    }
-}
-```
-
-With the feature enabled, `measurements.fetchLatest()` runs on the main actor here, including the JSON decoding. Without it, the call leaves the main actor and the decoding runs on the concurrent pool.
-
-Review implications:
-
-- Never assume that a plain async helper runs in the background, or that it stays on the caller's actor, without checking the setting. Packages and targets in one project can differ.
-- Code moved between targets with different settings can change where it runs without any source change.
-- Enabling the feature removes a whole class of "sending risks causing data races" diagnostics.
-- When enabling it, look for functions that relied on leaving the caller's actor and mark them `@concurrent`.
-
-
-## Offloading work with `@concurrent`
-
-`@concurrent` is the opt-in tool for code that should leave the caller's actor and run on the concurrent pool.
-
-```swift
-nonisolated struct Measurements {
-    @concurrent
-    func analyzeReadings(_ readings: [Double]) async -> AnalysisResult { ... }
-}
-
-let result = await Measurements().analyzeReadings(readings)
-```
-
-Review implications:
-
-- Use this for CPU-heavy work such as parsing, image processing, compression, or large transforms.
-- Do not suggest it for ordinary async I/O, which already suspends naturally.
-- If a function is `nonisolated` but still expected to run "in the background", check whether `@concurrent` is the missing piece.
 
 
 ## Starting tasks synchronously from caller context
