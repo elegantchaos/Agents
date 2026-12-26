@@ -23,6 +23,7 @@ Read these when the task touches their topic:
 
 - `references/scripting.md`: repository-maintained scripts, automation, and task runners.
 - `references/external.md`: external references, vendor APIs, language semantics, and policy guidance.
+- `references/shared-code.md`: finding and judging code that our other projects or shared packages already have. Read it when adding code whose job another project could also need.
 
 ## Design Before Coding
 
@@ -33,6 +34,7 @@ Before editing anything larger than a small local fix, answer these questions. S
 - **Obsolete parts.** Which types, states, layers, settings, tests or documents will this change make unnecessary? Include removing them in the work.
 - **Simplification.** Once the change is in place, can the design use fewer states, representations, layers or separately maintained facts?
 - **Duplication.** Does the same rule, state or transformation already exist elsewhere, perhaps under another name? Give it one owner. Leave code alone when it only looks similar and serves a different contract.
+- **Other projects.** Could another of our projects need this too? If so, check whether a shared package or another project already does it, as `references/shared-code.md` describes.
 
 State the chosen design, and what it replaces, in the plan before coding. If the answers lead beyond the request or add complexity to the existing design, follow Change Strategy in `references/implementation.md`. Return to these questions when the implementation shows that an answer was wrong.
 
@@ -57,6 +59,7 @@ Check the changed files and resulting design before reporting work complete. App
 
 - Where a decision log exists, every record has been considered and applicable constraints checked; conflicts and coverage gaps are reported.
 - The Design Before Coding questions were answered before the work started, or the change was a small local fix. The result matches the stated design, or the difference is explained.
+- New code whose job another of our projects could need was checked against our shared packages and other projects, and any match is reported.
 - Root problems are fixed, and the resulting design is applied consistently without competing implementations or superficial compliance layers.
 - Old idioms found in our code are converted throughout the project, first and in a PR of their own when they would make this one hard to review.
 - Compatibility support is explicitly requested. Data from released versions, which include betas given to anyone other than us, is preserved, with migrations only from those versions. Unreleased data has no preservation machinery.
