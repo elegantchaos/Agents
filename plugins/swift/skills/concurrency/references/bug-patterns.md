@@ -64,7 +64,7 @@ Task {
 
 ## Blocking the main actor with synchronous work
 
-**Failure:** CPU-intensive work runs on `@MainActor` (or inside `Task {}` called from `@MainActor`), causing UI freezes. This is more likely in targets that enable `NonisolatedNonsendingByDefault`, where `nonisolated` async functions stay on the caller's actor. See `new-features.md`.
+**Failure:** CPU-intensive work runs on `@MainActor` (or inside `Task {}` called from `@MainActor`), causing UI freezes. With Approachable Concurrency on, an unmarked `async` function called from the main actor does its work there too. See `isolation.md`.
 
 **Fix:** Move the expensive work into an explicitly offloaded function using `@concurrent`, or use `Task.detached` as a last resort.
 

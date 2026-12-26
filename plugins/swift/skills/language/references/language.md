@@ -13,7 +13,7 @@ Use this file for baseline Swift coding conventions that are not owned by a spec
 
 ## Observation
 
-- @Observable classes must be marked @MainActor unless the project has Main Actor default actor isolation. - Flag any @Observable class missing this annotation.
+- Mark `@Observable` classes `@MainActor`, even in a target that defaults to the main actor. Flag any `@Observable` class missing this annotation.
 - All shared data should use @Observable classes with @State (for ownership) and @Bindable / @Environment (for passing).
 - Strongly prefer not to use ObservableObject, @Published, @StateObject, @ObservedObject, or @EnvironmentObject unless they are unavoidable, or if they exist in legacy/integration contexts when changing architecture would be complicated.
 
@@ -21,6 +21,7 @@ Use this file for baseline Swift coding conventions that are not owned by a spec
 
 - Prefer Swift concurrency (`Task`, `await`, actors) for new code.
 - Assume strict Swift concurrency rules are being applied.
+- If it matters where code runs, say so in the source: `@MainActor` for code that must run on the main actor, `@concurrent` for `async` work that must leave its caller's actor. `swift:concurrency` owns the full conventions in its `references/isolation.md`.
 - Never use old-style Grand Central Dispatch concurrency such as DispatchQueue.main.async(). If behavior like this is needed, always use modern Swift concurrency.
 
 ## API

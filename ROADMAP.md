@@ -63,6 +63,7 @@ What the shared guidance provides now. The journal holds the detail and evidence
 - **Localisation:** generated string catalog symbols by default, text parameters and storage chosen by what callers pass and what the type does with the text, and the `defaultLocalization` that SwiftPM symbol generation needs. See [Generated localisation symbols](extras/journal/2026-11-18-generated-localisation-symbols.md).
 - **Swift organisation and async tests:** declaration reordering preserves affected contracts, synthesized conformances stay where the compiler can synthesize them, and Swift Testing owns suite serialization and explicit readiness and completion checks. See the [Hughes skill comparison](extras/journal/2026-11-09-hughes-skill-comparison.md).
 - **Design before coding:** `baseline:standards` asks what already owns a responsibility, what a change makes obsolete and what it could simplify before work starts. The Swift language, SwiftUI, concurrency, SwiftData and testing skills each name their required references and have a checklist. See [Skill review fixes](extras/journal/2026-12-25-skill-review-fixes.md).
+- **Explicit isolation:** `swift:concurrency` sets one group of concurrency settings for every Swift target, with Swift 6.4 as the minimum, and says when to write `@MainActor`, `nonisolated` and `@concurrent`. See [decision 0006](extras/decisions/0006-explicit-swift-isolation.md) and [Explicit isolation convention](extras/journal/2026-12-26-explicit-isolation-convention.md).
 
 ## Keeping This Current
 

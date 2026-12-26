@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-26 Explicit Isolation Convention](2026-12-26-explicit-isolation-convention.md): Swift targets keep the language's default isolation with Approachable Concurrency on, the source says where code runs whenever it matters, and Swift 6.4 is the minimum; includes a trial on a copy of Stack and the Swift Evolution background; Swift plugin 0.13.0.
+
 - [2026-12-25 Skill Review Fixes](2026-12-25-skill-review-fixes.md): corrected Swift concurrency, SwiftData and SwiftUI guidance; required references and checklists for the skills that lacked them; design questions to answer before coding; contradictions between skills held in GC1; baseline plugin 0.8.45, Swift plugin 0.12.7.
 
 - [2026-12-10 Evaluation Evidence Reconciliation](2026-12-10-evaluation-evidence-reconciliation.md) — Preserved three distinct November model runs and documented the later isolated validation procedure.

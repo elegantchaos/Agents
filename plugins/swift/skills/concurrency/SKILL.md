@@ -13,7 +13,8 @@ Review Swift concurrency code for correctness, modern API usage, and adherence t
 
 Read these before writing, changing, or reviewing Swift concurrency code:
 
-- `references/new-features.md`: build settings that decide where code runs, and Swift 6.2 changes: default actor isolation, isolated conformances, `@concurrent`, `Task.immediate`, isolated deinit, task naming, and priority escalation.
+- `references/isolation.md`: the build settings every target uses, when to write `@MainActor`, `nonisolated` and `@concurrent`, and where unmarked code runs.
+- `references/new-features.md`: isolated conformances, `Task.immediate`, isolated deinit, task naming, and priority escalation.
 - `references/actors.md`: actor reentrancy, shared-state annotations, global actor inference, and isolation patterns.
 - `references/unstructured.md`: `Task` and `Task.detached`, and when `Task {}` is a code smell.
 - `references/cancellation.md`: cancellation propagation, cooperative checking, and broken cancellation patterns.
@@ -37,7 +38,7 @@ Read these when the task touches their topic:
 - This fork is the specialist Swift concurrency reference layer. Baseline project workflow, validation order, and reporting conventions belong in shared instructions or workflow skills rather than here.
 - Use the `swift:language` skill for baseline Swift language, file-organization, and toolchain guidance.
 - Use the `baseline:standards` skill for cross-language engineering policy and source-selection guidance.
-- Swift 6.2 with strict concurrency checking is the recommended baseline for new projects. For older projects, recommend upgrading before falling back to older concurrency patterns. If the user declines or project constraints block the migration, work within those constraints and say so clearly.
+- Swift 6.4 with strict concurrency checking is the recommended baseline for new projects. For older projects, recommend upgrading before falling back to older concurrency patterns. If the user declines or project constraints block the migration, work within those constraints and say so clearly.
 - For modern toolchains, treat this skill's concurrency guidance as authoritative unless compiler diagnostics or the installed toolchain clearly disagree. When supporting older toolchains, fall back to the project's actual constraints and available APIs.
 
 
@@ -56,7 +57,10 @@ Read these when the task touches their topic:
 
 Check every changed file that uses Swift concurrency before reporting work complete:
 
-- Conclusions about where a `nonisolated` async function runs match the target's build settings. CPU-heavy work that must leave the caller's actor is marked `@concurrent`.
+- The source says where code runs whenever it matters. UI state and other code that must run on the main actor is marked `@MainActor`, and `async` work that must leave the caller's actor is marked `@concurrent`.
+- No unmarked `async` function does heavy synchronous work.
+- `nonisolated` appears only where it opts out of isolation that would otherwise apply.
+- New targets leave default isolation unset and turn on Approachable Concurrency. Conclusions about code in other targets match those targets' settings.
 - State read before an `await` is not assumed unchanged after it.
 - Related child work uses `async let` or a task group. No `Task {}` in a loop, and none in `onAppear()`.
 - Each stored task has an owner that cancels it before replacing it and at the end of the owner's life. The task does not keep that owner alive and stop the cancellation from running.

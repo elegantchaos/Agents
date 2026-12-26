@@ -61,7 +61,7 @@ DispatchQueue.global().async {
     DispatchQueue.main.async { self.result = result }
 }
 
-// After (Swift 6.2)
+// After
 @concurrent
 func heavyComputation() async -> ComputationResult { ... }
 
@@ -69,7 +69,7 @@ func heavyComputation() async -> ComputationResult { ... }
 self.result = await heavyComputation()
 ```
 
-Whether a plain `async` helper offloads CPU work depends on its isolation and the target's build settings; see `new-features.md`. If the goal is to leave the caller's actor, make that explicit.
+Whether a plain `async` helper offloads CPU work depends on its isolation and the target's build settings; see `isolation.md`. If the goal is to leave the caller's actor, make that explicit.
 
 For parallel batch work, use `withTaskGroup`. See `structured.md`.
 
