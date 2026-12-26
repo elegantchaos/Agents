@@ -11,7 +11,7 @@ Use this file when deciding which Swift language and platform conventions should
 
 ## Warnings Are Errors
 
-Our own code builds without warnings, and the build enforces it. Every target treats all warnings as errors, including tests and deprecations.
+Our own code builds without warnings, and the build enforces that as far as it can. Every target treats all warnings as errors, including tests and deprecations.
 
 - **Packages:** add `.treatAllWarnings(as: .error)` to every target. The loop in `swift:concurrency`'s `references/isolation.md` includes it. Do not use `unsafeFlags` for this, because it stops other packages from depending on ours.
 - **Xcode targets:** set `SWIFT_TREAT_WARNINGS_AS_ERRORS = YES` once in the project's configuration.
