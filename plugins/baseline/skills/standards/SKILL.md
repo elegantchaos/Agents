@@ -66,5 +66,5 @@ Check the changed files and resulting design before reporting work complete. App
 - Existing tests affected by the change meet the testing guidance; implementation-mirroring or redundant tests have been removed or rewritten.
 - Documentation and comments describe current behavior. Every type and member, including private ones, has a documentation comment; significant type comments explain concrete responsibilities, owned state, and intended use, verified against the implementation.
 - No obsolete code, duplicated logic, or stale comments remain from the change.
-- Lint findings in changed files are fixed, including warnings.
+- The project has no lint findings, including warnings and findings in files this work did not change.
 - Required validation has passed before claiming completion. Report failed or skipped checks and their residual risks explicitly.

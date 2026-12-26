@@ -23,6 +23,8 @@ Say which fallback you used and why. Its result does not count as `agt` validati
   - `agt prepare --plan`
 - Format and lint every Swift file:
   - `agt format`
+- Lint every Swift file without changing any, failing on any finding:
+  - `agt format --check`
 - Targeted validation of one target, including uncommitted edits:
   - `agt validate --target <target-name>`
 - Change-scoped validation of the committed changes against `main`:
@@ -86,7 +88,7 @@ If `agt` itself is blocked, classify the blockage as described under Failure Cla
 
 ## Required Workflow
 
-Run `agt format` after every change. It formats every Swift file in the repository and then lints them, reporting findings without failing. Fix lint findings in files you changed. Report the number of remaining findings elsewhere, but do not fix them unless the user asks.
+Run `agt format` after every change. It formats every Swift file in the repository and then lints them, reporting findings without failing. Fix every finding, including those in files you did not change. Work is not complete until `agt format --check` passes. Put formatting and fixes outside the requested change in their own commit, following the modernization rule in `baseline:standards`.
 
 Then, after each meaningful code change, run `agt validate --target <target-name>` for each target the change touched. After committing, run `agt validate` to check everything the branch's commits touched. Fix source failures and report the checks that ran and any gaps. Follow `baseline:git` for publication, readiness and merge gates.
 
