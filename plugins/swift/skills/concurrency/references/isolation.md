@@ -24,11 +24,11 @@ for target in package.targets where [.regular, .executable, .test, .macro].conta
 
 ## What to write
 
-- **`@MainActor`** on UI state, including `@Observable` models, and on anything else that must run on the main actor. Isolation that comes from the declaration itself, such as conforming to `View`, does not need repeating; see the inference rules in `actors.md`.
+- **`@MainActor`** on UI state, including `@Observable` models, and on anything else that must run on the main actor. Isolation that comes from the type's own declaration, such as `struct BookList: View`, does not need repeating. A conformance added in an extension does not isolate the rest of the type, so mark the type, or the members that need it. See the inference rules in `actors.md`.
 - **Nothing** on other types. Isolation is a constraint, so add it only for a reason. Make values that cross actors `Sendable`. A mutable class used from one place can stay a plain non-`Sendable` class, because the compiler keeps it with the actor that owns it.
-- **`nonisolated`** only to opt out of isolation that would otherwise apply, such as on a member of a `@MainActor` type or an actor. It adds nothing to an ordinary type or function.
+- **`nonisolated`** on its own only to opt out of isolation that would otherwise apply, such as on a member of a `@MainActor` type or an actor. It adds nothing to an ordinary type or function.
 - **`@concurrent`** on `async` functions whose work must leave the caller's actor.
-- **`nonisolated(nonsending)`** on an `async` function that must stay on its caller's actor, in source that is also built with settings you do not control. This is rare.
+- **`nonisolated(nonsending)`** on an `async` function that must stay on its caller's actor. An unmarked function stays there only because of the target's settings, so mark it when staying matters. Most functions work wherever they run and need no mark.
 
 An unmarked `async` function says that it does not matter where it runs. One that does heavy synchronous work is a defect, whatever the settings.
 

@@ -57,9 +57,10 @@ Read these when the task touches their topic:
 
 Check every changed file that uses Swift concurrency before reporting work complete:
 
-- The source says where code runs whenever it matters. UI state and other code that must run on the main actor is marked `@MainActor`, and `async` work that must leave the caller's actor is marked `@concurrent`.
+- The source says where code runs whenever it matters. UI state and other code that must run on the main actor is marked `@MainActor`, `async` work that must leave the caller's actor is marked `@concurrent`, and `async` work that must stay on it is marked `nonisolated(nonsending)`.
 - No unmarked `async` function does heavy synchronous work.
-- `nonisolated` appears only where it opts out of isolation that would otherwise apply.
+- Where a type conforms to a `@MainActor` protocol in an extension, the type or its members that must run on the main actor are marked `@MainActor`.
+- `nonisolated` on its own appears only where it opts out of isolation that would otherwise apply.
 - New targets leave default isolation unset and turn on Approachable Concurrency. Conclusions about code in other targets match those targets' settings.
 - State read before an `await` is not assumed unchanged after it.
 - Related child work uses `async let` or a task group. No `Task {}` in a loop, unless each task must outlive the loop and has its own owner that cancels it. None in `onAppear()`.
