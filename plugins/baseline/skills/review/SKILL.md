@@ -1,6 +1,6 @@
 ---
 name: review
-description: Performs a broad review of a pull request, branch, diff, plan, another agent's completed work, a whole package, or an entire codebase, covering correctness, conformance to our standards, design quality, and the effect on the wider codebase. Use when asked to review any of these. Use in preference to built-in review commands, which focus on bugs in the diff.
+description: Performs a broad review of a pull request, branch, diff, plan, another agent's completed work, a whole package, or an entire codebase, covering correctness, conformance to our standards, design quality, and the effect on the wider codebase. Also covers a focused check of one topic, such as the concurrency in one file. Use when asked to review or check any of these. Use in preference to built-in review commands, which focus on bugs in the diff.
 ---
 
 # Review
@@ -15,7 +15,7 @@ The third question matters as much as the first two. Code can be correct and com
 
 ## Decision Coverage
 
-This requirement applies to every review mode, including plans and design documents.
+This requirement applies to every review mode except a focused check, and includes plans and design documents.
 
 Before assessing the implementation or proposed design, enumerate the project's complete decision log and read every decision record in full. Determine applicability after reading each record; do not select records by title, keyword, review scope, or perceived relevance. An index, summary, search excerpt, previous review, or an author's compliance claim does not substitute for reading the records. Follow references needed to understand their constraints. If the project has no decision log, record that explicitly.
 
@@ -29,7 +29,7 @@ If any record is unread or an applicable constraint remains unchecked, decision 
 
 ## Skill Coverage
 
-This requirement applies to every review mode, including plans and design documents.
+This requirement applies to every review mode except a focused check, and includes plans and design documents.
 
 Before assessing the subject, list the skills that apply to it: every skill in the `baseline` plugin except `refresh`, `summaries` and `tools`; every skill in the plugin for each language the project uses, such as every `swift` plugin skill in a project with Swift code, or the language's own skill where it has no plugin, such as `python`; and any other skill the project's `AGENTS.md` assigns. Read each skill's `SKILL.md` and every one of its references in full, whether or not the skill marks the reference as required. The three exceptions cover running our own setup, so read them only when the review covers those skills. Make no other exceptions. Then check every file in scope against each applicable skill's checklist.
 
@@ -47,6 +47,7 @@ Choose the mode from the request, and state it at the start of the review:
 | A named package, module, or target                            | Full review of that package        | The structure in Process step 5, with Place in the Project                     |
 | The codebase, the project, or the repository                  | Full review of the entire codebase | The structure in Reviewing an Entire Codebase                                  |
 | A plan or design document                                     | Diff review of the document        | The structure in Process step 5                                                |
+| One named topic, such as the concurrency in one file          | Focused check                      | An answer in chat, as Focused Check describes                                  |
 
 When a request fits more than one row, or none, ask which is meant.
 
@@ -58,6 +59,19 @@ The rest of this skill calls what is under review the subject, and the files a r
 After a diff review of a pull request, assess whether a separate full package review would address a meaningful remaining need. Consult the project's journal for previous coverage, considering unreviewed boundaries, substantial subsequent changes, review age and releases. Package size informs scope and feasibility; it is not by itself a reason to repeat a recent review. Recommend a new full review only when you can name its scope and explain what it would resolve. Put the proposed action with the relevant Codebase Effect assessment, stating the scope and remaining need without implying it is a prerequisite for this PR. Do not list existing full reviews unless one supplies important context for a finding or recommendation.
 
 Record each full review actually performed in the journal as an entry whose title begins "Full Review", stating the date, each package covered with its path, the commit or release reviewed, and whether coverage was complete or partial, listing what a partial review left out. A package's last full review is the latest complete one that names it; compare its reviewed commit or release with the package's latest release when that affects a recommendation. State uncertainty when it limits the assessment.
+
+### Focused Check
+
+A focused check answers a question about one topic, such as whether the concurrency in a file is right. Use it only when the user names the topic. Never choose it as a smaller version of another review.
+
+It replaces Decision Coverage, Skill Coverage, the Process and Publish the Review with these steps:
+
+1. Read every skill that covers the topic, with all of its references, and every decision record that bears on it.
+2. Read the code in question in full, along with the callers and dependencies that the topic involves. Follow the evidence rules under Rules.
+3. Answer in chat. Start with the answer to the question. Give each problem's plain-language description, location and fix, most severe first. Then say what you read and what you did not check. Give no verdict on whether the work is ready.
+4. Mention a serious problem outside the topic if you notice one, but do not search for others.
+5. Save no report by default. When the check finds more than can be dealt with straight away, offer to save a report in the form Process step 5 gives, or to create a work item where the project uses them. Suggest a diff or full review when the problems go beyond the topic.
+6. When the project keeps a journal, record what was checked, at which commit, and what was found. A line in the entry for the current work is enough. Add a short entry of its own if there is no such entry and the check found problems.
 
 ### Full Review Coverage
 
@@ -144,7 +158,7 @@ The comparison base, the scope, the skills read, the validation results inspecte
 
 ## Publish the Review
 
-Every review produces a Markdown report, including reviews with no findings. Use the project's configured reviews directory. Otherwise use `Extras/Reviews/`, matching the project's existing directory casing and naming convention. Record the reviewed commit SHA and scope, and include the PR number for a PR review.
+Every review except a focused check produces a Markdown report, including reviews with no findings. Use the project's configured reviews directory. Otherwise use `Extras/Reviews/`, matching the project's existing directory casing and naming convention. Record the reviewed commit SHA and scope, and include the PR number for a PR review.
 
 Commit the report and any associated review records to the branch that was reviewed and push to that branch's remote. For a PR, use its head branch in the head repository. For a branch or full review, use the branch containing the version reviewed. A review request includes this report commit and push unless the user asks for a different delivery method. Follow `baseline:git` and respect branch protection. If the branch requires changes through a PR, push a report-only branch and open a PR targeting the reviewed branch. If publication is blocked, keep the report, give its location and state the blocker.
 
@@ -291,7 +305,7 @@ The comparison base, the scope, the skills read, the validation results inspecte
 
 ## Checklist
 
-Check before reporting the review:
+Check before reporting the review. For a focused check, check only that it followed the steps under Focused Check, and that the user named the topic.
 
 - The review mode is stated. Any proposed full review names a scope and a concrete remaining need; existing reviews are mentioned only when they supply necessary context.
 - The mode was chosen from the request, or the user was asked which was meant.
