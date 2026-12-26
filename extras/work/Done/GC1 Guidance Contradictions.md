@@ -22,4 +22,4 @@ The December skill review found these. Sam held them back from the fixes that fo
 
 ## Outcome
 
-Delivered in PR_LINK. Sam chose a rule for each of the eight items, the owning skill states it, and the other places agree with it or point to it. Sam also added a rule that Swift warnings are errors, which [toolchain.md](../../../plugins/swift/skills/language/references/toolchain.md) owns. The [journal entry](../../journal/2026-12-26-guidance-contradictions.md) has the evidence and what remains unverified.
+Delivered in [Agents PR 71](https://github.com/elegantchaos/Agents/pull/71). Sam chose a rule for each of the eight items, the owning skill states it, and the other places agree with it or point to it. Sam also added a rule that Swift warnings are errors, which [toolchain.md](../../../plugins/swift/skills/language/references/toolchain.md) owns. The [journal entry](../../journal/2026-12-26-guidance-contradictions.md) has the evidence and what remains unverified.
