@@ -1,13 +1,13 @@
 ---
 name: refresh
-description: Refresh shared agent resources and then refresh the current project's AGENTS.md. Use for regular shared-maintenance passes, project AGENTS.md regeneration, public skill sync/link/status checks, and shared guidance review.
+description: Refresh shared agent resources and then refresh the current project's AGENTS.md. Use for regular shared-maintenance passes, project AGENTS.md regeneration, plugin installation checks, and shared guidance review.
 ---
 
 # Refresh
 
 Run one or more maintenance passes:
 
-- `global`: update and verify shared resources under `~/.local/share/agents`, including the shared repository, public skill submodules, runtime skill links, shared rules, scripts, references, and principles
+- `global`: update and verify shared resources under `~/.local/share/agents`, including the shared repository, installed plugins, any submodule skills and their links, shared rules, scripts, references, and principles
 - `research`: optionally compare selected skills and guidance against trusted primary or high-quality source material, then propose or implement sensible revisions
 - `local`: refresh the current project's `AGENTS.md` while preserving project-specific rules: `Project Specific Rules` and a combined `Standard Rules` section that locates shared content, requires `COMMON.md`, and selects relevant skills
 
@@ -53,27 +53,22 @@ Examples:
 
 ## Shared Resource Maintenance
 
-The public skill and shared rules workflows are part of the global pass.
+The plugin and shared rules workflows are part of the global pass.
 Use the `agt` command from the shared agents repository root:
 
 ```bash
 agt refresh
 agt rules status
 agt rules sync
-agt skills sync --all
-agt skills link
-agt skills status
-agt skills audit --all
 ```
 
-Use audit for publication readiness, major edits, or explicit audit requests.
-For routine daily refreshes, `agt refresh` and `agt skills status` are usually sufficient.
+For routine daily refreshes, `agt refresh` is usually sufficient.
 
-Run `agt refresh` from the shared agents repository to sync and link skills, configure both runtimes' sandboxes, and install or refresh the shared plugins in Claude Code and Codex.
+Run `agt refresh` from the shared agents repository to configure both runtimes' sandboxes and install or refresh the shared plugins in Claude Code and Codex. It also checks out and links any skills included as submodules.
 
 ## References
 
-- `references/global-mode.md`: shared-resource maintenance pass, public skill sync/link/status, shared rules cleanup, and verification
+- `references/global-mode.md`: shared-resource maintenance pass, plugins and submodule skills, shared rules cleanup, and verification
 - `references/research-phase.md`: optional source-comparison workflow for improving skills and shared guidance
 - `references/local-mode.md`: project `AGENTS.md` rebuild workflow, verbatim template rendering, project-sensitive skill selection, and baseline verification
 - `assets/AGENTS.md`: canonical two-section output template; substitute only the project rules and skill bullets

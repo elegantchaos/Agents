@@ -8,11 +8,10 @@ It updates and verifies the shared agents infrastructure itself.
 - Shared agents repository lives at `~/.local/share/agents`.
 - Shared canonical rules live in `~/.local/share/agents/runtimes/codex/rules/*.rules`.
 - Shared canonical baseline guidance lives in `~/.local/share/agents/COMMON.md`.
-- Published shared skill submodules live under `~/.local/share/agents/skills/`.
-- Repo-local operational skills live under `~/.local/share/agents/skills/` as normal tracked files when they are tightly coupled to this repository.
-- The standalone `agt` command-line tool manages public skill maintenance. `baseline:tools` says how to install and update it.
+- Our skills live in the plugins. A skill maintained independently can be a submodule under `~/.local/share/agents/skills/`, and that folder exists only while there is one. Skip the submodule and link steps below when there are none.
+- The `agt` command-line tool manages plugins, submodule skills and rules. `baseline:tools` says how to install and update it.
 - Local runtime rules live in `<codex-home>/rules/*.rules`.
-- Runtime skill links live under `~/.codex/skills/` and `~/.claude/skills/`.
+- Links to submodule skills live under `~/.codex/skills/` and `~/.claude/skills/`.
 - Shared plugins live under `~/.local/share/agents/plugins/`, listed in `.claude-plugin/marketplace.json` (Claude Code) and `.agents/plugins/marketplace.json` (Codex). Claude Code loads them in place; Codex runs from a cached copy that must be refreshed after changes.
 - Runtime `default.rules` is a catch-all and should stay small. It may be empty and must not be stored in the shared repository.
 
@@ -62,14 +61,12 @@ If a command family appears repeatedly and does not fit an existing file cleanly
    - If the shared repository has local changes, do not overwrite them.
    - Pull the configured upstream when safe or when explicitly requested.
    - Report if the repository could not be updated.
-2. Refresh public skill submodules and runtime links from the shared agents repository root.
-   - Run `agt skills sync --all`.
-   - Run `agt skills link`.
-   - Run `agt skills status`.
-   - Run `agt skills audit --all` for publication readiness, major edits, or explicit audit requests.
+2. Refresh the plugins, submodule skills and runtime links from the shared agents repository root.
+   - Run `agt refresh`. It checks out and links any submodule skills, runs `agt sandbox configure`, and installs or refreshes every shared plugin in each runtime. It is idempotent. It finds `claude` and `codex` on `PATH` or in their usual install locations, including the copies bundled with the Claude and ChatGPT apps, and skips a runtime it cannot find; report the skip.
+   - When there are submodule skills, run `agt skills status`, and run `agt skills audit --all` for publication readiness, major edits, or explicit audit requests.
+   - When a submodule skill has been removed or moved into a plugin, remove its link from both runtime skill directories. `agt skills link` does not. Remove only a link that points into this repository.
    - If the user asked to advance skills to latest upstream commits, fetch/pull each relevant submodule safely, validate, and update the parent repository's submodule pointers.
    - Otherwise, sync to the revisions recorded by the parent repository and report any upstream drift from status.
-   - Install or refresh every shared plugin in each runtime by running `agt refresh`, which also performs the `agt skills sync --all` and `agt skills link` steps above, and `agt sandbox configure`. It is idempotent. It finds `claude` and `codex` on `PATH` or in their usual install locations, including the copies bundled with the Claude and ChatGPT apps, and skips a runtime it cannot find; report the skip.
 3. Inspect runtime rule drift before overwriting it.
    - Run `agt rules status`.
    - Read shared `~/.local/share/agents/runtimes/codex/rules/*.rules`.
@@ -90,7 +87,7 @@ If a command family appears repeatedly and does not fit an existing file cleanly
 8. Review the shared agents repository for worthwhile improvements to:
    - workflows and maintenance procedures
    - shared scripts and automation helpers
-   - published skills and skill boundaries
+   - skills and skill boundaries
    - shared principles and baseline guidance
    - the markdown files at the top level of `~/.local/share/agents/`, especially `COMMON.md`
 9. Base those suggestions on:
@@ -101,7 +98,7 @@ If a command family appears repeatedly and does not fit an existing file cleanly
 - new language, tooling, framework, or platform features
 - recurring friction seen in prior rule approvals, scripts, or skill usage
 
-10. Verify the resulting shared files, runtime copies, final `default.rules` state, public skill status, and any concrete repo changes you make.
+10. Verify the resulting shared files, runtime copies, final `default.rules` state, installed plugin versions, and any concrete repo changes you make.
 
 ## Verification
 
@@ -114,9 +111,9 @@ keep dependency setup and version policy in the shared rule and root README.
 Check all of the following before finishing:
 
 - shared agents repository update status is known
-- public skill submodules are initialized to the intended revisions
-- runtime skill symlinks match discovered skill names
-- no stale runtime link remains for retired maintenance skills
+- each runtime has every shared plugin at the version in this repository
+- any submodule skills are at the intended revisions, with links that match their names
+- no runtime link points at a skill that is no longer in this repository
 - no duplicate entries remain within or across shared rule files
 - each shared rule file has a corresponding generated regular runtime copy
 - no shared rules file is named `default.rules`

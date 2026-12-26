@@ -5,10 +5,8 @@ Include the sections for phases that were run.
 ## Global Pass
 
 - shared agents repository update result
-- public skill sync/link/status result
 - shared plugin install or refresh result for each runtime, including any runtime skipped because its CLI was not on `PATH`
-- skills audited, if audit was run
-- runtime skill links changed or retired
+- submodule skills checked out, linked, audited or retired, if there are any
 - rules moved from `default.rules` into shared files
 - rules removed from `default.rules` as redundant
 - rules removed from `default.rules` as one-off or machine-specific

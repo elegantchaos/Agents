@@ -21,6 +21,6 @@
 - Use the `baseline:review` skill for reviewing pull requests and completed work.
 - Use the `baseline:records` skill for the development journal and decision log.
 - Use the `baseline:git` skill for git and GitHub operations.
-- Use the `baseline:refresh` skill for shared resource maintenance, public skill sync/link/status checks, optional guidance research, and project `AGENTS.md` refreshes.
+- Use the `baseline:refresh` skill for shared resource maintenance, plugin installation checks, optional guidance research, and project `AGENTS.md` refreshes.
 
 To refresh this file, use the `baseline:refresh` skill.

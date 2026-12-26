@@ -23,19 +23,13 @@ We do not track `default.rules` or other files in `~/.codex` - they are ephemera
 
 ## Public Skill Repositories
 
-Public sharing usually uses one repository per skill under `elegantchaos/`.
-
-Published operational skill checkouts live inside this repository as git submodules under `../../skills/`.
-Repo-local operational skills live under `../../skills/` as normal tracked files when they are tightly coupled to this repository.
-Runtime symlinks for shared skills live in `~/.codex/skills` and `~/.claude/skills`.
+Our skills live in the plugins under `../../plugins/`. The [main README](../../README.md#shared-skills) says how to include one that is maintained independently.
 
 This repository stores:
 
-- published shared skills in `../../skills/`
+- shared skills, in the plugins under `../../plugins/`
 - the refresh workflow in the `baseline` plugin (`../../plugins/baseline/skills/refresh/`)
 - the standalone `agt` command-line tool
-
-Before linking runtime skill directories, initialize the shared skill submodules and run the publication audit/link workflows.
 
 ### Common Paths
 
