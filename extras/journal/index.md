@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-27 Plugin Review](2026-12-27-plugin-review.md) covers six findings in the combined baseline and Swift updates. Both installations matched source.
+
 - [2026-12-26 Language Plugins](2026-12-26-language-plugins.md): the JavaScript, Python and Ruby skills are now plugins in this repository, with firmer TypeScript and Ruby rules; baseline plugin 0.11.1.
 
 - [2026-12-26 Absolute Swift Rules](2026-12-26-absolute-swift-rules.md): no `Task {}` in a loop and no `View` conformance in an extension, without exceptions; swift plugin 0.15.1.
