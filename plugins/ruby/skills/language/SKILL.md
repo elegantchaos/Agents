@@ -38,7 +38,7 @@ Check every changed Ruby file before reporting work complete:
 - `rescue` names specific errors, covers the smallest useful unit of work, and never continues silently. `StandardError` is rescued only at an operation's outermost boundary, which reports the error and ends the operation as failed. Nothing rescues `Exception`.
 - Cleanup that must always run is in `ensure`.
 - External input is validated and normalized where it enters the code.
-- No core or third-party class is monkey-patched, except through an extension point the project already has.
+- No core or third-party class is monkey-patched. The one exception is adding to a well-contained extension point that the project already has, with the tradeoff written down.
 - Methods are defined dynamically only where that removes real duplication and the result is still easy to find, test and debug.
 - Logic changes have tests, and changes to gem metadata or executables have a packaging check.
 - The project's tests and linter have run through its own entry points or Bundler. A project with no linter is reported as a gap.

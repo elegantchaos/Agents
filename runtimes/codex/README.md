@@ -29,7 +29,8 @@ This repository stores:
 
 - shared skills, in the plugins under `../../plugins/`
 - the refresh workflow in the `baseline` plugin (`../../plugins/baseline/skills/refresh/`)
-- the standalone `agt` command-line tool
+
+The `agt` command-line tool comes from AgentTools. [First Use](../../README.md#first-use) says how to install it.
 
 ### Common Paths
 

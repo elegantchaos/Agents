@@ -29,7 +29,7 @@ If framework-specific behavior is central to the task, treat the relevant specia
 
 Check every changed JavaScript or TypeScript file before reporting work complete:
 
-- New code is TypeScript wherever the project compiles it. The only new JavaScript files are ones that a runtime or tool loads directly as JavaScript, such as a build hook.
+- New code is TypeScript wherever the project's build can compile it. The only new JavaScript files there are ones that a runtime or tool loads directly as JavaScript, such as a build hook. Where the existing build cannot compile TypeScript, new code is JavaScript, and the build is unchanged unless the task requires it.
 - Each module's runtime, such as browser, Node, edge or worker, is clear from its design.
 - No hidden mutable global state. Domain logic is separate from framework, CLI and browser startup code.
 - Every promise is awaited, returned or has its failure handled.
