@@ -79,8 +79,9 @@ Render `Standard Rules` from `../assets/AGENTS.md` verbatim, substituting only i
 
 - For software repositories, include `baseline:standards` and `baseline:review` by default.
 - For Swift repositories, include `swift:language` by default for all Swift code.
-- For JavaScript or TypeScript repositories, include `javascript` by default.
-- For Python repositories, include `python` by default.
+- For JavaScript or TypeScript repositories, include `javascript:language` by default.
+- For Python repositories, include `python:language` by default.
+- For Ruby repositories, include `ruby:language` by default.
 - Refer to shared skills by name in backticks. Resolve them from the shared content even when they are absent from the current runtime's available-skills list. Report a required skill that cannot be found; do not emit a dead reference or copy its instructions into AGENTS.md.
 - Add one imperative bullet per relevant skill. Use these exact bullets when applicable:
   - Follow the `baseline:standards` skill for all coding.
@@ -91,6 +92,9 @@ Render `Standard Rules` from `../assets/AGENTS.md` verbatim, substituting only i
   - Also use the `swift:swiftui` skill for SwiftUI code.
   - Also use the `swift:testing` skill for Swift Testing work.
   - Also use the `swift:concurrency` skill for actor isolation and shared mutable state.
+  - Use the `javascript:language` skill for all JavaScript and TypeScript code.
+  - Use the `python:language` skill for all Python code.
+  - Use the `ruby:language` skill for all Ruby code.
 - Adapt only the record types in the `baseline:records` bullet if the project enables just one.
 - Include `baseline:records` when project records are enabled and `baseline:git` when the project uses git. Keep the order above for applicable entries; add other project-relevant skills with similarly direct wording.
 - Select skills based on the repository's stack and workflows. Give each selected skill its full domain scope; do not restrict it to the current integration or implementation detail that established its relevance.

@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-26 Language Plugins](2026-12-26-language-plugins.md): the JavaScript, Python and Ruby skills are now plugins in this repository, with firmer TypeScript and Ruby rules; baseline plugin 0.11.1.
+
 - [2026-12-26 Absolute Swift Rules](2026-12-26-absolute-swift-rules.md): no `Task {}` in a loop and no `View` conformance in an extension, without exceptions; swift plugin 0.15.1.
 
 - [2026-12-26 Cross-Project Review](2026-12-26-cross-project-review.md): rules for finding and judging code that several projects share, checks of shared packages and public API in every review, and a first cross-project review of four apps that corrected the rules; baseline plugin 0.11.0.

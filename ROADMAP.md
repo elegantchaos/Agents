@@ -31,7 +31,6 @@ In rough order of need.
 | [RQ1: Review Quality Evaluation](extras/work/RQ1%20Review%20Quality%20Evaluation.md) | Planned |
 | [CC1: Claude Code Allow Rules](extras/work/CC1%20Claude%20Code%20Allow%20Rules.md) | Proposed |
 | [TR1: SwiftUI Trace Command](extras/work/TR1%20SwiftUI%20Trace%20Command.md) | Proposed |
-| [LP1: Language Skills As Plugins](extras/work/LP1%20Language%20Skills%20As%20Plugins.md) | Proposed |
 
 ## Later
 
@@ -52,7 +51,7 @@ Ideas without an item. Check each one's current status before creating an item f
 What the shared guidance provides now. The journal holds the detail and evidence.
 
 - **Local inference and evaluation:** the [operating guide](extras/documentation/Local%20Inference.md) records the restricted-account Ollama service. The [evaluation procedure](extras/documentation/Coding%20Harness%20Evaluation.md) provides a qualified Swift fixture and fixed prompts for Claude Code and Codex, records run-specific results, and describes isolated local runs and independent grading. Desktop local routing remains unestablished. See [LI1](extras/work/Done/LI1%20Local%20Inference%20And%20Evaluation.md).
-- **Distribution:** the `baseline` and `swift` plugins, standalone language skills linked as submodules, and `agt refresh` installing them in Claude Code and Codex with shared sandbox and rule configuration. See decisions [0002](extras/decisions/0002-language-skills-and-plugins.md) and [0003](extras/decisions/0003-runtime-installation.md).
+- **Distribution:** the `baseline` plugin and one plugin each for Swift, JavaScript, Python and Ruby, with `agt refresh` installing them in Claude Code and Codex with shared sandbox and rule configuration. See [LP1](extras/work/Done/LP1%20Language%20Skills%20As%20Plugins.md) and decisions [0002](extras/decisions/0002-language-skills-and-plugins.md) and [0003](extras/decisions/0003-runtime-installation.md).
 - **Shared baseline:** `COMMON.md`, required by each adopting project's `AGENTS.md`, with task-specific guidance in skills. See [decision 0005](extras/decisions/0005-shared-baseline.md).
 - **Shared guidance from project feedback:** the baseline and Swift skills cover when validation results carry forward, how to offer Git and release actions, when a decision earns a record, and how to handle testing, localisation and diagnostics. See [SG1](extras/work/Done/SG1%20Shared%20Guidance%20From%20Project%20Feedback.md).
 - **Reviews:** decision coverage, complete skill reading and checklist checks before finishing a review or giving a verdict, action-first reporting and change-driven codebase-effect investigation. Correctness findings explain the trigger and impact, and optional second-pass findings are verified before they are reported as confirmed. Reports are saved in the project's reviews directory and pushed to the branch reviewed so another agent can act on them. Each report serves the user first and the agent that makes the fixes second, and a focused check answers a question about one topic in chat. See [Review evidence and coverage](extras/journal/2026-11-23-review-evidence-and-coverage.md) and [Review report handoff](extras/journal/2026-11-19-review-report-handoff.md).

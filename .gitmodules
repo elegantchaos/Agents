@@ -1,9 +1,0 @@
-[submodule "skills/javascript-skill"]
-	path = skills/javascript-skill
-	url = git@github.com:elegantchaos/javascript-skill
-[submodule "skills/python-skill"]
-	path = skills/python-skill
-	url = git@github.com:elegantchaos/python-skill
-[submodule "skills/ruby-skill"]
-	path = skills/ruby-skill
-	url = git@github.com:elegantchaos/ruby-skill

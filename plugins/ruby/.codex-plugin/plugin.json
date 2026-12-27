@@ -1,0 +1,22 @@
+{
+  "name": "ruby",
+  "version": "0.1.0",
+  "description": "Ruby language guidance: object design, idiomatic APIs, errors, packaging, and tooling, from Elegant Chaos.",
+  "author": {
+    "name": "Elegant Chaos",
+    "url": "https://elegantchaos.com"
+  },
+  "homepage": "https://github.com/elegantchaos/Agents/tree/main/plugins/ruby",
+  "repository": "https://github.com/elegantchaos/Agents",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ruby",
+    "shortDescription": "General Ruby guidance.",
+    "longDescription": "Ruby language guidance: object design, idiomatic APIs, errors, packaging, and tooling.",
+    "developerName": "Elegant Chaos",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Review this Ruby project using its actual Ruby version and tooling."
+  }
+}

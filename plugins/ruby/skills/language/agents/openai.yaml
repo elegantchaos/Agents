@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ruby"
+  short_description: "General Ruby guidance"
+  default_prompt: "Use $ruby:language for general Ruby guidance, object design, idiomatic APIs, packaging conventions, exception handling, and baseline validation practices."
