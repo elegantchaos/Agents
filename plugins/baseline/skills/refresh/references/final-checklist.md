@@ -7,7 +7,7 @@ Include the sections for phases that were run.
 - shared agents repository update result
 - shared plugin install or refresh result for each runtime, including any runtime skipped because its CLI was not on `PATH`
 - submodule skills checked out, linked or audited, if there are any
-- retired skill links removed from each runtime, or confirmation that there were none
+- retired skill links removed from each skill folder, including `~/.agents/skills/`, or confirmation that there were none
 - rules moved from `default.rules` into shared files
 - rules removed from `default.rules` as redundant
 - rules removed from `default.rules` as one-off or machine-specific

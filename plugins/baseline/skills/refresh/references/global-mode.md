@@ -11,7 +11,7 @@ It updates and verifies the shared agents infrastructure itself.
 - Our skills live in the plugins. A skill maintained independently can be a submodule under `~/.local/share/agents/skills/`, and that folder exists only while there is one. Skip the steps for submodule skills when there are none. Always check for retired links, because they outlive the last submodule.
 - The `agt` command-line tool manages plugins, submodule skills and rules. `baseline:tools` says how to install and update it.
 - Local runtime rules live in `<codex-home>/rules/*.rules`.
-- Links to submodule skills live under `~/.codex/skills/` and `~/.claude/skills/`.
+- Links to submodule skills live under `~/.codex/skills/` and `~/.claude/skills/`. Codex also loads skills from `~/.agents/skills/`, where links made by earlier versions of `agt` can remain.
 - Shared plugins live under `~/.local/share/agents/plugins/`, listed in `.claude-plugin/marketplace.json` (Claude Code) and `.agents/plugins/marketplace.json` (Codex). Claude Code loads them in place, and does not run the versioned copies it keeps under `~/.claude/plugins/cache`. Codex runs from a cached copy that must be refreshed after changes.
 - Runtime `default.rules` is a catch-all and should stay small. It may be empty and must not be stored in the shared repository.
 
@@ -64,10 +64,10 @@ If a command family appears repeatedly and does not fit an existing file cleanly
 2. Refresh the plugins, submodule skills and runtime links from the shared agents repository root.
    - Run `agt refresh`. It checks out and links any submodule skills, runs `agt sandbox configure`, and installs or refreshes every shared plugin in each runtime. It is idempotent. It finds `claude` and `codex` on `PATH` or in their usual install locations, including the copies bundled with the Claude and ChatGPT apps, and skips a runtime it cannot find; report the skip.
    - When there are submodule skills, run `agt skills status`, and run `agt skills audit --all` for publication readiness, major edits, or explicit audit requests.
-   - Remove retired skill links on every pass, even when there are no submodule skills. `agt skills link` leaves them in place, and a link left behind loads the old skill alongside its replacement. List every link into the submodule folder:
+   - Remove retired skill links on every pass, even when there are no submodule skills. `agt skills link` leaves them in place, and a link left behind loads the old skill alongside its replacement. List every link into the submodule folder. `find` reports any of the three folders that does not exist, which is fine:
 
      ```bash
-     find ~/.codex/skills ~/.claude/skills -maxdepth 1 -type l -lname "$HOME/.local/share/agents/skills/*"
+     find ~/.codex/skills ~/.claude/skills ~/.agents/skills -maxdepth 1 -type l -lname "$HOME/.local/share/agents/skills/*"
      ```
 
      A link is retired when `.gitmodules` does not list the checkout it points at, whether or not that checkout still exists. Remove only retired links. Leave links to current submodules, links to anywhere else and real folders alone. Report each link removed.
@@ -120,7 +120,7 @@ Check all of the following before finishing:
 - shared agents repository update status is known
 - each runtime has every shared plugin at the version in this repository
 - any submodule skills are at the intended revisions, with links that match their names
-- both runtime skill directories were checked for retired links, and none remain, including links whose checkout has gone
+- `~/.codex/skills/`, `~/.claude/skills/` and `~/.agents/skills/` were checked for retired links, and none remain, including links whose checkout has gone
 - no duplicate entries remain within or across shared rule files
 - each shared rule file has a corresponding generated regular runtime copy
 - no shared rules file is named `default.rules`

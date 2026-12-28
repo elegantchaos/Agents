@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-28 Leftover Skill Links](2026-12-28-leftover-skill-links.md): the refresh pass now also checks `~/.agents/skills/` for retired skill links, after 15 dead ones turned up there; baseline plugin 0.11.3.
+
 - [2026-12-27 Plugin Review](2026-12-27-plugin-review.md): a combined review of the baseline and Swift updates; fixes for a cache that left downloads running, wrong advice on task group cancellation, three snippets that did not compile and conflicting `@unchecked Sendable` rules; baseline plugin 0.11.2 and swift plugin 0.15.2.
 
 - [2026-12-26 Language Plugins](2026-12-26-language-plugins.md): the JavaScript, Python and Ruby skills are now plugins in this repository, with firmer TypeScript and Ruby rules; baseline plugin 0.11.1.
