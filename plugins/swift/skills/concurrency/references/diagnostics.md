@@ -12,7 +12,7 @@ Likely fixes (try in order):
 2. **Mark the parameter `sending`.** This tells the compiler the caller transfers ownership and won't touch the value afterward. (This can be useful, but is not that common.)
 3. **Make the type `Sendable`** if it genuinely can be shared safely (value type, immutable class, or internally synchronized).
 4. **Check whether `nonisolated(nonsending)` resolves it.** If the function no longer hops executors, the value may not actually cross a boundary.
-5. **Last resort: `@unchecked Sendable`** only if the type uses manual synchronization (locks) and you've verified correctness. See `bridging.md`.
+5. **Last resort: `@unchecked Sendable`** only if the type guards all of its mutable state with its own internal lock, and you have checked every access. See `bridging.md`.
 
 
 ## "Static property 'x' is not concurrency-safe"
@@ -38,7 +38,7 @@ Likely fixes:
 3. **Move the work onto the same actor.** If the closure doesn't need to run concurrently, keep it on the caller's actor.
 4. **Use `sending` on the parameter** if you can transfer ownership cleanly. This is relatively niche.
 
-It’s tempting to reach for `@unchecked Sendable`, but rarely a good idea unless the user is *absolutely certain* their code is safe.
+It’s tempting to reach for `@unchecked Sendable`, but being certain that the code is safe is not enough. The type must have its own internal lock. See `bridging.md`.
 
 
 ## "Conformance of 'X' to protocol 'Y' crosses into main actor-isolated code and can cause data races"

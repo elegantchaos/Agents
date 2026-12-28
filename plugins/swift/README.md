@@ -16,7 +16,7 @@ Opinionated Swift skills from Elegant Chaos, packaged as one plugin for Claude C
 
 The marketplace manifests live at the root of this repository: `.claude-plugin/marketplace.json` for Claude Code and `.agents/plugins/marketplace.json` for Codex.
 
-Claude Code loads the plugin in place, so edits take effect in new sessions:
+Claude Code loads the plugin in place, so edits take effect in new sessions. It also keeps a versioned copy under `~/.claude/plugins/cache`, which it does not run:
 
 ```bash
 claude plugin marketplace add ~/.local/share/agents

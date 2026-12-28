@@ -12,7 +12,7 @@ It updates and verifies the shared agents infrastructure itself.
 - The `agt` command-line tool manages plugins, submodule skills and rules. `baseline:tools` says how to install and update it.
 - Local runtime rules live in `<codex-home>/rules/*.rules`.
 - Links to submodule skills live under `~/.codex/skills/` and `~/.claude/skills/`.
-- Shared plugins live under `~/.local/share/agents/plugins/`, listed in `.claude-plugin/marketplace.json` (Claude Code) and `.agents/plugins/marketplace.json` (Codex). Claude Code loads them in place; Codex runs from a cached copy that must be refreshed after changes.
+- Shared plugins live under `~/.local/share/agents/plugins/`, listed in `.claude-plugin/marketplace.json` (Claude Code) and `.agents/plugins/marketplace.json` (Codex). Claude Code loads them in place, and does not run the versioned copies it keeps under `~/.claude/plugins/cache`. Codex runs from a cached copy that must be refreshed after changes.
 - Runtime `default.rules` is a catch-all and should stay small. It may be empty and must not be stored in the shared repository.
 
 ## Path Conventions

@@ -35,7 +35,7 @@ Bridges Swift cancellation to legacy APIs that have their own cancel mechanism. 
 
 ```swift
 func fetchImage(_ url: URL) async throws -> Data {
-    var request = URLRequest(url: url)
+    let request = URLRequest(url: url)
     return try await withTaskCancellationHandler {
         let (data, _) = try await URLSession.shared.data(for: request)
         return data
