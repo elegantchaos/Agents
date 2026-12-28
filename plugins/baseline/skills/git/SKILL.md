@@ -90,5 +90,4 @@ Read only the references relevant to the task:
 - For unresolved review feedback, read [references/review-comments.md](references/review-comments.md).
 - For failing GitHub Actions checks, read [references/github-actions-ci.md](references/github-actions-ci.md).
 
-Run `actionlint` when changing GitHub Actions workflows if it is installed;
-otherwise report that it was unavailable without installing it solely for validation.
+When changing GitHub Actions workflows, include `agt format --check` in your checks, even in repositories without Swift files. It runs `actionlint` when available. Check the workflow result and report any skip. One strict check of the final changes is enough.

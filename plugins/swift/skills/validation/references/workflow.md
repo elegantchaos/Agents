@@ -21,9 +21,9 @@ Say which fallback you used and why. Its result does not count as `agt` validati
   - `agt prepare`
 - List dependency preparation steps:
   - `agt prepare --plan`
-- Format and lint every Swift file:
+- Format Swift files and lint Swift and GitHub Actions workflows:
   - `agt format`
-- Lint every Swift file without changing any, failing on any finding:
+- Check the same files without editing them and fail on findings:
   - `agt format --check`
 - Targeted validation of one target, including uncommitted edits:
   - `agt validate --target <target-name>`
@@ -78,7 +78,7 @@ Some sandboxes deny dependency `.git/config` and `.git/hooks` writes even inside
 
 Where these restrictions apply to an existing checkout, request approval for one `agt prepare` run outside the sandbox through the runtime's configured approval process, or ask the user to run it. Automatic review can handle that request when enabled; do not add a separate human-confirmation step after it authorises the action. AgentTools does not escalate itself, but standing runtime rules can authorise external execution before the command starts; check effective policy rather than assuming a successful command was sandboxed. Name the command, explain that it evaluates dependency manifests, and keep ordinary builds and tests inside the sandbox unless the user has authorised a specific exception. Do not add a standing exception unless the user explicitly authorises one.
 
-Repeat preparation after dependency graph changes, switching to revisions that need different dependencies, removing checkout directories or `agt validate --clean`. Worktree creation does not copy ignored machine-local configuration; account for any needed settings explicitly. Preparation and targeted validation share a checkout lock: execution requires another operation on that lock to finish. Both `--plan` commands wait for the current lock holder, reporting its PID and operation. Change-scoped and full validation prepare dependencies in their own validation worktree as they run, so `agt prepare` does not cover them. Retain a partially prepared checkout and use the reported resume command. Report remaining failures as external blockages or source failures according to their evidence.
+Repeat preparation after dependency graph changes, switching to revisions that need different dependencies, removing checkout directories or `agt validate --clean`. Worktree creation does not copy ignored machine-local configuration; account for any needed settings explicitly. Preparation and targeted validation share a checkout lock: execution requires another operation on that lock to finish. Both `--plan` commands wait for the current lock holder, reporting its PID and operation. On a clean checkout with build inputs, `agt prepare` also prepares the paired validation worktree. Check the output for a skipped pair, for example when validation is running or a submodule commit is unpushed. Committed validation prepares any remaining dependencies as it runs. Retain a partially prepared checkout and use the reported resume command. Report remaining failures as external blockages or source failures according to their evidence.
 
 Run every test through `agt validate`, including the failing and passing steps of red/green TDD. Use another runner only as Choosing A Tool allows: `agt` is the approved workflow, and inside an agent's sandbox it turns off SwiftPM's and Xcode's own sandboxes, which otherwise fail when nested.
 
@@ -88,7 +88,7 @@ If `agt` itself is blocked, classify the blockage as described under Failure Cla
 
 ## Required Workflow
 
-Run `agt format` after every change. It formats every Swift file in the repository and then lints them, reporting findings without failing. Fix every finding, including those in files you did not change. Work is not complete until `agt format --check` passes. Put formatting and fixes outside the requested change in their own commit, following the modernization rule in `baseline:standards`.
+Run `agt format` after every change. It formats and lints Swift files and checks GitHub Actions workflows when `actionlint` is available. Read the findings even on a pass and report skipped checks. Fix every finding, including those in files you did not change. Work is not complete until `agt format --check` passes. Put formatting and fixes outside the requested change in their own commit, following the modernization rule in `baseline:standards`.
 
 Then, after each meaningful code change, run `agt validate --target <target-name>` for each target the change touched. After committing, run `agt validate` to check everything the branch's commits touched. Fix source failures and report the checks that ran and any gaps. Follow `baseline:git` for publication, readiness and merge gates.
 
@@ -101,6 +101,14 @@ When CI does not enforce full validation, confirm the local result before mergin
 Passing targeted or change-scoped validation is not full validation; report which one ran.
 
 If validation fails, stop the standard Swift validation, analyze the output, and report the failure clearly. Do not treat successful earlier stages as a successful validation result. For example, if formatting passes but the workspace build fails, report `agt validate` as failed.
+
+### Reusing Recorded Passes
+
+When repeating a committed check in the same checkout at the same commit, use `agt validate --reuse` or `agt validate --full --reuse` if earlier evidence is sufficient. Ordinary committed runs save each step that passes without warnings. With `--reuse`, AgentTools checks the recorded inputs for each step and runs any that do not match. A new parent commit requires fresh execution even if a submodule has not moved.
+
+For a fresh run, omit `--reuse` or pass `--no-reuse`. Do this when investigating flaky tests, checking mutable services, simulator state or external files, or when you need the build products. `--clean` forces execution. Targeted checks always run against live inputs and neither save nor reuse passes.
+
+The `baseline:git` rule for accepting an earlier full result when intervening changes cannot affect validation is a separate judgement about the diff. It does not make the new commit eligible for `--reuse`.
 
 ## Failure Classification
 
@@ -130,6 +138,8 @@ When the user approves a fallback for a specific project and failure class, reme
 After approved fallback verification completes, report it separately from the blocked validation and retain the residual risk from the skipped validation stages.
 
 ## Output Checklist
+
+Identify any `REUSED` steps separately from fresh passes. Give their original commit and UTC date and state the scope of the check.
 
 If the validation command succeeds, produce minimal output confirming success. Warnings in our own code are failures, even when `agt` reports a pass; fix them before reporting success. The only exception is a warning group that the target's own settings allow, with a comment giving the reason, as `swift:language` describes. Report it as allowed, with the target, the group and the reason. The same warning in any other target is a failure. If dependencies produced warnings, mention that without listing them, and offer details.
 

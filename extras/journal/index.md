@@ -1,5 +1,7 @@
 # Journal
 
+- [2026-12-28 AgentTools 4.9 Guidance](2026-12-28-agt-49.md) — workflow linting, paired preparation and opt-in pass reuse in baseline 0.11.3 and Swift 0.15.3.
+
 - [2026-12-27 Plugin Review](2026-12-27-plugin-review.md): a combined review of the baseline and Swift updates; fixes for a cache that left downloads running, wrong advice on task group cancellation, three snippets that did not compile and conflicting `@unchecked Sendable` rules; baseline plugin 0.11.2 and swift plugin 0.15.2.
 
 - [2026-12-26 Language Plugins](2026-12-26-language-plugins.md): the JavaScript, Python and Ruby skills are now plugins in this repository, with firmer TypeScript and Ruby rules; baseline plugin 0.11.1.
