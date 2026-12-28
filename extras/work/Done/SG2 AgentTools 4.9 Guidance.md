@@ -9,4 +9,4 @@ Workflow changes get one strict lint check. Agents can distinguish fresh executi
 
 ## Outcome
 
-The [journal](../../journal/2026-12-28-agt-49.md) links the updated Git and Swift guidance.
+[PR #77](https://github.com/elegantchaos/Agents/pull/77) updates both skills. The [journal](../../journal/2026-12-28-agt-49.md) links the updated Git and Swift guidance.
