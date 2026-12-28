@@ -21,7 +21,7 @@ actor Cache {
 }
 ```
 
-**Fix:** Store the in-flight `Task`, so that later callers wait for it, and drop it when the cache is cleared. After the `await`, store the result only if that task is still the current one. See `actors.md` for the full pattern.
+**Fix:** Store the in-flight `Task`, so that later callers wait for it. When the cache is cleared, cancel it and drop it. After the `await`, store the result only if that task is still the current one. See `actors.md` for the full pattern.
 
 
 ## Stale results after the work was superseded

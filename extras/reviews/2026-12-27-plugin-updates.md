@@ -83,3 +83,14 @@ Compared the 35 changed plugin files against 610293d3d91b635524491e4c922fa05e119
 Read all skills and references in baseline (standards, review, git, records, refresh, tools, summaries), Swift (language, concurrency, SwiftUI, SwiftUI trace, SwiftData, testing, validation) and Python. Checked the changed files against applicable checklists.
 
 At the reviewed head both installed copies of each plugin matched source recursively. All 14 skill validations, both Claude plugin manifests, the Claude marketplace, the standalone skills audit, link checks and plugin diff whitespace passed. Used standalone Swift 6.4.4 probes in Swift 6 mode for F1–F4 because these Markdown snippets have no build target. The compiler fixes were tried only on standard input.
+
+## Outcome
+
+Settled on 28 December 2026, on the branch that holds this report. F1 to F5 are fixed and F6 is declined. The snippets were compiled and run as published, with Swift 6.4.4 in Swift 6 mode and warnings as errors. F1, F3 and F4 failed before the edits and pass after them.
+
+- **F1:** `clear()` cancels each download before dropping it. A suspended download sees the cancellation, two concurrent misses share one download, and a late completion neither removes its replacement nor refills the cache. The text says what waiting callers receive, and what to do if they must still get the video.
+- **F2:** the text contrasts an error that leaves the group's body with one caught inside it, and says when to call `cancelAll()`. A probe confirmed both cases. It also confirmed that `withThrowingDiscardingTaskGroup` cancels the other children as soon as one throws, which the text now says.
+- **F3:** both replacements for `News.fetch` are `mutating`.
+- **F4:** the request is a constant.
+- **F5:** `@unchecked Sendable` is only for a type whose own internal lock guards all of its mutable state, and every reference that mentions it agrees. That includes a line in `diagnostics.md` that accepted being certain, which this report did not list. `nonisolated(unsafe)` has its own rule: only for state that never changes once it is set. A lock-backed class needs the unchecked conformance, an immutable class and one using `Mutex` compile with the checked one, and a class protected only by convention does not qualify.
+- **F6:** declined, because the documents were right. Claude Code loads a relative-path plugin in place when its marketplace was added from a local folder, [as its documentation says](https://code.claude.com/docs/en/plugins/loading). The session that made these fixes loaded its skills from this repository's `plugins/` folder, although the registry named the cached copies. Both documents now say that Claude Code does not run those copies, since the registry is what misled this review.

@@ -72,7 +72,14 @@ try await withThrowingTaskGroup { group in
 
 ## Error handling with partial results
 
-When one child task throws, the group cancels all remaining children. If you need partial results, catch errors inside each child task:
+A child that throws does not cancel the others by itself. What happens next depends on where the error goes:
+
+- **It leaves the group's body,** as it does from a `for try await` loop with no `catch`. The group cancels the remaining children, waits for them, and rethrows the error.
+- **It is caught inside the body.** Nothing is cancelled, and the group still waits for every child before it returns. A child that runs until it is cancelled then hangs the group. Call `group.cancelAll()` in the `catch` when the remaining work should stop.
+
+`withThrowingDiscardingTaskGroup` is different. Its body never receives child errors, so the group cancels the remaining children as soon as one throws.
+
+If you need partial results, catch errors inside each child task:
 
 ```swift
 await withTaskGroup(of: (URL, Result<Data, Error>).self) { group in

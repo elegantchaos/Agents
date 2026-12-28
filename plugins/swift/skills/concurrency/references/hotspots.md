@@ -29,7 +29,7 @@ Prefer the modern `AsyncStream.makeStream(of:)` factory. If using the closure fo
 
 ## `@unchecked Sendable`
 
-Should be very rare. Check whether the type actually provides thread safety (internal locking, immutability). If it was added just to silence a compiler error, the real fix is usually an actor or value type. Check whether Swift 6 region-based isolation makes it unnecessary. See `bridging.md`.
+Should be very rare. Check that the type guards all of its mutable state with its own internal lock. Nothing else qualifies, and an immutable type can use plain `Sendable`. If it was added just to silence a compiler error, the real fix is usually an actor or value type. Check whether Swift 6 region-based isolation makes it unnecessary. See `bridging.md`.
 
 
 ## `MainActor.run {}`

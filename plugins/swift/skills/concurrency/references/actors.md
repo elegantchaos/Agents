@@ -26,7 +26,7 @@ actor VideoCache {
 
 **Never assume state is unchanged after `await`.** Other calls run only while the method is suspended, so state assigned after the last `await` can be read straight back safely.
 
-Fix: store the download in progress, so that later callers wait for it. After the `await`, store the result only if that download is still the current one:
+Fix: store the download in progress, so that later callers wait for it. After the `await`, store the result only if that download is still the current one. Clearing the cache cancels the downloads as well as dropping them:
 
 ```swift
 actor VideoCache {
@@ -51,10 +51,13 @@ actor VideoCache {
 
     func clear() {
         items.removeAll()
+        for download in inFlight.values { download.cancel() }
         inFlight.removeAll()
     }
 }
 ```
+
+Cancelling does not replace the check, because a download can ignore cancellation or may already have its result. Callers still waiting for a download that stops get its cancellation error. If they must get the video even after a clear, drop the downloads without cancelling them, and say so in a comment.
 
 Without the shared download, repeated work may be acceptable, but a method that can be cleared still needs the check after the `await`.
 
@@ -66,7 +69,7 @@ Global and static mutable variables need an explicit plan for isolation.
 For shared globals, describe the protection mechanism the compiler can rely on:
 
 - `@MainActor` when the symbol belongs to main-actor code and callers should keep synchronous access there. (This is particularly important for any code that interacts with or updates the UI.)
-- `@unchecked Sendable` when safety already comes from locks, queues, or another manual scheme the compiler cannot prove. (**Important:** This requires a high standard of coding to get right, so check carefully.)
+- A lock inside the type when callers need synchronous access from anywhere. Use `Mutex`, which lets the compiler check the type's `Sendable` conformance. A type with any other lock needs `@unchecked Sendable`, and must meet the rule in `bridging.md`.
 - If neither description is true, the shared global still is likely to have an isolation problem.
 
 Example:

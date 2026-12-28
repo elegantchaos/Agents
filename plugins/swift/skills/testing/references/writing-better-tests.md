@@ -65,7 +65,7 @@ struct News {
 To remove the hidden dependency, a first step would be to inject the `URLSession` like this:
 
 ```swift
-func fetch(using session: URLSession = .shared) async throws {
+mutating func fetch(using session: URLSession = .shared) async throws {
     let (data, _) = try await session.data(from: url)
     stories = String(decoding: data, as: UTF8.self)
 }
@@ -86,7 +86,7 @@ extension URLSession: URLSessionProtocol { }
 And now the production code can be written like this:
 
 ```swift
-func fetch(using session: any URLSessionProtocol = URLSession.shared) async throws {
+mutating func fetch(using session: any URLSessionProtocol = URLSession.shared) async throws {
     let (data, _) = try await session.data(from: url)
     stories = String(decoding: data, as: UTF8.self)
 }
