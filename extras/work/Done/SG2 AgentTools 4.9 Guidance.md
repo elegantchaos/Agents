@@ -5,7 +5,7 @@
 
 ## Finish Condition
 
-Workflow changes get one strict lint check. Agents can distinguish fresh execution, reused steps and earlier results assessed against a diff.
+Worktree setup fetches first and safely fast-forwards clean main checkouts. Workflow changes get one strict lint check. Agents can distinguish fresh execution, reused steps and earlier results assessed against a diff.
 
 ## Outcome
 
