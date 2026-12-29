@@ -31,6 +31,8 @@ Say which fallback you used and why. Its result does not count as `agt` validati
   - `agt validate`
 - Full validation of the committed tree:
   - `agt validate --full`
+- Repeat a committed check at the same commit, [reusing its recorded passes](#reusing-recorded-passes):
+  - `agt validate --reuse` or `agt validate --full --reuse`
 - Start full validation in the background:
   - `agt validate --full --background`
 - Report the background result, or wait for a full pass for the current commit:
@@ -56,9 +58,11 @@ Running `agt` on its own lets any command-specific runtime rule apply. The effec
 
 Change-scoped and full validation check committed code only. They refuse a checkout with staged, unstaged or untracked changes, including in submodules, so commit first. They also refuse submodule commits that no remote branch contains, because the validation worktree fetches submodules from their remotes: push submodule work first, for example to its `integration/<app>` branch. They build the pinned commit in a separate validation worktree that AgentTools keeps under `.build/agt-validation/`, so later edits or branch switches do not affect a run.
 
-Change-scoped validation selects what the diff from the merge base with local `main` (or `origin/main`) touched: package targets and their dependent tests, whole packages for manifest, resolution or submodule changes, and the macOS product scheme for app sources and Xcode build inputs. It ignores documentation and other non-build changes. When nothing relevant changed, including on `main` itself, it runs nothing: a foreground run exits successfully but says it produced no validation evidence, and a background run is recorded as finding nothing, which `--wait` does not accept. Never report that, or any change-scoped result, as full validation.
+Change-scoped and full validation compare the commit with a baseline: its merge base with `main`. They fetch `main` from `origin` first, then use `origin/main` when local `main` is missing or behind it, and local `main` otherwise. They report the baseline they chose and never move a local branch. If the fetch fails or takes longer than 30 seconds, they warn and carry on with the refs already in the checkout. The result still counts, but the baseline may be out of date, so report the warning with it.
 
-Full validation builds every product scheme for every platform the product supports, then runs, platform by platform, the product's tests and the tests of the local Swift packages that are part of the product, on simulators where needed. By default, packages in git submodules are tested only when the branch has moved the submodule's commit since the merge base with `main`; `testSubmodules` can be set to `always` or `never`. Projects configure schemes, platforms, test platforms, submodule testing, and excluded packages in `.agt/config.json`, with per-machine overrides in `.agt/local/config.json`; see `agt validate --help`. Do not create or change these files unless the user asks.
+Change-scoped validation selects what the diff from the baseline touched: package targets and their dependent tests, whole packages for manifest, resolution or submodule changes, and the macOS product scheme for app sources and Xcode build inputs. It ignores documentation and other non-build changes. When nothing relevant changed, including on `main` itself, it runs nothing: a foreground run exits successfully but says it produced no validation evidence, and a background run is recorded as finding nothing, which `--wait` does not accept. Never report that, or any change-scoped result, as full validation.
+
+Full validation builds every product scheme for every platform the product supports, then runs, platform by platform, the product's tests and the tests of the local Swift packages that are part of the product, on simulators where needed. By default, packages in git submodules are tested only when the branch has moved the submodule's commit since the baseline; `testSubmodules` can be set to `always` or `never`. Projects configure schemes, platforms, test platforms, submodule testing, and excluded packages in `.agt/config.json`, with per-machine overrides in `.agt/local/config.json`; see `agt validate --help`. Do not create or change these files unless the user asks.
 
 Background validation runs detached, so work can continue while it runs. Its result records the commit and scope it checked. `agt validate --status` reports both. `agt validate --wait --full` waits for a running background validation, then fails unless full validation passed for the checkout's current commit; it also fails when the checkout has uncommitted changes, when a newer run replaced it, or when none has run. Without `--full`, `--wait` accepts a change-scoped pass, so always pass `--full` when a full result is required. A new change-scoped or full run from the same checkout stops a background run that is still going. Targeted validation and other checkouts use separate build directories and locks, so they neither stop it nor wait for it.
 
@@ -104,7 +108,7 @@ If validation fails, stop the standard Swift validation, analyze the output, and
 
 ### Reusing Recorded Passes
 
-When repeating a committed check in the same checkout at the same commit, use `agt validate --reuse` or `agt validate --full --reuse` if earlier evidence is sufficient. Ordinary committed runs save each step that passes without warnings. With `--reuse`, AgentTools checks the recorded inputs for each step and runs any that do not match. A new parent commit requires fresh execution even if a submodule has not moved.
+When repeating a committed check in the same checkout at the same commit, use `agt validate --reuse` or `agt validate --full --reuse` if earlier evidence is sufficient. Ordinary committed runs save each step that passes without warnings. With `--reuse`, AgentTools checks the recorded inputs for each step and runs any that do not match. A new commit in the main repository requires fresh execution, even if no submodule has moved.
 
 For a fresh run, omit `--reuse` or pass `--no-reuse`. Do this when investigating flaky tests, checking mutable services, simulator state or external files, or when you need the build products. `--clean` forces execution. Targeted checks always run against live inputs and neither save nor reuse passes.
 

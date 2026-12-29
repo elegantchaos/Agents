@@ -57,10 +57,8 @@ If a command family appears repeatedly and does not fit an existing file cleanly
 ## Workflow
 
 1. Update the shared agents repository.
-   - Inspect current git status before pulling.
-   - If the shared repository has local changes, do not overwrite them.
-   - Pull the configured upstream when safe or when explicitly requested.
-   - Report if the repository could not be updated.
+   - Fetch, then follow Updating The Default Branch in `baseline:git`. The next step covers the `agt refresh` it asks for.
+   - Report if the repository could not be updated, and why.
 2. Refresh the plugins, submodule skills and runtime links from the shared agents repository root.
    - Run `agt refresh`. It checks out and links any submodule skills, runs `agt sandbox configure`, and installs or refreshes every shared plugin in each runtime. It is idempotent. It finds `claude` and `codex` on `PATH` or in their usual install locations, including the copies bundled with the Claude and ChatGPT apps, and skips a runtime it cannot find; report the skip.
    - When there are submodule skills, run `agt skills status`, and run `agt skills audit --all` for publication readiness, major edits, or explicit audit requests.
