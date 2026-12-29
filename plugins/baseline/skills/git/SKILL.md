@@ -45,14 +45,28 @@ Git and `gh` for operations it does not cover, including Actions logs.
 
 Work in a worktree, on a branch. Don't work in the repository's main checkout unless the user asks you to; a project's AGENTS.md can also say to work in the main checkout or commit straight to the default branch, and then no worktree or branch is needed. When a session starts its first task, work in the worktree the user points it at, such as one holding a PR that another agent wrote or reviewed, and stay on that branch. Otherwise make a worktree without asking. For the rest of the session, reuse that worktree. When a split is agreed or one PR is stacked on another, commit what is in progress and create the new branch in the same worktree. Start separate work from `origin/<default-branch>` and stacked work from the current branch. Create another worktree only when the user asks for one, or when two branches must be checked out at once.
 
-To set up a new worktree, run these steps from an existing checkout:
+Before creating each worktree, run `git fetch origin` when that remote is configured, even for a stacked branch or an explicit starting revision. If the configured fetch refspec omits the default branch, fetch it explicitly with `git fetch origin +refs/heads/<default-branch>:refs/remotes/origin/<default-branch>`. If fetching fails, report it and leave the local default branch alone. Make any use of a cached base explicit.
+
+After a successful fetch, follow [Updating The Default Branch](#updating-the-default-branch). Then, to set up the worktree, run these steps from an existing checkout:
 
 1. **Get the destination.** Run `agt worktree path <name>`. It prints the absolute path to `<project-root>/.worktrees/<name>`, even from a linked checkout.
-2. **Create the checkout.** Use the runtime's required creation method and use the destination from step 1 when the runtime accepts it. With plain Git, run `git worktree add --no-track -b feature/<name> <destination> <base>`. For a session's first task, fetch and use `origin/<default-branch>` as the base unless the task specifies another starting revision or builds on unmerged work. Leave submodules uninitialised until preparation. Uncommitted edits and ignored machine-local configuration stay in the original checkout.
+2. **Create the checkout.** Use the runtime's required creation method and use the destination from step 1 when the runtime accepts it. With plain Git, run `git worktree add --no-track -b feature/<name> <destination> <base>`. Use `origin/<default-branch>` as the base unless the task specifies another starting revision or builds on unmerged work. Leave submodules uninitialised until preparation. Uncommitted edits and ignored machine-local configuration stay in the original checkout.
 3. **Prepare it.** From the original checkout, run `agt worktree prepare <name> <actual-path>` with the absolute path where the new checkout was created. AgentTools moves it to the destination if needed, then initialises submodules and resolves dependencies. Use the final absolute path printed by the command. If preparation fails after the move, retry with the retained path named in the error. Use `agt prepare` again after dependency changes or cleaning.
 4. **Attach the prepared worktree.** If the runtime supports worktree attachments, attach the current session to the final path unless it is already attached there. In Codex, use `create_attachment` with `attachment_type: "worktree"` and the final `path`, or `attach_worktree` where that tool is available. When the checkout moved, attach at the final path before removing the stale attachment. If attachment fails, continue from the final path explicitly and report the integration limit. In Claude Code, skip attachment and continue from the final path.
 
 Follow the runtime's authorization process for each write. Git worktree creation writes repository metadata. AgentTools preparation may move the checkout, write Git metadata and evaluate package manifests. Request outside-sandbox execution for the individual command where those writes require it. AgentTools runs with the caller's permissions. Preparation leaves builds and tests to `swift:validation`.
+
+### Updating The Default Branch
+
+After fetching, bring the local default branch up to date with `origin/<default-branch>`. Find the checkout that is on it with `git worktree list --porcelain`. If there is none, leave the branch alone. Otherwise run these steps in that checkout:
+
+1. **Check that nothing is using it.** Leave the checkout alone if you know that another session, a build or a validation run is working in it.
+2. **Check that it is clean.** Confirm the branch, then run `git status --porcelain --untracked-files=all --ignore-submodules=none`. If it prints anything, leave the checkout alone and report what it printed.
+3. **Fast-forward it.** Straight after that check, run `git merge --ff-only --no-autostash --no-overwrite-ignore origin/<default-branch>`. It changes nothing when the branch is up to date or ahead, and refuses when the branch has diverged. Report a refusal and leave the checkout alone.
+4. **Update its submodules.** If the branch moved, run `git submodule update --init --recursive`, then repeat the status check. Report a failure or anything the check prints, because later sessions will skip the checkout until it is clean.
+5. **Install new shared guidance.** If the branch moved and the checkout is `~/.local/share/agents`, run `agt refresh` there and report the plugin versions it installed. Claude Code reads its plugins from that checkout, while other runtimes keep using their installed copies until the refresh.
+
+Never switch branches, reset, stash or force an update to make this work.
 
 ## History And Cleanup
 
@@ -90,5 +104,4 @@ Read only the references relevant to the task:
 - For unresolved review feedback, read [references/review-comments.md](references/review-comments.md).
 - For failing GitHub Actions checks, read [references/github-actions-ci.md](references/github-actions-ci.md).
 
-Run `actionlint` when changing GitHub Actions workflows if it is installed;
-otherwise report that it was unavailable without installing it solely for validation.
+When changing GitHub Actions workflows, include `agt format --check` in your checks, even in repositories without Swift files. It runs `actionlint` when it is installed. Do not install it just for this check. Check the workflow result and report any skip. One strict check of the final changes is enough.
